@@ -6,8 +6,7 @@ const POINTS = { CRITICAL: 5, MAJOR: 3, MINOR: 1 };
 const STORE_EMAIL_RULES = {
   '82732': {
     email: 'us1699727@starbucks.com',
-    // Paste your deployed Google Apps Script Web App URL here to enable silent background email for all devices
-    webhookUrl: '',
+    webhookUrl: 'https://script.google.com/macros/s/AKfycbyB0gTbtyfGBgwSvDjiirPN4MIOz8x0ZLfmk8HuBe74SF8xNj1_4EyjoEts3bJmXE_i/exec',
   },
 };
 const STORAGE_KEYS = {
@@ -1823,8 +1822,14 @@ async function submitAndCompleteAudit(mode = auditMode, triggerBtn = null) {
             pdfBase64,
           }),
         });
-        const data = await res.json().catch(() => ({ ok: res.ok }));
-        if (!res.ok || data.ok === false) {
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error('Unexpected non-JSON response from webhook');
+        }
+        if (!res.ok || data.ok !== true) {
           throw new Error(data.error || 'Webhook failed');
         }
         customToast = `PDF emailed automatically to ${autoCfg.email} & workspace cleared!`;
