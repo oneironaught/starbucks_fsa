@@ -287,13 +287,17 @@ function updateHeaderSub() {
   }
   const banner = document.getElementById('store-autoemail-banner');
   const sub = document.getElementById('autoemail-banner-sub');
+  const setupBtn = document.getElementById('btn-setup-webhook');
   const cfg = getAutoEmailConfig(storeInfo.store);
   if (banner) {
     banner.classList.toggle('hidden', !cfg);
     if (cfg && sub) {
       sub.textContent = cfg.webhookUrl
-        ? `Silent background PDF email active → ${cfg.email}`
+        ? `Silent background PDF email ready → ${cfg.email}`
         : `PDF downloads + opens Mail/Share → ${cfg.email}`;
+    }
+    if (cfg && setupBtn) {
+      setupBtn.textContent = cfg.webhookUrl ? 'Settings' : 'Setup';
     }
   }
 }
