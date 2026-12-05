@@ -150,6 +150,20 @@ function getScoreMeta(score, critCount = 0) {
 }
 
 // ── PERSISTENCE ──────────────────────────────────────────────────────────────
+function clearActiveAuditStorage() {
+  [
+    STORAGE_KEYS.results,
+    STORAGE_KEYS.info,
+    STORAGE_KEYS.quick,
+    STORAGE_KEYS.mode,
+    STORAGE_KEYS.shift,
+    STORAGE_KEYS.legacyResults,
+    STORAGE_KEYS.legacyInfo,
+    STORAGE_KEYS.legacyQuick,
+    STORAGE_KEYS.legacyMode,
+  ].forEach((k) => localStorage.removeItem(k));
+}
+
 function saveState() {
   localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(results));
   localStorage.setItem(STORAGE_KEYS.info, JSON.stringify(storeInfo));
@@ -158,14 +172,24 @@ function saveState() {
   localStorage.setItem(STORAGE_KEYS.shift, quickShift);
 }
 
-function loadState() {
+function loadState({ clearActive = false } = {}) {
   try {
-    results = JSON.parse(localStorage.getItem(STORAGE_KEYS.results) || localStorage.getItem(STORAGE_KEYS.legacyResults) || '{}');
-    storeInfo = JSON.parse(localStorage.getItem(STORAGE_KEYS.info) || localStorage.getItem(STORAGE_KEYS.legacyInfo) || '{}');
-    quickResults = JSON.parse(localStorage.getItem(STORAGE_KEYS.quick) || localStorage.getItem(STORAGE_KEYS.legacyQuick) || '{}');
-    auditMode = localStorage.getItem(STORAGE_KEYS.mode) || localStorage.getItem(STORAGE_KEYS.legacyMode) || 'quick';
+    const legacyHist = localStorage.getItem(STORAGE_KEYS.legacyHistory);
+    if (!localStorage.getItem(STORAGE_KEYS.history) && legacyHist) {
+      localStorage.setItem(STORAGE_KEYS.history, legacyHist);
+    }
+    if (legacyHist) localStorage.removeItem(STORAGE_KEYS.legacyHistory);
+
+    if (clearActive) {
+      clearActiveAuditStorage();
+    }
+
+    results = JSON.parse(localStorage.getItem(STORAGE_KEYS.results) || '{}');
+    storeInfo = JSON.parse(localStorage.getItem(STORAGE_KEYS.info) || '{}');
+    quickResults = JSON.parse(localStorage.getItem(STORAGE_KEYS.quick) || '{}');
+    auditMode = localStorage.getItem(STORAGE_KEYS.mode) || 'quick';
     quickShift = localStorage.getItem(STORAGE_KEYS.shift) || '';
-    auditHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || localStorage.getItem(STORAGE_KEYS.legacyHistory) || '[]');
+    auditHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
     summaryViewMode = auditMode;
   } catch {
     results = {};
@@ -482,12 +506,17 @@ function renderQuickAudit() {
       <span class="btn-icon">${ICONS.save}</span>
       <span>Save Audit to History</span>
     </button>
+    <button type="button" class="btn-danger-outline" id="q-complete-clear">
+      <span class="btn-icon">${ICONS.checkCircle}</span>
+      <span>Complete Audit &amp; Clear Form</span>
+    </button>
   `;
   actions.querySelector('#q-view-results').addEventListener('click', () => {
     summaryViewMode = 'quick';
     showScreen('summary');
   });
   actions.querySelector('#q-save-history').addEventListener('click', () => saveAuditToHistory('quick'));
+  actions.querySelector('#q-complete-clear').addEventListener('click', () => completeAndClearAudit('quick'));
   container.appendChild(actions);
 }
 
@@ -731,12 +760,17 @@ function renderSections() {
       <span class="btn-icon">${ICONS.save}</span>
       <span>Save Audit to History</span>
     </button>
+    <button type="button" class="btn-danger-outline" id="full-complete-clear">
+      <span class="btn-icon">${ICONS.checkCircle}</span>
+      <span>Complete Audit &amp; Clear Form</span>
+    </button>
   `;
   actions.querySelector('#full-view-results').addEventListener('click', () => {
     summaryViewMode = 'full';
     showScreen('summary');
   });
   actions.querySelector('#full-save-history').addEventListener('click', () => saveAuditToHistory('full'));
+  actions.querySelector('#full-complete-clear').addEventListener('click', () => completeAndClearAudit('full'));
   container.appendChild(actions);
 }
 
@@ -1249,13 +1283,22 @@ function renderReportContent(container, snap, { isSharedView = false } = {}) {
   container.appendChild(expGrid);
 
   if (!isSharedView) {
-    const saveBtn = document.createElement('button');
-    saveBtn.type = 'button';
-    saveBtn.className = 'btn-secondary';
-    saveBtn.style.marginBottom = '14px';
-    saveBtn.innerHTML = `<span class="btn-icon">${ICONS.save}</span><span>Save ${modeLabel} to History</span>`;
-    saveBtn.addEventListener('click', () => saveAuditToHistory(snap.mode));
-    container.appendChild(saveBtn);
+    const actionWrap = document.createElement('div');
+    actionWrap.className = 'action-stack';
+    actionWrap.style.marginBottom = '14px';
+    actionWrap.innerHTML = `
+      <button type="button" class="btn-secondary" id="rep-save-history">
+        <span class="btn-icon">${ICONS.save}</span>
+        <span>Save ${modeLabel} to History</span>
+      </button>
+      <button type="button" class="btn-danger-outline" id="rep-complete-clear">
+        <span class="btn-icon">${ICONS.checkCircle}</span>
+        <span>Complete Audit &amp; Clear Workspace</span>
+      </button>
+    `;
+    actionWrap.querySelector('#rep-save-history').addEventListener('click', () => saveAuditToHistory(snap.mode));
+    actionWrap.querySelector('#rep-complete-clear').addEventListener('click', () => completeAndClearAudit(snap.mode));
+    container.appendChild(actionWrap);
   }
 
   // Findings List
@@ -1624,7 +1667,7 @@ function checkSharedHash() {
 }
 
 // ── AUDIT HISTORY ────────────────────────────────────────────────────────────
-function saveAuditToHistory(mode = auditMode) {
+function saveAuditToHistory(mode = auditMode, { silent = false } = {}) {
   const snap = buildReportSnapshot(mode);
   const entry = {
     id: Date.now(),
@@ -1645,10 +1688,37 @@ function saveAuditToHistory(mode = auditMode) {
   auditHistory.unshift(entry);
   if (auditHistory.length > 100) auditHistory = auditHistory.slice(0, 100);
   saveHistoryStorage();
-  showToast('Audit saved to History');
+  if (!silent) showToast('Audit saved to History');
   if (document.getElementById('screen-history')?.classList.contains('active')) {
     renderHistory();
   }
+}
+
+function completeAndClearAudit(mode = auditMode) {
+  const hasAnswers = mode === 'quick'
+    ? Object.keys(quickResults).length > 0
+    : Object.keys(results).length > 0;
+  const hasInfo = Object.values(storeInfo).some((v) => String(v || '').trim() !== '');
+
+  if (hasAnswers || hasInfo) {
+    saveAuditToHistory(mode, { silent: true });
+  }
+
+  results = {};
+  storeInfo = {};
+  quickResults = {};
+  quickShift = '';
+  auditMode = 'quick';
+  summaryViewMode = 'quick';
+  quickFilter = 'all';
+  quickSearch = '';
+  itemFilter = 'all';
+  itemSearch = '';
+  clearActiveAuditStorage();
+  syncStoreInfoToInputs();
+  selectMode('quick');
+  showScreen('info');
+  showToast(hasAnswers || hasInfo ? 'Audit saved to History & cleared for next assessment' : 'Workspace cleared');
 }
 
 function renderHistory() {
@@ -1781,18 +1851,33 @@ function renderHistory() {
     });
   }
 
-  // History JSON Backup / Restore
+  // History JSON Backup / Restore & Clear
   const backupCard = document.createElement('div');
   backupCard.className = 'card';
   backupCard.style.padding = '14px';
   backupCard.innerHTML = `
-    <div class="section-eyebrow" style="margin:0 0 8px;">Backup &amp; Transfer History</div>
+    <div class="section-eyebrow" style="margin:0 0 8px;">Backup &amp; Manage History</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
       <button type="button" class="export-action-btn" id="btn-export-json">${ICONS.download}<span>Export Backup</span></button>
       <button type="button" class="export-action-btn" id="btn-import-json">${ICONS.upload}<span>Import Backup</span></button>
     </div>
+    ${auditHistory.length > 0 ? `<button type="button" class="btn-danger-outline" id="btn-clear-history" style="margin-top:10px;"><span class="btn-icon">${ICONS.trash}</span><span>Clear All History</span></button>` : ''}
     <input type="file" id="import-json-input" accept="application/json" class="hidden">
   `;
+  backupCard.querySelector('#btn-clear-history')?.addEventListener('click', () => {
+    openConfirmModal({
+      title: 'Clear All Saved History?',
+      message: `Delete all ${auditHistory.length} saved audit(s) from browser storage? This cannot be undone.`,
+      okLabel: 'Clear History',
+      onConfirm: () => {
+        auditHistory = [];
+        localStorage.removeItem(STORAGE_KEYS.history);
+        localStorage.removeItem(STORAGE_KEYS.legacyHistory);
+        renderHistory();
+        showToast('Saved history cleared');
+      },
+    });
+  });
   backupCard.querySelector('#btn-export-json').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(auditHistory, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -2038,9 +2123,11 @@ function confirmReset() {
   storeInfo = {};
   quickResults = {};
   quickShift = '';
-  saveState();
+  auditMode = 'quick';
+  summaryViewMode = 'quick';
+  clearActiveAuditStorage();
   syncStoreInfoToInputs();
-  selectMode(auditMode);
+  selectMode('quick');
   showScreen('info');
   showToast('Active audit cleared');
 }
@@ -2076,7 +2163,8 @@ function setupPwa() {
 
 // ── INIT ─────────────────────────────────────────────────────────────────────
 function init() {
-  loadState();
+  // Always start with clean active audit storage on each site visit while keeping saved History
+  loadState({ clearActive: true });
   hydrateStaticIcons();
   renderQuickReferenceSheet();
   bindInfoInputs();

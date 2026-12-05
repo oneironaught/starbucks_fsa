@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sb-food-safety-v1';
+const CACHE_NAME = 'sb-food-safety-v2';
 const ASSETS = [
   './',
   './index.html',
