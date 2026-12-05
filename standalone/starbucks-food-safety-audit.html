@@ -2238,19 +2238,6 @@ button, input, textarea, select {
         </div>
       </div>
 
-      <div id="store-autoemail-banner" class="install-banner hidden" style="margin-bottom:14px;">
-        <div class="install-banner-body">
-          <div class="install-banner-icon" id="autoemail-banner-icon" style="color:var(--sb-green);"></div>
-          <div>
-            <strong>Store #82732 Auto-Email Active</strong>
-            <p id="autoemail-banner-sub">Submitting sends a PDF to us1699727@starbucks.com</p>
-          </div>
-        </div>
-        <div class="install-banner-actions">
-          <button type="button" class="btn-pill-mint" id="btn-setup-webhook">Setup</button>
-        </div>
-      </div>
-
       <div class="section-eyebrow">Select Audit Mode</div>
       <div class="mode-selector">
         <button type="button" class="mode-card selected" id="mode-quick-card">
@@ -2409,26 +2396,6 @@ button, input, textarea, select {
         </div>
       </div>
       <div class="share-modal-body" id="share-app-body"></div>
-    </div>
-  </div>
-
-  <!-- STORE 82732 AUTO-EMAIL SETUP SHEET -->
-  <div class="sheet-overlay" id="webhook-overlay" role="dialog" aria-modal="true" aria-labelledby="webhook-title">
-    <div class="sheet-panel">
-      <div class="sheet-handle"></div>
-      <div class="sheet-header">
-        <div class="sheet-header-row">
-          <div class="sheet-title-group">
-            <span class="sheet-icon" id="webhook-header-icon"></span>
-            <div>
-              <h3 id="webhook-title">Store #82732 Auto-Email</h3>
-              <p>PDF target: us1699727@starbucks.com</p>
-            </div>
-          </div>
-          <button type="button" class="btn-icon-close" id="webhook-close-btn" aria-label="Close auto-email setup"></button>
-        </div>
-      </div>
-      <div class="share-modal-body" id="webhook-modal-body"></div>
     </div>
   </div>
 
@@ -3600,9 +3567,6 @@ function hydrateStaticIcons() {
     'ref-close-btn': ICONS.x,
     'share-app-icon': ICONS.share,
     'share-app-close': ICONS.x,
-    'autoemail-banner-icon': ICONS.mail,
-    'webhook-header-icon': ICONS.mail,
-    'webhook-close-btn': ICONS.x,
   };
   Object.entries(map).forEach(([id, svg]) => {
     const el = document.getElementById(id);
@@ -3633,11 +3597,10 @@ function getAutoEmailConfig(storeNum = storeInfo.store) {
   const clean = String(storeNum || '').trim();
   const rule = STORE_EMAIL_RULES[clean];
   if (!rule) return null;
-  const savedWebhook = (localStorage.getItem(STORAGE_KEYS.webhook82732) || '').trim();
   return {
     store: clean,
     email: rule.email,
-    webhookUrl: rule.webhookUrl || savedWebhook || '',
+    webhookUrl: rule.webhookUrl || '',
   };
 }
 
@@ -3645,21 +3608,6 @@ function updateHeaderSub() {
   const el = document.getElementById('header-sub');
   if (el) {
     el.textContent = storeInfo.store ? `Store #${storeInfo.store}${storeInfo.date ? ' · ' + storeInfo.date : ''}` : 'Store Self-Assessment';
-  }
-  const banner = document.getElementById('store-autoemail-banner');
-  const sub = document.getElementById('autoemail-banner-sub');
-  const setupBtn = document.getElementById('btn-setup-webhook');
-  const cfg = getAutoEmailConfig(storeInfo.store);
-  if (banner) {
-    banner.classList.toggle('hidden', !cfg);
-    if (cfg && sub) {
-      sub.textContent = cfg.webhookUrl
-        ? `Silent background PDF email ready → ${cfg.email}`
-        : `PDF downloads + opens Mail/Share → ${cfg.email}`;
-    }
-    if (cfg && setupBtn) {
-      setupBtn.textContent = cfg.webhookUrl ? 'Settings' : 'Setup';
-    }
   }
 }
 
@@ -3893,13 +3841,12 @@ function renderQuickAudit() {
   container.appendChild(signCard);
 
   // Quick Audit Actions
-  const autoCfg = getAutoEmailConfig(storeInfo.store);
   const actions = document.createElement('div');
   actions.className = 'action-stack';
   actions.innerHTML = `
     <button type="button" class="btn-primary" id="q-complete-clear">
-      <span class="btn-icon">${autoCfg ? ICONS.mail : ICONS.checkCircle}</span>
-      <span>${autoCfg ? `Submit Audit &amp; Email PDF (${esc(autoCfg.email)})` : 'Submit &amp; Complete Audit'}</span>
+      <span class="btn-icon">${ICONS.checkCircle}</span>
+      <span>Submit &amp; Complete Audit</span>
     </button>
     <button type="button" class="btn-secondary" id="q-view-results">
       <span class="btn-icon">${ICONS.results}</span>
@@ -4148,13 +4095,12 @@ function renderSections() {
   `;
   container.appendChild(legend);
 
-  const autoCfg = getAutoEmailConfig(storeInfo.store);
   const actions = document.createElement('div');
   actions.className = 'action-stack';
   actions.innerHTML = `
     <button type="button" class="btn-primary" id="full-complete-clear">
-      <span class="btn-icon">${autoCfg ? ICONS.mail : ICONS.checkCircle}</span>
-      <span>${autoCfg ? `Submit Audit &amp; Email PDF (${esc(autoCfg.email)})` : 'Submit &amp; Complete Audit'}</span>
+      <span class="btn-icon">${ICONS.checkCircle}</span>
+      <span>Submit &amp; Complete Audit</span>
     </button>
     <button type="button" class="btn-secondary" id="full-view-results">
       <span class="btn-icon">${ICONS.results}</span>
@@ -4679,14 +4625,13 @@ function renderReportContent(container, snap, { isSharedView = false } = {}) {
   container.appendChild(expGrid);
 
   if (!isSharedView) {
-    const autoCfg = getAutoEmailConfig(snap.info.store);
     const actionWrap = document.createElement('div');
     actionWrap.className = 'action-stack';
     actionWrap.style.marginBottom = '14px';
     actionWrap.innerHTML = `
       <button type="button" class="btn-primary" id="rep-complete-clear">
-        <span class="btn-icon">${autoCfg ? ICONS.mail : ICONS.checkCircle}</span>
-        <span>${autoCfg ? `Submit Audit &amp; Email PDF (${esc(autoCfg.email)})` : 'Submit Audit &amp; Clear Workspace'}</span>
+        <span class="btn-icon">${ICONS.checkCircle}</span>
+        <span>Submit &amp; Complete Audit</span>
       </button>
       <button type="button" class="btn-secondary" id="rep-email">
         <span class="btn-icon">${ICONS.mail}</span>
@@ -5171,7 +5116,7 @@ async function submitAndCompleteAudit(mode = auditMode, triggerBtn = null) {
       const origHtml = triggerBtn ? triggerBtn.innerHTML : '';
       if (triggerBtn) {
         triggerBtn.disabled = true;
-        triggerBtn.textContent = `Sending PDF to ${autoCfg.email}...`;
+        triggerBtn.textContent = 'Submitting audit...';
       }
       try {
         const pdfBase64 = await blobToBase64(pdfBlob);
@@ -5626,62 +5571,6 @@ function openShareAppSheet() {
   document.getElementById('share-app-overlay').classList.add('show');
 }
 
-function openWebhookSetupSheet() {
-  const body = document.getElementById('webhook-modal-body');
-  const current = localStorage.getItem(STORAGE_KEYS.webhook82732) || '';
-  const builtin = STORE_EMAIL_RULES['82732']?.webhookUrl || '';
-
-  body.innerHTML = `
-    <div class="share-tip-box">
-      <strong>How Store #82732 Auto-Email Works</strong>
-      When Store Number is <strong>82732</strong> and a partner taps <strong>Submit Audit &amp; Email PDF</strong>:
-      <br>1. A real binary <code>.pdf</code> report is generated automatically.
-      <br>2. If a Google Apps Script Web App URL is set below, it emails the PDF silently in the background to <strong>us1699727@starbucks.com</strong>.
-      <br>3. If no webhook URL is set (or offline), it downloads the PDF and launches Mail/Share addressed to <strong>us1699727@starbucks.com</strong>.
-    </div>
-    <div class="card" style="margin-bottom:0;">
-      <div class="field" style="border-bottom:none;">
-        <label for="webhook-url-input">Google Apps Script Web App URL</label>
-        <input id="webhook-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(current || builtin)}">
-      </div>
-    </div>
-    <button type="button" class="btn-primary" id="btn-save-webhook">Save Webhook URL</button>
-    <button type="button" class="btn-secondary" id="btn-test-webhook">Test Webhook Connection</button>
-    <div class="share-tip-box">
-      <strong>One-Time Setup (Free Google Apps Script)</strong>
-      Copy <code>gas/Code.gs</code> from your GitHub repo into <a href="https://script.google.com" target="_blank" rel="noopener" style="color:var(--sb-green);font-weight:700;">script.google.com</a>, deploy as a <strong>Web app</strong> (Execute as: Me, Access: Anyone), and paste the <code>/exec</code> URL above.
-    </div>
-  `;
-
-  const input = body.querySelector('#webhook-url-input');
-  body.querySelector('#btn-save-webhook').addEventListener('click', () => {
-    const val = input.value.trim();
-    if (val) localStorage.setItem(STORAGE_KEYS.webhook82732, val);
-    else localStorage.removeItem(STORAGE_KEYS.webhook82732);
-    updateHeaderSub();
-    document.getElementById('webhook-overlay').classList.remove('show');
-    showToast(val ? 'Store #82732 webhook saved!' : 'Webhook cleared (using Mail/Share fallback)');
-  });
-
-  body.querySelector('#btn-test-webhook').addEventListener('click', async () => {
-    const val = input.value.trim();
-    if (!val) {
-      showToast('Paste a Google Apps Script /exec URL first');
-      return;
-    }
-    try {
-      const r = await fetch(val);
-      const data = await r.json().catch(() => ({}));
-      if (r.ok && data.status === 'ok') showToast('Webhook connected (Store #82732 ready)!');
-      else showToast('Responded, check Code.gs deployment');
-    } catch {
-      showToast('Could not reach webhook URL');
-    }
-  });
-
-  document.getElementById('webhook-overlay').classList.add('show');
-}
-
 // ── CONFIRM MODAL & RESET ────────────────────────────────────────────────────
 function openConfirmModal({ title, message, okLabel, onConfirm }) {
   document.getElementById('confirm-title').textContent = title;
@@ -5761,12 +5650,6 @@ function init() {
   document.getElementById('share-app-close')?.addEventListener('click', () => document.getElementById('share-app-overlay').classList.remove('show'));
   document.getElementById('share-app-overlay')?.addEventListener('click', (e) => {
     if (e.target.id === 'share-app-overlay') e.target.classList.remove('show');
-  });
-
-  document.getElementById('btn-setup-webhook')?.addEventListener('click', openWebhookSetupSheet);
-  document.getElementById('webhook-close-btn')?.addEventListener('click', () => document.getElementById('webhook-overlay').classList.remove('show'));
-  document.getElementById('webhook-overlay')?.addEventListener('click', (e) => {
-    if (e.target.id === 'webhook-overlay') e.target.classList.remove('show');
   });
 
   document.getElementById('dok-close-btn')?.addEventListener('click', closeDok);
