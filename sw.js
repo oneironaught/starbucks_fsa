@@ -1,10 +1,11 @@
-const CACHE_NAME = 'sb-food-safety-v3';
+const CACHE_NAME = 'sb-food-safety-v4';
 const ASSETS = [
   './',
   './index.html',
   './css/styles.css',
   './js/icons.js',
   './js/data.js',
+  './js/pdf.js',
   './js/app.js',
   './manifest.webmanifest',
   './icons/icon.svg',

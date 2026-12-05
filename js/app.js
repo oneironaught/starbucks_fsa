@@ -1,7 +1,15 @@
 import { ICONS } from './icons.js';
 import { SECTIONS, ITEMS, QUICK_ITEMS, DOK_QUESTIONS, QUICK_REFERENCE } from './data.js';
+import { generateAuditPdfBlob, blobToBase64 } from './pdf.js';
 
 const POINTS = { CRITICAL: 5, MAJOR: 3, MINOR: 1 };
+const STORE_EMAIL_RULES = {
+  '82732': {
+    email: 'us1699727@starbucks.com',
+    // Paste your deployed Google Apps Script Web App URL here to enable silent background email for all devices
+    webhookUrl: '',
+  },
+};
 const STORAGE_KEYS = {
   results: 'sb_audit_results_v2',
   info: 'sb_audit_info_v2',
@@ -9,6 +17,7 @@ const STORAGE_KEYS = {
   mode: 'sb_audit_mode_v2',
   shift: 'sb_quick_shift_v2',
   history: 'sb_audit_history_v2',
+  webhook82732: 'sb_82732_webhook_url',
   // Legacy keys from v1 for seamless migration if present
   legacyResults: 'sb_audit_results',
   legacyInfo: 'sb_audit_info',
@@ -231,6 +240,9 @@ function hydrateStaticIcons() {
     'ref-close-btn': ICONS.x,
     'share-app-icon': ICONS.share,
     'share-app-close': ICONS.x,
+    'autoemail-banner-icon': ICONS.mail,
+    'webhook-header-icon': ICONS.mail,
+    'webhook-close-btn': ICONS.x,
   };
   Object.entries(map).forEach(([id, svg]) => {
     const el = document.getElementById(id);
@@ -257,10 +269,34 @@ function syncStoreInfoToInputs() {
   updateHeaderSub();
 }
 
+function getAutoEmailConfig(storeNum = storeInfo.store) {
+  const clean = String(storeNum || '').trim();
+  const rule = STORE_EMAIL_RULES[clean];
+  if (!rule) return null;
+  const savedWebhook = (localStorage.getItem(STORAGE_KEYS.webhook82732) || '').trim();
+  return {
+    store: clean,
+    email: rule.email,
+    webhookUrl: rule.webhookUrl || savedWebhook || '',
+  };
+}
+
 function updateHeaderSub() {
   const el = document.getElementById('header-sub');
-  if (!el) return;
-  el.textContent = storeInfo.store ? `Store #${storeInfo.store}${storeInfo.date ? ' · ' + storeInfo.date : ''}` : 'Store Self-Assessment';
+  if (el) {
+    el.textContent = storeInfo.store ? `Store #${storeInfo.store}${storeInfo.date ? ' · ' + storeInfo.date : ''}` : 'Store Self-Assessment';
+  }
+  const banner = document.getElementById('store-autoemail-banner');
+  const sub = document.getElementById('autoemail-banner-sub');
+  const cfg = getAutoEmailConfig(storeInfo.store);
+  if (banner) {
+    banner.classList.toggle('hidden', !cfg);
+    if (cfg && sub) {
+      sub.textContent = cfg.webhookUrl
+        ? `Silent background PDF email active → ${cfg.email}`
+        : `PDF downloads + opens Mail/Share → ${cfg.email}`;
+    }
+  }
 }
 
 function bindInfoInputs() {
@@ -493,10 +529,15 @@ function renderQuickAudit() {
   container.appendChild(signCard);
 
   // Quick Audit Actions
+  const autoCfg = getAutoEmailConfig(storeInfo.store);
   const actions = document.createElement('div');
   actions.className = 'action-stack';
   actions.innerHTML = `
-    <button type="button" class="btn-primary" id="q-view-results">
+    <button type="button" class="btn-primary" id="q-complete-clear">
+      <span class="btn-icon">${autoCfg ? ICONS.mail : ICONS.checkCircle}</span>
+      <span>${autoCfg ? `Submit Audit &amp; Email PDF (${esc(autoCfg.email)})` : 'Submit &amp; Complete Audit'}</span>
+    </button>
+    <button type="button" class="btn-secondary" id="q-view-results">
       <span class="btn-icon">${ICONS.results}</span>
       <span>View Score &amp; Share Report</span>
     </button>
@@ -504,17 +545,13 @@ function renderQuickAudit() {
       <span class="btn-icon">${ICONS.save}</span>
       <span>Save Audit to History</span>
     </button>
-    <button type="button" class="btn-danger-outline" id="q-complete-clear">
-      <span class="btn-icon">${ICONS.checkCircle}</span>
-      <span>Complete Audit &amp; Clear Form</span>
-    </button>
   `;
   actions.querySelector('#q-view-results').addEventListener('click', () => {
     summaryViewMode = 'quick';
     showScreen('summary');
   });
   actions.querySelector('#q-save-history').addEventListener('click', () => saveAuditToHistory('quick'));
-  actions.querySelector('#q-complete-clear').addEventListener('click', () => completeAndClearAudit('quick'));
+  actions.querySelector('#q-complete-clear').addEventListener('click', (e) => submitAndCompleteAudit('quick', e.currentTarget));
   container.appendChild(actions);
 }
 
@@ -747,10 +784,15 @@ function renderSections() {
   `;
   container.appendChild(legend);
 
+  const autoCfg = getAutoEmailConfig(storeInfo.store);
   const actions = document.createElement('div');
   actions.className = 'action-stack';
   actions.innerHTML = `
-    <button type="button" class="btn-primary" id="full-view-results">
+    <button type="button" class="btn-primary" id="full-complete-clear">
+      <span class="btn-icon">${autoCfg ? ICONS.mail : ICONS.checkCircle}</span>
+      <span>${autoCfg ? `Submit Audit &amp; Email PDF (${esc(autoCfg.email)})` : 'Submit &amp; Complete Audit'}</span>
+    </button>
+    <button type="button" class="btn-secondary" id="full-view-results">
       <span class="btn-icon">${ICONS.results}</span>
       <span>View Results &amp; Share Report</span>
     </button>
@@ -758,17 +800,13 @@ function renderSections() {
       <span class="btn-icon">${ICONS.save}</span>
       <span>Save Audit to History</span>
     </button>
-    <button type="button" class="btn-danger-outline" id="full-complete-clear">
-      <span class="btn-icon">${ICONS.checkCircle}</span>
-      <span>Complete Audit &amp; Clear Form</span>
-    </button>
   `;
   actions.querySelector('#full-view-results').addEventListener('click', () => {
     summaryViewMode = 'full';
     showScreen('summary');
   });
   actions.querySelector('#full-save-history').addEventListener('click', () => saveAuditToHistory('full'));
-  actions.querySelector('#full-complete-clear').addEventListener('click', () => completeAndClearAudit('full'));
+  actions.querySelector('#full-complete-clear').addEventListener('click', (e) => submitAndCompleteAudit('full', e.currentTarget));
   container.appendChild(actions);
 }
 
@@ -1265,33 +1303,39 @@ function renderReportContent(container, snap, { isSharedView = false } = {}) {
   const expGrid = document.createElement('div');
   expGrid.className = 'export-grid';
   expGrid.innerHTML = `
-    <button type="button" class="export-action-btn primary" id="rep-print-pdf">${ICONS.printer}<span>Print / Save PDF</span></button>
-    <button type="button" class="export-action-btn accent" id="rep-share-link">${ICONS.link}<span>Share Report Link</span></button>
+    <button type="button" class="export-action-btn primary" id="rep-download-pdf">${ICONS.download}<span>Download PDF</span></button>
+    <button type="button" class="export-action-btn accent" id="rep-print-pdf">${ICONS.printer}<span>Print / View PDF</span></button>
+    <button type="button" class="export-action-btn" id="rep-share-link">${ICONS.link}<span>Share Report Link</span></button>
     <button type="button" class="export-action-btn" id="rep-copy-text">${ICONS.copy}<span>Copy Summary</span></button>
-    <button type="button" class="export-action-btn" id="rep-email">${ICONS.mail}<span>Email Report</span></button>
   `;
+  expGrid.querySelector('#rep-download-pdf').addEventListener('click', () => downloadPdfReport(snap));
   expGrid.querySelector('#rep-print-pdf').addEventListener('click', () => openPrintableReport(snap));
   expGrid.querySelector('#rep-share-link').addEventListener('click', () => shareReportLink(snap));
   expGrid.querySelector('#rep-copy-text').addEventListener('click', () => copyTextSummary(snap));
-  expGrid.querySelector('#rep-email').addEventListener('click', () => emailReport(snap));
   container.appendChild(expGrid);
 
   if (!isSharedView) {
+    const autoCfg = getAutoEmailConfig(snap.info.store);
     const actionWrap = document.createElement('div');
     actionWrap.className = 'action-stack';
     actionWrap.style.marginBottom = '14px';
     actionWrap.innerHTML = `
+      <button type="button" class="btn-primary" id="rep-complete-clear">
+        <span class="btn-icon">${autoCfg ? ICONS.mail : ICONS.checkCircle}</span>
+        <span>${autoCfg ? `Submit Audit &amp; Email PDF (${esc(autoCfg.email)})` : 'Submit Audit &amp; Clear Workspace'}</span>
+      </button>
+      <button type="button" class="btn-secondary" id="rep-email">
+        <span class="btn-icon">${ICONS.mail}</span>
+        <span>Email Report</span>
+      </button>
       <button type="button" class="btn-secondary" id="rep-save-history">
         <span class="btn-icon">${ICONS.save}</span>
         <span>Save ${modeLabel} to History</span>
       </button>
-      <button type="button" class="btn-danger-outline" id="rep-complete-clear">
-        <span class="btn-icon">${ICONS.checkCircle}</span>
-        <span>Complete Audit &amp; Clear Workspace</span>
-      </button>
     `;
+    actionWrap.querySelector('#rep-email').addEventListener('click', () => emailReport(snap));
     actionWrap.querySelector('#rep-save-history').addEventListener('click', () => saveAuditToHistory(snap.mode));
-    actionWrap.querySelector('#rep-complete-clear').addEventListener('click', () => completeAndClearAudit(snap.mode));
+    actionWrap.querySelector('#rep-complete-clear').addEventListener('click', (e) => submitAndCompleteAudit(snap.mode, e.currentTarget));
     container.appendChild(actionWrap);
   }
 
@@ -1685,13 +1729,130 @@ function saveAuditToHistory(mode = auditMode, { silent = false } = {}) {
   }
 }
 
-function completeAndClearAudit(mode = auditMode) {
+function getPdfFilename(snap) {
+  const storePart = String(snap.info.store || 'report').replace(/[^a-zA-Z0-9_-]/g, '');
+  const datePart = String(snap.info.date || new Date().toISOString().slice(0, 10)).replace(/[^0-9-]/g, '');
+  return `Starbucks-Audit-Store-${storePart || 'report'}-${datePart}.pdf`;
+}
+
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function downloadPdfReport(snap) {
+  const meta = getScoreMeta(snap.score, snap.critCount);
+  const blob = generateAuditPdfBlob(snap, meta, QUICK_ITEMS);
+  const filename = getPdfFilename(snap);
+  triggerBlobDownload(blob, filename);
+  showToast(`Downloaded ${filename}`);
+}
+
+async function fallbackPdfEmailHandoff(pdfBlob, filename, snap, recipientEmail) {
+  const meta = getScoreMeta(snap.score, snap.critCount);
+  const subject = `Starbucks Food Safety Audit - Store #${snap.info.store} - Score ${snap.score}/100 (${meta.label})`;
+  const body = buildTextSummary(snap);
+
+  // Always save the real .pdf file locally so partner has it immediately
+  triggerBlobDownload(pdfBlob, filename);
+
+  // Copy recipient address so pasting into Mail/Share sheet takes 1 tap
+  await copyText(recipientEmail, `PDF saved! Recipient copied: ${recipientEmail}`);
+
+  const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
+  if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+    try {
+      await navigator.share({
+        files: [pdfFile],
+        title: subject,
+        text: `To: ${recipientEmail}\n\n${body}`,
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  // Desktop / browsers without file share fallback -> open pre-filled email
+  window.location.href = `mailto:${encodeURIComponent(recipientEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`(Attach downloaded ${filename})\n\n${body}`)}`;
+}
+
+async function submitAndCompleteAudit(mode = auditMode, triggerBtn = null) {
+  const snap = buildReportSnapshot(mode);
   const hasAnswers = mode === 'quick'
     ? Object.keys(quickResults).length > 0
     : Object.keys(results).length > 0;
   const hasInfo = Object.values(storeInfo).some((v) => String(v || '').trim() !== '');
 
   if (hasAnswers || hasInfo) {
+    saveAuditToHistory(mode, { silent: true });
+  }
+
+  const autoCfg = getAutoEmailConfig(snap.info.store);
+  let customToast = hasAnswers || hasInfo ? 'Audit saved to History & cleared for next assessment' : 'Workspace cleared';
+
+  if (autoCfg) {
+    const meta = getScoreMeta(snap.score, snap.critCount);
+    const pdfBlob = generateAuditPdfBlob(snap, meta, QUICK_ITEMS);
+    const filename = getPdfFilename(snap);
+    const subject = `Starbucks Food Safety Audit - Store #${autoCfg.store} - Score ${snap.score}/100 (${meta.label})`;
+
+    if (autoCfg.webhookUrl) {
+      const origHtml = triggerBtn ? triggerBtn.innerHTML : '';
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = `Sending PDF to ${autoCfg.email}...`;
+      }
+      try {
+        const pdfBase64 = await blobToBase64(pdfBlob);
+        const res = await fetch(autoCfg.webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            store: autoCfg.store,
+            recipient: autoCfg.email,
+            filename,
+            subject,
+            body: buildTextSummary(snap),
+            pdfBase64,
+          }),
+        });
+        const data = await res.json().catch(() => ({ ok: res.ok }));
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || 'Webhook failed');
+        }
+        customToast = `PDF emailed automatically to ${autoCfg.email} & workspace cleared!`;
+      } catch {
+        await fallbackPdfEmailHandoff(pdfBlob, filename, snap, autoCfg.email);
+        customToast = `Offline/webhook fallback: PDF saved for ${autoCfg.email} & workspace cleared`;
+      } finally {
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          triggerBtn.innerHTML = origHtml;
+        }
+      }
+    } else {
+      await fallbackPdfEmailHandoff(pdfBlob, filename, snap, autoCfg.email);
+      customToast = `PDF generated for ${autoCfg.email} & workspace cleared`;
+    }
+  }
+
+  completeAndClearAudit(mode, { skipSave: true, toastMessage: customToast });
+}
+
+function completeAndClearAudit(mode = auditMode, { skipSave = false, toastMessage = null } = {}) {
+  const hasAnswers = mode === 'quick'
+    ? Object.keys(quickResults).length > 0
+    : Object.keys(results).length > 0;
+  const hasInfo = Object.values(storeInfo).some((v) => String(v || '').trim() !== '');
+
+  if (!skipSave && (hasAnswers || hasInfo)) {
     saveAuditToHistory(mode, { silent: true });
   }
 
@@ -1709,7 +1870,7 @@ function completeAndClearAudit(mode = auditMode) {
   syncStoreInfoToInputs();
   selectMode('quick');
   showScreen('info');
-  showToast(hasAnswers || hasInfo ? 'Audit saved to History & cleared for next assessment' : 'Workspace cleared');
+  showToast(toastMessage || (hasAnswers || hasInfo ? 'Audit saved to History & cleared for next assessment' : 'Workspace cleared'));
 }
 
 function renderHistory() {
@@ -2095,6 +2256,62 @@ function openShareAppSheet() {
   document.getElementById('share-app-overlay').classList.add('show');
 }
 
+function openWebhookSetupSheet() {
+  const body = document.getElementById('webhook-modal-body');
+  const current = localStorage.getItem(STORAGE_KEYS.webhook82732) || '';
+  const builtin = STORE_EMAIL_RULES['82732']?.webhookUrl || '';
+
+  body.innerHTML = `
+    <div class="share-tip-box">
+      <strong>How Store #82732 Auto-Email Works</strong>
+      When Store Number is <strong>82732</strong> and a partner taps <strong>Submit Audit &amp; Email PDF</strong>:
+      <br>1. A real binary <code>.pdf</code> report is generated automatically.
+      <br>2. If a Google Apps Script Web App URL is set below, it emails the PDF silently in the background to <strong>us1699727@starbucks.com</strong>.
+      <br>3. If no webhook URL is set (or offline), it downloads the PDF and launches Mail/Share addressed to <strong>us1699727@starbucks.com</strong>.
+    </div>
+    <div class="card" style="margin-bottom:0;">
+      <div class="field" style="border-bottom:none;">
+        <label for="webhook-url-input">Google Apps Script Web App URL</label>
+        <input id="webhook-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${esc(current || builtin)}">
+      </div>
+    </div>
+    <button type="button" class="btn-primary" id="btn-save-webhook">Save Webhook URL</button>
+    <button type="button" class="btn-secondary" id="btn-test-webhook">Test Webhook Connection</button>
+    <div class="share-tip-box">
+      <strong>One-Time Setup (Free Google Apps Script)</strong>
+      Copy <code>gas/Code.gs</code> from your GitHub repo into <a href="https://script.google.com" target="_blank" rel="noopener" style="color:var(--sb-green);font-weight:700;">script.google.com</a>, deploy as a <strong>Web app</strong> (Execute as: Me, Access: Anyone), and paste the <code>/exec</code> URL above.
+    </div>
+  `;
+
+  const input = body.querySelector('#webhook-url-input');
+  body.querySelector('#btn-save-webhook').addEventListener('click', () => {
+    const val = input.value.trim();
+    if (val) localStorage.setItem(STORAGE_KEYS.webhook82732, val);
+    else localStorage.removeItem(STORAGE_KEYS.webhook82732);
+    updateHeaderSub();
+    document.getElementById('webhook-overlay').classList.remove('show');
+    showToast(val ? 'Store #82732 webhook saved!' : 'Webhook cleared (using Mail/Share fallback)');
+  });
+
+  body.querySelector('#btn-test-webhook').addEventListener('click', async () => {
+    const val = input.value.trim();
+    if (!val) {
+      showToast('Paste a Google Apps Script /exec URL first');
+      return;
+    }
+    try {
+      const r = await fetch(val);
+      const data = await r.json().catch(() => ({}));
+      if (r.ok && data.status === 'ok') showToast('Webhook connected (Store #82732 ready)!');
+      else showToast('Responded, check Code.gs deployment');
+    } catch {
+      showToast('Could not reach webhook URL');
+    }
+  });
+
+  document.getElementById('webhook-overlay').classList.add('show');
+}
+
 // ── CONFIRM MODAL & RESET ────────────────────────────────────────────────────
 function openConfirmModal({ title, message, okLabel, onConfirm }) {
   document.getElementById('confirm-title').textContent = title;
@@ -2174,6 +2391,12 @@ function init() {
   document.getElementById('share-app-close')?.addEventListener('click', () => document.getElementById('share-app-overlay').classList.remove('show'));
   document.getElementById('share-app-overlay')?.addEventListener('click', (e) => {
     if (e.target.id === 'share-app-overlay') e.target.classList.remove('show');
+  });
+
+  document.getElementById('btn-setup-webhook')?.addEventListener('click', openWebhookSetupSheet);
+  document.getElementById('webhook-close-btn')?.addEventListener('click', () => document.getElementById('webhook-overlay').classList.remove('show'));
+  document.getElementById('webhook-overlay')?.addEventListener('click', (e) => {
+    if (e.target.id === 'webhook-overlay') e.target.classList.remove('show');
   });
 
   document.getElementById('dok-close-btn')?.addEventListener('click', closeDok);

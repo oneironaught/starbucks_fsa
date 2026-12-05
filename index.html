@@ -109,6 +109,19 @@
         </div>
       </div>
 
+      <div id="store-autoemail-banner" class="install-banner hidden" style="margin-bottom:14px;">
+        <div class="install-banner-body">
+          <div class="install-banner-icon" id="autoemail-banner-icon" style="color:var(--sb-green);"></div>
+          <div>
+            <strong>Store #82732 Auto-Email Active</strong>
+            <p id="autoemail-banner-sub">Submitting sends a PDF to us1699727@starbucks.com</p>
+          </div>
+        </div>
+        <div class="install-banner-actions">
+          <button type="button" class="btn-pill-mint" id="btn-setup-webhook">Setup</button>
+        </div>
+      </div>
+
       <div class="section-eyebrow">Select Audit Mode</div>
       <div class="mode-selector">
         <button type="button" class="mode-card selected" id="mode-quick-card">
@@ -267,6 +280,26 @@
         </div>
       </div>
       <div class="share-modal-body" id="share-app-body"></div>
+    </div>
+  </div>
+
+  <!-- STORE 82732 AUTO-EMAIL SETUP SHEET -->
+  <div class="sheet-overlay" id="webhook-overlay" role="dialog" aria-modal="true" aria-labelledby="webhook-title">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-header-row">
+          <div class="sheet-title-group">
+            <span class="sheet-icon" id="webhook-header-icon"></span>
+            <div>
+              <h3 id="webhook-title">Store #82732 Auto-Email</h3>
+              <p>PDF target: us1699727@starbucks.com</p>
+            </div>
+          </div>
+          <button type="button" class="btn-icon-close" id="webhook-close-btn" aria-label="Close auto-email setup"></button>
+        </div>
+      </div>
+      <div class="share-modal-body" id="webhook-modal-body"></div>
     </div>
   </div>
 
