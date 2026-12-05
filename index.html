@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3932">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SB Food Safety">
+  <meta name="description" content="Free shareable Starbucks-styled Food Safety Self-Assessment tool with Quick Audit, Full Assessment, DoK Quiz, History, and PDF/Link Export.">
+  <title>Starbucks Food Safety Self-Audit</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- TOP APP HEADER -->
+  <header class="app-header" id="app-header">
+    <div class="header-inner">
+      <div class="brand-lockup" onclick="window.__sbApp?.goHome()">
+        <div class="brand-emblem" id="brand-emblem"></div>
+        <div class="brand-text">
+          <h1>Starbucks Food Safety</h1>
+          <p id="header-sub">Store Self-Assessment</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="header-icon-btn" id="btn-ref" title="Quick Reference Standards" aria-label="Quick Reference Standards"></button>
+        <button class="header-icon-btn" id="btn-share-app" title="Share or Install App" aria-label="Share or Install App"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- SCREEN: Shared Report (when opened via #r= link) -->
+    <section id="screen-shared" class="screen content" aria-label="Shared Audit Report">
+      <div id="shared-container"></div>
+    </section>
+
+    <!-- SCREEN: Store Info -->
+    <section id="screen-info" class="screen active content" aria-label="Store Information">
+      <div id="install-banner" class="install-banner hidden">
+        <div class="install-banner-body">
+          <div class="install-banner-icon" id="install-banner-icon"></div>
+          <div>
+            <strong>Install SB Food Safety</strong>
+            <p>Add to your home screen for offline store walk-throughs.</p>
+          </div>
+        </div>
+        <div class="install-banner-actions">
+          <button class="btn-pill-mint" id="btn-install-pwa">Install</button>
+          <button class="btn-icon-ghost" id="btn-dismiss-install" aria-label="Dismiss"></button>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="hero-strip-eyebrow">STORE OPERATIONS · SELF-ASSESSMENT</div>
+        <h2>Food Safety Audit &amp; Compliance</h2>
+        <p>Complete a rapid shift check or full 4-section store walkthrough, verify partner knowledge, and share polished PDF or link reports.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header-dark">
+          <span class="card-header-icon" id="info-card-icon"></span>
+          <span>Store &amp; Assessment Details</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-store">Store Number</label>
+            <input id="f-store" type="text" inputmode="numeric" placeholder="e.g. 12345">
+          </div>
+          <div class="field">
+            <label for="f-district">District</label>
+            <input id="f-district" type="text" placeholder="District name">
+          </div>
+          <div class="field">
+            <label for="f-region">Region</label>
+            <input id="f-region" type="text" placeholder="Region name">
+          </div>
+          <div class="field">
+            <label for="f-manager">Store Manager</label>
+            <input id="f-manager" type="text" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label for="f-assessor">Assessor Name</label>
+            <input id="f-assessor" type="text" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label for="f-role">Assessor Role</label>
+            <input id="f-role" type="text" placeholder="e.g. Store Manager / SSV / DM">
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="f-date">Assessment Date</label>
+              <button type="button" class="mini-fill-btn" id="btn-fill-today">Today</button>
+            </div>
+            <input id="f-date" type="date">
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="f-start">Start Time</label>
+              <button type="button" class="mini-fill-btn" id="btn-fill-start">Now</button>
+            </div>
+            <input id="f-start" type="time">
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="f-end">End Time</label>
+              <button type="button" class="mini-fill-btn" id="btn-fill-end">Now</button>
+            </div>
+            <input id="f-end" type="time">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-eyebrow">Select Audit Mode</div>
+      <div class="mode-selector">
+        <button type="button" class="mode-card selected" id="mode-quick-card">
+          <div class="mode-card-icon quick" id="mode-quick-icon"></div>
+          <div class="mode-card-info">
+            <div class="mode-card-top">
+              <h3>Quick Self-Audit</h3>
+              <span class="mode-tag quick">~10 min</span>
+            </div>
+            <p>45 Critical &amp; Major checks across Open, Mid, or Close shifts with Close the Gap plan &amp; sign-off.</p>
+          </div>
+          <span class="mode-check" id="mode-quick-check"></span>
+        </button>
+
+        <button type="button" class="mode-card" id="mode-full-card">
+          <div class="mode-card-icon full" id="mode-full-icon"></div>
+          <div class="mode-card-info">
+            <div class="mode-card-top">
+              <h3>Full Assessment</h3>
+              <span class="mode-tag full">~30 min</span>
+            </div>
+            <p>All 4 sections (Behavior, Temperature, Pest, Contamination) including Minor standards &amp; detailed findings.</p>
+          </div>
+          <span class="mode-check" id="mode-full-check"></span>
+        </button>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="btn-primary" id="btn-start-audit">
+          <span>Start Audit</span>
+          <span class="btn-icon" id="start-arrow-icon"></span>
+        </button>
+        <button type="button" class="btn-danger-outline" id="btn-reset-open">
+          <span class="btn-icon" id="reset-btn-icon"></span>
+          <span>Reset / Clear Active Audit</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN: Quick Audit -->
+    <section id="screen-quick" class="screen content" aria-label="Quick Self-Audit">
+      <div id="quick-container"></div>
+    </section>
+
+    <!-- SCREEN: Full Assessment Sections -->
+    <section id="screen-sections" class="screen content" aria-label="Assessment Sections">
+      <div id="sections-container"></div>
+    </section>
+
+    <!-- SCREEN: Full Assessment Section Items -->
+    <section id="screen-items" class="screen content" aria-label="Section Standards">
+      <div id="items-container"></div>
+    </section>
+
+    <!-- SCREEN: Results / Summary -->
+    <section id="screen-summary" class="screen content" aria-label="Audit Results">
+      <div id="summary-container"></div>
+    </section>
+
+    <!-- SCREEN: History -->
+    <section id="screen-history" class="screen content" aria-label="Audit History">
+      <div id="history-container"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Primary Navigation">
+    <button type="button" class="nav-btn active" id="nav-info" data-screen="info">
+      <span class="nav-icon" id="nav-icon-info"></span>
+      <span>Info</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-audit" data-screen="audit">
+      <span class="nav-icon" id="nav-icon-audit"></span>
+      <span>Audit</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-summary" data-screen="summary">
+      <span class="nav-icon" id="nav-icon-summary"></span>
+      <span>Results</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-history" data-screen="history">
+      <span class="nav-icon" id="nav-icon-history"></span>
+      <span>History</span>
+    </button>
+  </nav>
+
+  <!-- CONFIRM / RESET MODAL -->
+  <div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <div class="modal-body">
+        <div class="modal-badge-icon" id="confirm-modal-icon"></div>
+        <h3 id="confirm-title">Reset Audit?</h3>
+        <p id="confirm-message">This will clear all active findings, notes, and store details. Saved history entries are kept.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn cancel" id="confirm-cancel">Cancel</button>
+        <button type="button" class="modal-btn danger" id="confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOK QUIZ BOTTOM SHEET -->
+  <div class="sheet-overlay" id="dok-overlay" role="dialog" aria-modal="true" aria-labelledby="dok-title">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-header-row">
+          <div class="sheet-title-group">
+            <span class="sheet-icon" id="dok-header-icon"></span>
+            <div>
+              <h3 id="dok-title">Demonstration of Knowledge</h3>
+              <p>2 randomized questions · 100% required to pass</p>
+            </div>
+          </div>
+          <button type="button" class="btn-icon-close" id="dok-close-btn" aria-label="Close quiz"></button>
+        </div>
+        <div class="dok-progress" id="dok-progress"></div>
+      </div>
+      <div id="dok-body"></div>
+    </div>
+  </div>
+
+  <!-- QUICK REFERENCE BOTTOM SHEET -->
+  <div class="sheet-overlay" id="ref-overlay" role="dialog" aria-modal="true" aria-labelledby="ref-title">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-header-row">
+          <div class="sheet-title-group">
+            <span class="sheet-icon" id="ref-header-icon"></span>
+            <div>
+              <h3 id="ref-title">Food Safety Quick Reference</h3>
+              <p>Key temperatures, times &amp; Big 9 allergens</p>
+            </div>
+          </div>
+          <button type="button" class="btn-icon-close" id="ref-close-btn" aria-label="Close quick reference"></button>
+        </div>
+      </div>
+      <div class="ref-list" id="ref-list"></div>
+    </div>
+  </div>
+
+  <!-- SHARE / INSTALL APP MODAL -->
+  <div class="sheet-overlay" id="share-app-overlay" role="dialog" aria-modal="true" aria-labelledby="share-app-title">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-header-row">
+          <div class="sheet-title-group">
+            <span class="sheet-icon" id="share-app-icon"></span>
+            <div>
+              <h3 id="share-app-title">Share &amp; Install App</h3>
+              <p>100% free · Works offline on iOS, Android &amp; Desktop</p>
+            </div>
+          </div>
+          <button type="button" class="btn-icon-close" id="share-app-close" aria-label="Close share modal"></button>
+        </div>
+      </div>
+      <div class="share-modal-body" id="share-app-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

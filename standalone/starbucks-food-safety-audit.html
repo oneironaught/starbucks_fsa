@@ -1,0 +1,5182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1E3932">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SB Food Safety">
+  <meta name="description" content="Free shareable Starbucks-styled Food Safety Self-Assessment tool with Quick Audit, Full Assessment, DoK Quiz, History, and PDF/Link Export.">
+  <title>Starbucks Food Safety Self-Audit</title>
+  
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root {
+  /* Official Starbucks Brand Palette */
+  --sb-green: #006241;       /* Primary Starbucks Green */
+  --sb-house: #1E3932;       /* Deep House Green */
+  --sb-accent: #00754A;      /* Interactive CTA Green */
+  --sb-mint: #D4E9E2;        /* Greenhouse Light Green */
+  --sb-mint-soft: #ECF5F1;   /* Subtle mint wash */
+  --sb-cream: #F2F0EB;       /* Warm Neutral Canvas */
+  --sb-surface: #FAF9F6;     /* Warm White Surface */
+  --sb-gold: #CBA258;        /* Siren Gold Accent */
+  --sb-gold-soft: #FBF6EA;
+  --sb-white: #FFFFFF;
+  --sb-ink: #1E2421;
+  --sb-muted: #5C6661;
+  --sb-border: #E2DFD7;
+
+  /* Semantic Status Colors */
+  --crit: #C62828;
+  --crit-bg: #FDECEA;
+  --crit-border: #F5C2C0;
+  --maj: #C86400;
+  --maj-bg: #FEF3E6;
+  --maj-border: #F7D3A8;
+  --min: #9A7200;
+  --min-bg: #FDF8E4;
+  --min-border: #EFE0A6;
+  --pass: #00754A;
+  --pass-bg: #D4E9E2;
+
+  /* Shadows & Radii */
+  --shadow-sm: 0 1px 3px rgba(30, 57, 50, 0.06), 0 1px 2px rgba(30, 57, 50, 0.04);
+  --shadow-md: 0 6px 18px rgba(30, 57, 50, 0.09);
+  --shadow-lg: 0 14px 36px rgba(30, 57, 50, 0.18);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  min-height: 100%;
+  background: var(--sb-cream);
+  color: var(--sb-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── HEADER ────────────────────────────────────────────────────────────────── */
+.app-header {
+  background: linear-gradient(135deg, var(--sb-house) 0%, #162B25 100%);
+  color: var(--sb-white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(15, 30, 25, 0.24);
+  border-bottom: 1px solid rgba(212, 233, 226, 0.12);
+}
+
+.header-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.brand-emblem {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.brand-emblem svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-text h1 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--sb-white);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-text p {
+  font-size: 12px;
+  color: var(--sb-mint);
+  opacity: 0.9;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.header-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 233, 226, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sb-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.header-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.header-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.header-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── APP SHELL & SCREENS ───────────────────────────────────────────────────── */
+.app-shell {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  animation: fadeSlide 0.18s ease-out;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content {
+  padding: 12px 14px calc(92px + env(safe-area-inset-bottom));
+}
+
+/* ── INSTALL BANNER ────────────────────────────────────────────────────────── */
+.install-banner {
+  background: var(--sb-mint-soft);
+  border: 1px solid #B8DDD0;
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.install-banner-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.install-banner-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.install-banner-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.install-banner strong {
+  font-size: 13px;
+  color: var(--sb-house);
+  display: block;
+}
+
+.install-banner p {
+  font-size: 12px;
+  color: var(--sb-muted);
+}
+
+.install-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-pill-mint {
+  background: var(--sb-green);
+  color: var(--sb-white);
+  border: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-icon-ghost {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--sb-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-icon-ghost svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── HERO STRIP ────────────────────────────────────────────────────────────── */
+.hero-strip {
+  background: linear-gradient(135deg, var(--sb-green) 0%, var(--sb-house) 100%);
+  color: var(--sb-white);
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-strip::after {
+  content: '';
+  position: absolute;
+  right: -28px;
+  top: -28px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(212, 233, 226, 0.1);
+  pointer-events: none;
+}
+
+.hero-strip-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: var(--sb-gold);
+  margin-bottom: 4px;
+}
+
+.hero-strip h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.hero-strip p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.45;
+}
+
+/* ── CARDS & FORM ──────────────────────────────────────────────────────────── */
+.card {
+  background: var(--sb-white);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--sb-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.card-header-dark {
+  background: var(--sb-house);
+  color: var(--sb-white);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.2px;
+}
+
+.card-header-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--sb-mint);
+  display: inline-flex;
+}
+
+.card-header-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .field:last-child {
+    grid-column: span 2;
+  }
+}
+
+.field {
+  padding: 10px 16px 11px;
+  border-bottom: 1px solid var(--sb-border);
+}
+
+@media (min-width: 600px) {
+  .field {
+    border-right: 1px solid var(--sb-border);
+  }
+  .field:nth-child(even),
+  .field:last-child {
+    border-right: none;
+  }
+  .field:last-child {
+    border-bottom: none;
+  }
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--sb-muted);
+}
+
+.mini-fill-btn {
+  border: 1px solid var(--sb-border);
+  background: var(--sb-surface);
+  color: var(--sb-green);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mini-fill-btn:hover {
+  background: var(--sb-mint-soft);
+}
+
+.field input, .field select {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--sb-ink);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 5px 0 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.field input::placeholder {
+  color: #A2A8A4;
+  font-weight: 400;
+}
+
+/* ── MODE SELECTOR ─────────────────────────────────────────────────────────── */
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--sb-muted);
+  margin: 14px 2px 8px;
+}
+
+.mode-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mode-card {
+  width: 100%;
+  text-align: left;
+  background: var(--sb-white);
+  border: 2px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 15px 14px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s, background 0.16s, transform 0.1s;
+}
+
+.mode-card:active {
+  transform: scale(0.99);
+}
+
+.mode-card.selected {
+  border-color: var(--sb-green);
+  background: var(--sb-mint-soft);
+}
+
+.mode-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mode-card-icon.quick {
+  background: var(--sb-gold-soft);
+  color: #9A7200;
+  border: 1px solid #EBD7A0;
+}
+
+.mode-card-icon.full {
+  background: var(--sb-mint);
+  color: var(--sb-house);
+  border: 1px solid #B5DACD;
+}
+
+.mode-card-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mode-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mode-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mode-card-info h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--sb-house);
+}
+
+.mode-card-info p {
+  font-size: 12.5px;
+  color: var(--sb-muted);
+  margin-top: 3px;
+}
+
+.mode-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.mode-tag.quick {
+  background: var(--maj-bg);
+  color: var(--maj);
+}
+
+.mode-tag.full {
+  background: var(--sb-mint);
+  color: var(--sb-house);
+}
+
+.mode-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--sb-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: transparent;
+  background: var(--sb-white);
+}
+
+.mode-card.selected .mode-check {
+  border-color: var(--sb-green);
+  background: var(--sb-green);
+  color: var(--sb-white);
+}
+
+.mode-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ── BUTTONS ───────────────────────────────────────────────────────────────── */
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--sb-accent);
+  color: var(--sb-white);
+  border: none;
+  border-radius: 999px;
+  padding: 15px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 117, 74, 0.25);
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  background: var(--sb-green);
+}
+
+.btn-primary:active {
+  transform: scale(0.985);
+}
+
+.btn-secondary {
+  width: 100%;
+  background: var(--sb-white);
+  color: var(--sb-house);
+  border: 1.5px solid var(--sb-green);
+  border-radius: 999px;
+  padding: 13px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-secondary:hover {
+  background: var(--sb-mint-soft);
+}
+
+.btn-danger-outline {
+  width: 100%;
+  background: var(--sb-white);
+  color: var(--crit);
+  border: 1.5px solid var(--crit-border);
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-danger-outline:hover {
+  background: var(--crit-bg);
+}
+
+.btn-icon {
+  width: 17px;
+  height: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── STICKY SUB-HEADERS & FILTER BARS ──────────────────────────────────────── */
+.sub-sticky-bar {
+  background: var(--sb-white);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sub-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sub-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.back-circle-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--sb-border);
+  background: var(--sb-surface);
+  color: var(--sb-house);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.back-circle-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.sub-title-wrap h2 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--sb-house);
+  line-height: 1.2;
+}
+
+.sub-title-wrap p {
+  font-size: 12px;
+  color: var(--sb-muted);
+}
+
+.live-score-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: var(--sb-mint);
+  color: var(--sb-house);
+}
+
+.live-score-pill.warn {
+  background: var(--maj-bg);
+  color: var(--maj);
+}
+
+.live-score-pill.danger {
+  background: var(--crit-bg);
+  color: var(--crit);
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--sb-cream);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sb-green), var(--sb-accent));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.search-filter-wrap {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.search-input-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+}
+
+.search-input-box svg {
+  width: 16px;
+  height: 16px;
+  color: var(--sb-muted);
+  flex-shrink: 0;
+}
+
+.search-input-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 13.5px;
+  color: var(--sb-ink);
+}
+
+.filter-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  border: 1px solid var(--sb-border);
+  background: var(--sb-white);
+  color: var(--sb-muted);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.filter-chip.active {
+  background: var(--sb-house);
+  border-color: var(--sb-house);
+  color: var(--sb-white);
+}
+
+/* ── SHIFT SELECTOR ────────────────────────────────────────────────────────── */
+.shift-card {
+  background: var(--sb-white);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.shift-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.shift-btn {
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--sb-border);
+  background: var(--sb-surface);
+  color: var(--sb-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.shift-btn.selected {
+  border-color: var(--sb-green);
+  background: var(--sb-mint-soft);
+  color: var(--sb-house);
+}
+
+/* ── RISK HEADERS & AUDIT ITEM CARDS ───────────────────────────────────────── */
+.risk-group {
+  margin-bottom: 14px;
+}
+
+.risk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--sb-white);
+}
+
+.risk-header.critical { background: var(--crit); }
+.risk-header.major { background: var(--maj); }
+.risk-header.minor { background: #B48400; }
+
+.risk-header-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.risk-header-left svg {
+  width: 15px;
+  height: 15px;
+}
+
+.audit-card {
+  background: var(--sb-white);
+  border: 1px solid var(--sb-border);
+  border-top: none;
+  border-left-width: 4px;
+  padding: 14px;
+  transition: background 0.15s;
+}
+
+.audit-card:last-child {
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+.audit-card.standalone {
+  border-top: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.audit-card.critical { border-left-color: var(--crit); }
+.audit-card.major { border-left-color: var(--maj); }
+.audit-card.minor { border-left-color: var(--sb-gold); }
+
+.audit-card.is-fail {
+  background: #FFF7F6;
+}
+
+.audit-card.is-pass {
+  background: #FAFCFB;
+}
+
+.item-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.item-id-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--sb-green);
+  background: var(--sb-mint-soft);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-risk-pill {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+}
+
+.item-risk-pill.critical { background: var(--crit-bg); color: var(--crit); }
+.item-risk-pill.major { background: var(--maj-bg); color: var(--maj); }
+.item-risk-pill.minor { background: var(--min-bg); color: var(--min); }
+
+.item-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--sb-ink);
+  line-height: 1.38;
+}
+
+.item-hint {
+  margin-top: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  color: #8A4B00;
+  background: var(--maj-bg);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.item-hint svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.findings-toggle {
+  margin-top: 8px;
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sb-muted);
+  cursor: pointer;
+}
+
+.findings-toggle-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.findings-toggle svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.15s;
+}
+
+.findings-toggle.open svg {
+  transform: rotate(180deg);
+}
+
+.findings-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.finding-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--sb-border);
+  background: var(--sb-white);
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--sb-muted);
+  transition: all 0.12s;
+}
+
+.finding-check.checked {
+  border-color: var(--crit-border);
+  background: var(--crit-bg);
+  color: var(--crit);
+  font-weight: 600;
+}
+
+.finding-box {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.5px solid #BFC4C0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: var(--sb-white);
+  color: transparent;
+}
+
+.finding-check.checked .finding-box {
+  background: var(--crit);
+  border-color: var(--crit);
+  color: var(--sb-white);
+}
+
+.finding-box svg {
+  width: 11px;
+  height: 11px;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 11px;
+}
+
+.result-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--sb-border);
+  background: var(--sb-white);
+  color: var(--sb-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.result-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.result-btn.selected-pass {
+  background: var(--pass);
+  border-color: var(--pass);
+  color: var(--sb-white);
+}
+
+.result-btn.selected-fail {
+  background: var(--crit);
+  border-color: var(--crit);
+  color: var(--sb-white);
+}
+
+.result-btn.selected-na,
+.result-btn.selected-no {
+  background: var(--sb-house);
+  border-color: var(--sb-house);
+  color: var(--sb-white);
+}
+
+.note-toggle-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--sb-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.note-toggle-btn:hover {
+  background: var(--sb-cream);
+  color: var(--sb-house);
+}
+
+.note-toggle-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.notes-field {
+  width: 100%;
+  margin-top: 9px;
+  padding: 9px 11px;
+  border: 1.5px solid var(--sb-border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  background: var(--sb-surface);
+  color: var(--sb-ink);
+  resize: vertical;
+  min-height: 62px;
+  outline: none;
+  display: none;
+}
+
+.notes-field.visible {
+  display: block;
+}
+
+.notes-field:focus {
+  border-color: var(--sb-green);
+  background: var(--sb-white);
+}
+
+.dok-trigger-btn {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--sb-green);
+  color: var(--sb-white);
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dok-trigger-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.dok-status-pill {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.dok-status-pill.pass { background: var(--pass-bg); color: var(--sb-house); }
+.dok-status-pill.fail { background: var(--crit-bg); color: var(--crit); }
+.dok-status-pill.pending { background: var(--sb-cream); color: var(--sb-muted); }
+
+.dok-status-pill svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ── SECTIONS LIST SCREEN ──────────────────────────────────────────────────── */
+.section-card {
+  width: 100%;
+  text-align: left;
+  background: var(--sb-white);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s, border-color 0.15s;
+}
+
+.section-card:hover {
+  border-color: var(--sb-green);
+}
+
+.section-card:active {
+  transform: scale(0.99);
+}
+
+.section-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--sb-mint-soft);
+  color: var(--sb-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.section-icon-box svg {
+  width: 23px;
+  height: 23px;
+}
+
+.section-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.section-info h3 {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--sb-house);
+}
+
+.section-info p {
+  font-size: 12px;
+  color: var(--sb-muted);
+  margin-top: 2px;
+}
+
+.section-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.section-progress-row .progress-track {
+  flex: 1;
+  margin-top: 0;
+}
+
+.section-count-txt {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.fail-pill {
+  background: var(--crit-bg);
+  color: var(--crit);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.chevron-icon {
+  width: 18px;
+  height: 18px;
+  color: #A8AFA9;
+  flex-shrink: 0;
+}
+
+/* ── CLOSE THE GAP & SIGN-OFF ──────────────────────────────────────────────── */
+.gap-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 12px 16px;
+  min-height: 92px;
+  font-size: 14px;
+  color: var(--sb-ink);
+  resize: vertical;
+  background: var(--sb-white);
+}
+
+/* ── RESULTS / SUMMARY SCREEN ──────────────────────────────────────────────── */
+.score-hero {
+  background: linear-gradient(135deg, var(--sb-house) 0%, var(--sb-green) 100%);
+  color: var(--sb-white);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.score-hero.status-warn {
+  background: linear-gradient(135deg, #6B4D00 0%, #9A7200 100%);
+}
+
+.score-hero.status-risk {
+  background: linear-gradient(135deg, #8B4100 0%, #C86400 100%);
+}
+
+.score-hero.status-fail {
+  background: linear-gradient(135deg, #7F1D1D 0%, #C62828 100%);
+}
+
+.score-gauge {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+.score-gauge svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.score-gauge-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-gauge-num strong {
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.score-gauge-num span {
+  font-size: 10px;
+  opacity: 0.8;
+}
+
+.score-hero-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.score-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.score-hero-info h2 {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.score-hero-info p {
+  font-size: 12.5px;
+  opacity: 0.88;
+  margin-top: 3px;
+}
+
+.mode-switch-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--sb-white);
+  border: 1px solid var(--sb-border);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 12px;
+}
+
+.mode-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--sb-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mode-switch-btn.active {
+  background: var(--sb-house);
+  color: var(--sb-white);
+}
+
+.summary-row {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--sb-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-row-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sb-ink);
+}
+
+.summary-row-meta {
+  font-size: 12px;
+  color: var(--sb-muted);
+  margin-top: 2px;
+}
+
+.summary-badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.export-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.export-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--sb-border);
+  background: var(--sb-white);
+  color: var(--sb-house);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.export-action-btn.primary {
+  background: var(--sb-green);
+  border-color: var(--sb-green);
+  color: var(--sb-white);
+}
+
+.export-action-btn.accent {
+  background: var(--sb-mint-soft);
+  border-color: #B8DDD0;
+  color: var(--sb-house);
+}
+
+.export-action-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── HISTORY SCREEN ────────────────────────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-tile {
+  background: var(--sb-white);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  padding: 12px 10px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-tile .num {
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--sb-house);
+}
+
+.stat-tile .lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--sb-muted);
+  margin-top: 2px;
+}
+
+.save-banner {
+  background: var(--sb-mint-soft);
+  border: 1.5px solid var(--sb-accent);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.save-banner-text {
+  font-size: 12.5px;
+  color: var(--sb-house);
+  font-weight: 600;
+}
+
+.history-card {
+  background: var(--sb-white);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.history-card-top {
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.history-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  color: var(--sb-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.history-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-info h4 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--sb-house);
+}
+
+.history-info p {
+  font-size: 12px;
+  color: var(--sb-muted);
+  margin-top: 2px;
+}
+
+.history-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.history-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.history-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--sb-border);
+  background: var(--sb-surface);
+}
+
+.history-btn {
+  border: none;
+  border-right: 1px solid var(--sb-border);
+  background: transparent;
+  padding: 10px 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sb-house);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.history-btn:last-child {
+  border-right: none;
+  color: var(--crit);
+}
+
+.history-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ── BOTTOM NAVIGATION ─────────────────────────────────────────────────────── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--sb-border);
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 120;
+}
+
+.bottom-nav > button {
+  flex: 1;
+  max-width: 190px;
+  border: none;
+  background: transparent;
+  padding: 9px 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--sb-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+}
+
+.bottom-nav > button.active {
+  color: var(--sb-green);
+}
+
+.bottom-nav > button.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 32px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--sb-green);
+}
+
+.nav-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+}
+
+.nav-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── MODALS & BOTTOM SHEETS ────────────────────────────────────────────────── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 28, 24, 0.56);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-card {
+  background: var(--sb-white);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 360px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-body {
+  padding: 22px 20px 16px;
+}
+
+.modal-badge-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--crit-bg);
+  color: var(--crit);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.modal-badge-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.modal-body h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--sb-house);
+}
+
+.modal-body p {
+  font-size: 13.5px;
+  color: var(--sb-muted);
+  margin-top: 6px;
+}
+
+.modal-actions {
+  display: flex;
+  border-top: 1px solid var(--sb-border);
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  background: var(--sb-white);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-btn.cancel {
+  color: var(--sb-muted);
+  border-right: 1px solid var(--sb-border);
+}
+
+.modal-btn.danger {
+  color: var(--crit);
+}
+
+.sheet-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 28, 24, 0.6);
+  z-index: 400;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet-overlay.show {
+  display: flex;
+}
+
+.sheet-panel {
+  background: var(--sb-white);
+  border-radius: 22px 22px 0 0;
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow-lg);
+}
+
+.sheet-handle {
+  width: 42px;
+  height: 4px;
+  background: #D6D3CB;
+  border-radius: 999px;
+  margin: 10px auto 0;
+}
+
+.sheet-header {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--sb-border);
+}
+
+.sheet-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sheet-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sheet-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--sb-mint-soft);
+  color: var(--sb-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sheet-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sheet-header h3 {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--sb-house);
+}
+
+.sheet-header p {
+  font-size: 12px;
+  color: var(--sb-muted);
+}
+
+.btn-icon-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--sb-border);
+  background: var(--sb-surface);
+  color: var(--sb-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-icon-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── DOK QUIZ ──────────────────────────────────────────────────────────────── */
+.dok-progress {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.dok-pip {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--sb-cream);
+}
+
+.dok-pip.active { background: var(--sb-gold); }
+.dok-pip.done { background: var(--sb-accent); }
+
+.dok-question {
+  padding: 18px 18px 12px;
+}
+
+.dok-q-num {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--sb-green);
+  margin-bottom: 6px;
+}
+
+.dok-q-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sb-house);
+}
+
+.dok-choices {
+  padding: 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dok-choice {
+  padding: 13px 15px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--sb-border);
+  background: var(--sb-white);
+  color: var(--sb-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+
+.dok-choice.correct,
+.dok-choice.reveal-correct {
+  background: var(--pass-bg);
+  border-color: var(--pass);
+  color: var(--sb-house);
+  font-weight: 700;
+}
+
+.dok-choice.wrong {
+  background: var(--crit-bg);
+  border-color: var(--crit);
+  color: var(--crit);
+}
+
+.dok-feedback {
+  margin: 14px 18px 0;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+}
+
+.dok-feedback.show { display: block; }
+.dok-feedback.pass { background: var(--pass-bg); color: var(--sb-house); }
+.dok-feedback.fail { background: var(--crit-bg); color: var(--crit); }
+
+.dok-next-btn {
+  margin: 14px 18px 0;
+  width: calc(100% - 36px);
+  display: none;
+}
+
+.dok-next-btn.show {
+  display: inline-flex;
+}
+
+.dok-result {
+  padding: 24px 20px 8px;
+  text-align: center;
+}
+
+.dok-result-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dok-result-badge.pass { background: var(--pass-bg); color: var(--pass); }
+.dok-result-badge.fail { background: var(--crit-bg); color: var(--crit); }
+
+.dok-result-badge svg {
+  width: 30px;
+  height: 30px;
+}
+
+.dok-result h3 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--sb-house);
+}
+
+.dok-result p {
+  font-size: 13.5px;
+  color: var(--sb-muted);
+  margin-top: 6px;
+  margin-bottom: 18px;
+}
+
+/* ── QUICK REFERENCE & SHARE APP SHEETS ────────────────────────────────────── */
+.ref-list {
+  padding: 14px 18px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ref-item {
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  background: var(--sb-surface);
+}
+
+.ref-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ref-item strong {
+  font-size: 13px;
+  color: var(--sb-house);
+}
+
+.ref-val {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--sb-green);
+  font-variant-numeric: tabular-nums;
+}
+
+.ref-item p {
+  font-size: 12px;
+  color: var(--sb-muted);
+  margin-top: 3px;
+}
+
+.share-modal-body {
+  padding: 16px 18px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.share-tip-box {
+  background: var(--sb-surface);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 13px;
+  font-size: 12.5px;
+  color: var(--sb-muted);
+}
+
+.share-tip-box strong {
+  color: var(--sb-house);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ── EMPTY STATE & TOAST ───────────────────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 36px 20px;
+  background: var(--sb-white);
+  border: 1px solid var(--sb-border);
+  border-radius: var(--radius-md);
+  color: var(--sb-muted);
+}
+
+.empty-state-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sb-mint-soft);
+  color: var(--sb-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+}
+
+.empty-state-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--sb-house);
+  color: var(--sb-white);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s;
+  z-index: 500;
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.shared-banner {
+  background: var(--sb-gold-soft);
+  border: 1.5px solid var(--sb-gold);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shared-banner strong {
+  color: var(--sb-house);
+  font-size: 13.5px;
+  display: block;
+}
+
+.shared-banner p {
+  font-size: 12px;
+  color: var(--sb-muted);
+}
+
+@media print {
+  .app-header, .bottom-nav, .no-print { display: none !important; }
+  body { background: white; }
+  .content { padding: 0; }
+}
+
+</style>
+</head>
+<body>
+  <!-- TOP APP HEADER -->
+  <header class="app-header" id="app-header">
+    <div class="header-inner">
+      <div class="brand-lockup" onclick="window.__sbApp?.goHome()">
+        <div class="brand-emblem" id="brand-emblem"></div>
+        <div class="brand-text">
+          <h1>Starbucks Food Safety</h1>
+          <p id="header-sub">Store Self-Assessment</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="header-icon-btn" id="btn-ref" title="Quick Reference Standards" aria-label="Quick Reference Standards"></button>
+        <button class="header-icon-btn" id="btn-share-app" title="Share or Install App" aria-label="Share or Install App"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- SCREEN: Shared Report (when opened via #r= link) -->
+    <section id="screen-shared" class="screen content" aria-label="Shared Audit Report">
+      <div id="shared-container"></div>
+    </section>
+
+    <!-- SCREEN: Store Info -->
+    <section id="screen-info" class="screen active content" aria-label="Store Information">
+      <div id="install-banner" class="install-banner hidden">
+        <div class="install-banner-body">
+          <div class="install-banner-icon" id="install-banner-icon"></div>
+          <div>
+            <strong>Install SB Food Safety</strong>
+            <p>Add to your home screen for offline store walk-throughs.</p>
+          </div>
+        </div>
+        <div class="install-banner-actions">
+          <button class="btn-pill-mint" id="btn-install-pwa">Install</button>
+          <button class="btn-icon-ghost" id="btn-dismiss-install" aria-label="Dismiss"></button>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="hero-strip-eyebrow">STORE OPERATIONS · SELF-ASSESSMENT</div>
+        <h2>Food Safety Audit &amp; Compliance</h2>
+        <p>Complete a rapid shift check or full 4-section store walkthrough, verify partner knowledge, and share polished PDF or link reports.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header-dark">
+          <span class="card-header-icon" id="info-card-icon"></span>
+          <span>Store &amp; Assessment Details</span>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-store">Store Number</label>
+            <input id="f-store" type="text" inputmode="numeric" placeholder="e.g. 12345">
+          </div>
+          <div class="field">
+            <label for="f-district">District</label>
+            <input id="f-district" type="text" placeholder="District name">
+          </div>
+          <div class="field">
+            <label for="f-region">Region</label>
+            <input id="f-region" type="text" placeholder="Region name">
+          </div>
+          <div class="field">
+            <label for="f-manager">Store Manager</label>
+            <input id="f-manager" type="text" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label for="f-assessor">Assessor Name</label>
+            <input id="f-assessor" type="text" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label for="f-role">Assessor Role</label>
+            <input id="f-role" type="text" placeholder="e.g. Store Manager / SSV / DM">
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="f-date">Assessment Date</label>
+              <button type="button" class="mini-fill-btn" id="btn-fill-today">Today</button>
+            </div>
+            <input id="f-date" type="date">
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="f-start">Start Time</label>
+              <button type="button" class="mini-fill-btn" id="btn-fill-start">Now</button>
+            </div>
+            <input id="f-start" type="time">
+          </div>
+          <div class="field">
+            <div class="field-label-row">
+              <label for="f-end">End Time</label>
+              <button type="button" class="mini-fill-btn" id="btn-fill-end">Now</button>
+            </div>
+            <input id="f-end" type="time">
+          </div>
+        </div>
+      </div>
+
+      <div class="section-eyebrow">Select Audit Mode</div>
+      <div class="mode-selector">
+        <button type="button" class="mode-card selected" id="mode-quick-card">
+          <div class="mode-card-icon quick" id="mode-quick-icon"></div>
+          <div class="mode-card-info">
+            <div class="mode-card-top">
+              <h3>Quick Self-Audit</h3>
+              <span class="mode-tag quick">~10 min</span>
+            </div>
+            <p>45 Critical &amp; Major checks across Open, Mid, or Close shifts with Close the Gap plan &amp; sign-off.</p>
+          </div>
+          <span class="mode-check" id="mode-quick-check"></span>
+        </button>
+
+        <button type="button" class="mode-card" id="mode-full-card">
+          <div class="mode-card-icon full" id="mode-full-icon"></div>
+          <div class="mode-card-info">
+            <div class="mode-card-top">
+              <h3>Full Assessment</h3>
+              <span class="mode-tag full">~30 min</span>
+            </div>
+            <p>All 4 sections (Behavior, Temperature, Pest, Contamination) including Minor standards &amp; detailed findings.</p>
+          </div>
+          <span class="mode-check" id="mode-full-check"></span>
+        </button>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" class="btn-primary" id="btn-start-audit">
+          <span>Start Audit</span>
+          <span class="btn-icon" id="start-arrow-icon"></span>
+        </button>
+        <button type="button" class="btn-danger-outline" id="btn-reset-open">
+          <span class="btn-icon" id="reset-btn-icon"></span>
+          <span>Reset / Clear Active Audit</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN: Quick Audit -->
+    <section id="screen-quick" class="screen content" aria-label="Quick Self-Audit">
+      <div id="quick-container"></div>
+    </section>
+
+    <!-- SCREEN: Full Assessment Sections -->
+    <section id="screen-sections" class="screen content" aria-label="Assessment Sections">
+      <div id="sections-container"></div>
+    </section>
+
+    <!-- SCREEN: Full Assessment Section Items -->
+    <section id="screen-items" class="screen content" aria-label="Section Standards">
+      <div id="items-container"></div>
+    </section>
+
+    <!-- SCREEN: Results / Summary -->
+    <section id="screen-summary" class="screen content" aria-label="Audit Results">
+      <div id="summary-container"></div>
+    </section>
+
+    <!-- SCREEN: History -->
+    <section id="screen-history" class="screen content" aria-label="Audit History">
+      <div id="history-container"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Primary Navigation">
+    <button type="button" class="nav-btn active" id="nav-info" data-screen="info">
+      <span class="nav-icon" id="nav-icon-info"></span>
+      <span>Info</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-audit" data-screen="audit">
+      <span class="nav-icon" id="nav-icon-audit"></span>
+      <span>Audit</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-summary" data-screen="summary">
+      <span class="nav-icon" id="nav-icon-summary"></span>
+      <span>Results</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-history" data-screen="history">
+      <span class="nav-icon" id="nav-icon-history"></span>
+      <span>History</span>
+    </button>
+  </nav>
+
+  <!-- CONFIRM / RESET MODAL -->
+  <div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <div class="modal-body">
+        <div class="modal-badge-icon" id="confirm-modal-icon"></div>
+        <h3 id="confirm-title">Reset Audit?</h3>
+        <p id="confirm-message">This will clear all active findings, notes, and store details. Saved history entries are kept.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn cancel" id="confirm-cancel">Cancel</button>
+        <button type="button" class="modal-btn danger" id="confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOK QUIZ BOTTOM SHEET -->
+  <div class="sheet-overlay" id="dok-overlay" role="dialog" aria-modal="true" aria-labelledby="dok-title">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-header-row">
+          <div class="sheet-title-group">
+            <span class="sheet-icon" id="dok-header-icon"></span>
+            <div>
+              <h3 id="dok-title">Demonstration of Knowledge</h3>
+              <p>2 randomized questions · 100% required to pass</p>
+            </div>
+          </div>
+          <button type="button" class="btn-icon-close" id="dok-close-btn" aria-label="Close quiz"></button>
+        </div>
+        <div class="dok-progress" id="dok-progress"></div>
+      </div>
+      <div id="dok-body"></div>
+    </div>
+  </div>
+
+  <!-- QUICK REFERENCE BOTTOM SHEET -->
+  <div class="sheet-overlay" id="ref-overlay" role="dialog" aria-modal="true" aria-labelledby="ref-title">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-header-row">
+          <div class="sheet-title-group">
+            <span class="sheet-icon" id="ref-header-icon"></span>
+            <div>
+              <h3 id="ref-title">Food Safety Quick Reference</h3>
+              <p>Key temperatures, times &amp; Big 9 allergens</p>
+            </div>
+          </div>
+          <button type="button" class="btn-icon-close" id="ref-close-btn" aria-label="Close quick reference"></button>
+        </div>
+      </div>
+      <div class="ref-list" id="ref-list"></div>
+    </div>
+  </div>
+
+  <!-- SHARE / INSTALL APP MODAL -->
+  <div class="sheet-overlay" id="share-app-overlay" role="dialog" aria-modal="true" aria-labelledby="share-app-title">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-header-row">
+          <div class="sheet-title-group">
+            <span class="sheet-icon" id="share-app-icon"></span>
+            <div>
+              <h3 id="share-app-title">Share &amp; Install App</h3>
+              <p>100% free · Works offline on iOS, Android &amp; Desktop</p>
+            </div>
+          </div>
+          <button type="button" class="btn-icon-close" id="share-app-close" aria-label="Close share modal"></button>
+        </div>
+      </div>
+      <div class="share-modal-body" id="share-app-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+(() => {
+// Crisp inline SVG icon library styled for Starbucks Store Operations UI
+
+const ICONS = {
+  sirenShield: `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <circle cx="18" cy="18" r="17" fill="#006241" stroke="rgba(212,233,226,0.45)" stroke-width="1.5"/>
+    <path d="M11.5 14.5h13l-1.2 10.6c-.2 1.4-1.4 2.4-2.8 2.4h-5c-1.4 0-2.6-1-2.8-2.4L11.5 14.5z" fill="#FFFFFF"/>
+    <path d="M12 18h12l-.6 4.8H12.6L12 18z" fill="#D4E9E2"/>
+    <rect x="10.5" y="12" width="15" height="2.2" rx="1.1" fill="#FFFFFF"/>
+    <path d="M12.8 10.5c0-.8.7-1.5 1.5-1.5h7.4c.8 0 1.5.7 1.5 1.5V12H12.8v-1.5z" fill="#F2F0EB"/>
+    <circle cx="18" cy="20.4" r="2.6" fill="#006241"/>
+    <path d="M16.9 20.4l.8.8 1.5-1.5" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 5.2l.7 1.6 1.6.7-1.6.7L18 9.8l-.7-1.6-1.6-.7 1.6-.7z" fill="#CBA258"/>
+  </svg>`,
+
+  info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    <polyline points="9 22 9 12 15 12 15 22"/>
+  </svg>`,
+
+  audit: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 11l3 3L22 4"/>
+    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+  </svg>`,
+
+  results: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M18 20V10"/>
+    <path d="M12 20V4"/>
+    <path d="M6 20v-6"/>
+  </svg>`,
+
+  history: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"/>
+    <polyline points="12 7 12 12 15.5 14"/>
+  </svg>`,
+
+  behavior: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+    <circle cx="9" cy="7" r="4"/>
+    <path d="M19 8l2 2 4-4" transform="translate(-2 2) scale(0.9)"/>
+  </svg>`,
+
+  temperature: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+    <circle cx="11.5" cy="17.5" r="1.5" fill="currentColor"/>
+  </svg>`,
+
+  pest: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    <path d="M9 12l2 2 4-4"/>
+  </svg>`,
+
+  contamination: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+    <path d="M9.5 14.5l1.8 1.8 3.2-3.6"/>
+  </svg>`,
+
+  bolt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+  </svg>`,
+
+  clipboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="8" y="2" width="8" height="4" rx="1"/>
+    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+    <path d="M9 12h6M9 16h4"/>
+  </svg>`,
+
+  critical: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/>
+    <line x1="12" y1="8" x2="12" y2="12.5"/>
+    <line x1="12" y1="16" x2="12.01" y2="16"/>
+  </svg>`,
+
+  major: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+    <line x1="12" y1="9" x2="12" y2="13"/>
+    <line x1="12" y1="17" x2="12.01" y2="17"/>
+  </svg>`,
+
+  minor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <line x1="12" y1="16" x2="12" y2="12"/>
+    <line x1="12" y1="8" x2="12.01" y2="8"/>
+  </svg>`,
+
+  check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="20 6 9 17 4 12"/>
+  </svg>`,
+
+  checkCircle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+    <polyline points="22 4 12 14.01 9 11.01"/>
+  </svg>`,
+
+  x: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="18" y1="6" x2="6" y2="18"/>
+    <line x1="6" y1="6" x2="18" y2="18"/>
+  </svg>`,
+
+  xCircle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <line x1="15" y1="9" x2="9" y2="15"/>
+    <line x1="9" y1="9" x2="15" y2="15"/>
+  </svg>`,
+
+  search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="8"/>
+    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+  </svg>`,
+
+  share: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="18" cy="5" r="3"/>
+    <circle cx="6" cy="12" r="3"/>
+    <circle cx="18" cy="19" r="3"/>
+    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+  </svg>`,
+
+  link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+  </svg>`,
+
+  copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </svg>`,
+
+  mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+    <polyline points="22,6 12,13 2,6"/>
+  </svg>`,
+
+  printer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="6 9 6 2 18 2 18 9"/>
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+    <rect x="6" y="14" width="12" height="8"/>
+  </svg>`,
+
+  save: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+    <polyline points="17 21 17 13 7 13 7 21"/>
+    <polyline points="7 3 7 8 15 8"/>
+  </svg>`,
+
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="3 6 5 6 21 6"/>
+    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+  </svg>`,
+
+  refresh: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="23 4 23 10 17 10"/>
+    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+  </svg>`,
+
+  book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+  </svg>`,
+
+  note: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+  </svg>`,
+
+  quiz: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+    <line x1="12" y1="17" x2="12.01" y2="17"/>
+  </svg>`,
+
+  chevronRight: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="9 18 15 12 9 6"/>
+  </svg>`,
+
+  chevronLeft: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="15 18 9 12 15 6"/>
+  </svg>`,
+
+  chevronDown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="6 9 12 15 18 9"/>
+  </svg>`,
+
+  download: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="7 10 12 15 17 10"/>
+    <line x1="12" y1="15" x2="12" y2="3"/>
+  </svg>`,
+
+  upload: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+    <polyline points="17 8 12 3 7 8"/>
+    <line x1="12" y1="3" x2="12" y2="15"/>
+  </svg>`,
+
+  pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <line x1="12" y1="16" x2="12" y2="12"/>
+    <line x1="12" y1="8" x2="12.01" y2="8"/>
+  </svg>`
+};
+
+// Official Starbucks Food Safety Self-Assessment Data
+// Preserved verbatim from AuditYourself standards, quick-audit checklist, and DoK bank.
+
+const SECTIONS = [
+  { id: 's1', name: 'Behavior', subtitle: 'Illness, handwashing, attire, training & signage', icon: 'behavior', color: '#006241' },
+  { id: 's2', name: 'Temperature', subtitle: 'Cold holding, hot holding, TPHC, cooling & logs', icon: 'temperature', color: '#1E3932' },
+  { id: 's3', name: 'Pest', subtitle: 'Pest activity, entry prevention, harborage & plumbing', icon: 'pest', color: '#3D5A45' },
+  { id: 's4', name: 'Contamination', subtitle: 'Warewashing, sanitizer, ice, chemicals & cleanliness', icon: 'contamination', color: '#00754A' },
+];
+
+const ITEMS = [
+  // ── SECTION 1: BEHAVIOR ──
+  ['s1','CRITICAL','1.1a','Not Working While Ill; Proper Bandage Use','Working with severe cough/runny nose'],
+  ['s1','CRITICAL','1.1a','Not Working While Ill; Proper Bandage Use','Working with acute diarrhea/vomiting/jaundice'],
+  ['s1','CRITICAL','1.1a','Not Working While Ill; Proper Bandage Use','Working with fever/chills/sore throat'],
+  ['s1','CRITICAL','1.1a','Not Working While Ill; Proper Bandage Use','Working with exposed infected lesion on hand/wrist/arm'],
+  ['s1','CRITICAL','1.1a','Not Working While Ill; Proper Bandage Use','Exposed bandages on hand not covered by single-use glove'],
+  ['s1','CRITICAL','1.1b','No Bare Hand Contact with Food','Touched ice with bare hands'],
+  ['s1','CRITICAL','1.1b','No Bare Hand Contact with Food','Touched ready-to-eat food with bare hands'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands after using restroom'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands before putting on gloves'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands before starting shift / after breaks'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands after cleaning tasks'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands after blowing nose'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands after bussing tables or handling dirty dishes'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands after eating/drinking/smoking/chewing gum'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands after wiping hands on apron'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands after touching face/hair/skin'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands after coughing/sneezing into hands'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands after handling trash/recycling/compost'],
+  ['s1','CRITICAL','1.1c','Proper Handwashing at Appropriate Times','Did not wash hands after handling customers personal cups'],
+  ['s1','CRITICAL','1.1d','Proper Handwashing Procedures Followed','Washed hands without using soap'],
+  ['s1','CRITICAL','1.1d','Proper Handwashing Procedures Followed','Did not perform 10-15 second scrub'],
+  ['s1','CRITICAL','1.1d','Proper Handwashing Procedures Followed','Did not use paper towel or air-blower to dry hands'],
+  ['s1','CRITICAL','1.1d','Proper Handwashing Procedures Followed','Handwashing not performed in designated hand sink'],
+  ['s1','CRITICAL','1.1d','Proper Handwashing Procedures Followed','Mixology Bar Only — Did not perform double handwashing procedure'],
+  ['s1','MAJOR','1.2a','Hand Sinks Accessible, Stocked and Used Properly','Access to restroom hand sink blocked'],
+  ['s1','MAJOR','1.2a','Hand Sinks Accessible, Stocked and Used Properly','Access to BoH hand sink blocked'],
+  ['s1','MAJOR','1.2a','Hand Sinks Accessible, Stocked and Used Properly','Access to drive-thru hand sink blocked'],
+  ['s1','MAJOR','1.2a','Hand Sinks Accessible, Stocked and Used Properly','Access to FoH hand sink blocked'],
+  ['s1','MAJOR','1.2a','Hand Sinks Accessible, Stocked and Used Properly','Items stored on/in hand sink'],
+  ['s1','MAJOR','1.2a','Hand Sinks Accessible, Stocked and Used Properly','Dumping/rinsing observed at dedicated hand sink'],
+  ['s1','MAJOR','1.2a','Hand Sinks Accessible, Stocked and Used Properly','Soap dispenser is empty / not functioning / not present'],
+  ['s1','MAJOR','1.2a','Hand Sinks Accessible, Stocked and Used Properly','Paper towel dispenser/dryer empty / not functioning / not present'],
+  ['s1','MAJOR','1.2b','Fingernails / Hair / Jewelry to Standard','Hair beyond shoulder length not restrained'],
+  ['s1','MAJOR','1.2b','Fingernails / Hair / Jewelry to Standard','Fingernails not trimmed/clean or have coating (artificial/polished)'],
+  ['s1','MAJOR','1.2b','Fingernails / Hair / Jewelry to Standard','Food handler wearing jewelry on the wrist'],
+  ['s1','MAJOR','1.2b','Fingernails / Hair / Jewelry to Standard','Food handler wearing more than 1 plain ring'],
+  ['s1','MAJOR','1.2c','Demonstration of Knowledge','DoK questions answered correctly — select 3 to assess'],
+  ['s1','MAJOR','1.2d','Barista Food/Beverage Stored Properly','Barista food in BoH refrigerator not in designated/covered container'],
+  ['s1','MAJOR','1.2d','Barista Food/Beverage Stored Properly','Barista food improperly stored in FoH area'],
+  ['s1','MAJOR','1.2d','Barista Food/Beverage Stored Properly','Barista food stored on shelving next to dry goods / clean smallwares'],
+  ['s1','MAJOR','1.2d','Barista Food/Beverage Stored Properly','Barista food container not labeled Barista Food'],
+  ['s1','MAJOR','1.2e','Eating, Drinking and Smoking','Eating in Bar Area/food storage/prep area/BOH'],
+  ['s1','MAJOR','1.2e','Eating, Drinking and Smoking','Drinking in Bar Area/food storage/prep area/BOH'],
+  ['s1','MAJOR','1.2e','Eating, Drinking and Smoking','Smoking/vaping in food service area'],
+  ['s1','MAJOR','1.2e','Eating, Drinking and Smoking','Chewing tobacco or gum in food service area'],
+  ['s1','MINOR','1.3a','Barista Uniforms Maintained Clean','Apron not removed prior to going on break/restroom/cleaning/taking out trash'],
+  ['s1','MINOR','1.3a','Barista Uniforms Maintained Clean','Apron is visibly dirty at the beginning of shift'],
+  ['s1','MINOR','1.3b','Non-Food Personal Belongings Stored Properly','Personal belongings not stored separately from food/food-contact areas'],
+  ['s1','MINOR','1.3c','Food Safety Training/Certification Present and Valid','No SM proof of food safety manager certification on site'],
+  ['s1','MINOR','1.3c','Food Safety Training/Certification Present and Valid','No ASM proof of food safety manager certification on site'],
+  ['s1','MINOR','1.3c','Food Safety Training/Certification Present and Valid','SM/ASM food safety manager certification is expired'],
+  ['s1','MINOR','1.3d','Health Department Reports and Permit on File','Health inspection report not on file'],
+  ['s1','MINOR','1.3d','Health Department Reports and Permit on File','Health inspection is beyond 5 years old'],
+  ['s1','MINOR','1.3d','Health Department Reports and Permit on File','Food service license/permit expired beyond 6 months'],
+  ['s1','MINOR','1.3d','Health Department Reports and Permit on File','No food service license/permit to operate on site'],
+  ['s1','MINOR','1.3e','Food Safety Signage Present','Handwashing sign not present'],
+  ['s1','MINOR','1.3e','Food Safety Signage Present','Allergen poster not present'],
+  ['s1','MINOR','1.3e','Food Safety Signage Present','Allergen sign not present in the pastry case'],
+  ['s1','MINOR','1.3e','Food Safety Signage Present','Allergen disclosure not present on menu board'],
+  ['s1','MINOR','1.3e','Food Safety Signage Present','Consumer advisory not present on menu board where required'],
+  ['s1','MINOR','1.3e','Food Safety Signage Present','TCS food displayed ambient missing For Display Only signage'],
+  ['s1','MINOR','1.3e','Food Safety Signage Present','Compartment sink not labeled WASH/RINSE/SANITIZE or in correct order'],
+  // ── SECTION 2: TEMPERATURE ──
+  ['s2','CRITICAL','2.1a','Adequate Refrigeration for TCS Foods','Store operating with a complete lack of refrigeration for TCS foods'],
+  ['s2','CRITICAL','2.1b','Critical Temperature Abuse Prevented','Milk carafes or TCS Foods held above 42°F (41°F CAN)'],
+  ['s2','CRITICAL','2.1b','Critical Temperature Abuse Prevented','TCS foods stored out of refrigeration above 42°F'],
+  ['s2','CRITICAL','2.1b','Critical Temperature Abuse Prevented','TCS foods in display case above 42°F'],
+  ['s2','CRITICAL','2.1b','Critical Temperature Abuse Prevented','TCS foods in FoH refrigeration above 42°F'],
+  ['s2','CRITICAL','2.1b','Critical Temperature Abuse Prevented','TCS foods in BoH refrigeration above 42°F'],
+  ['s2','CRITICAL','2.1b','Critical Temperature Abuse Prevented','TCS foods held in ice bath above 42°F'],
+  ['s2','CRITICAL','2.1b','Critical Temperature Abuse Prevented','TCS foods in refrigerated dispensing equipment above 42°F'],
+  ['s2','CRITICAL','2.1c','Stores Using TPHC — Proper Procedures','Product not monitored with time removed from refrigeration'],
+  ['s2','CRITICAL','2.1c','Stores Using TPHC — Proper Procedures','Product held with time has exceeded 4-hour limit'],
+  ['s2','CRITICAL','2.1d','Proper Reheating / Hot Holding Procedures','Product not reheated to minimum 165°F (74°C)'],
+  ['s2','CRITICAL','2.1d','Proper Reheating / Hot Holding Procedures','Reheating not done rapidly — items in danger zone more than 2 hours'],
+  ['s2','CRITICAL','2.1d','Proper Reheating / Hot Holding Procedures','Items in hot holding not held at 140°F or above'],
+  ['s2','CRITICAL','2.1e','Proper Cooling Procedures','TCS foods not at or below 70°F within 2 hours of cooling'],
+  ['s2','CRITICAL','2.1e','Proper Cooling Procedures','TCS foods not at or below 41°F within 6 hours of cooling'],
+  ['s2','CRITICAL','2.1e','Proper Cooling Procedures','TCS foods prepared from ambient not cooled to below 41°F within 4 hours'],
+  ['s2','CRITICAL','2.1f','Proper Thawing / Slacking Procedures','TCS product thawing at room temperature'],
+  ['s2','CRITICAL','2.1f','Proper Thawing / Slacking Procedures','TCS product thawing in unapproved sink'],
+  ['s2','CRITICAL','2.1f','Proper Thawing / Slacking Procedures','TCS product thawing in standing/running water above 70°F'],
+  ['s2','CRITICAL','2.1f','Proper Thawing / Slacking Procedures','TCS product thawing below/on top of the warming oven'],
+  ['s2','CRITICAL','2.1g','Proper Internal Cooking Temperatures','Tea brewed with ambient or cold water'],
+  ['s2','CRITICAL','2.1g','Proper Internal Cooking Temperatures','Fruits/Vegetables/Starches/Dairy cooked below 145°F'],
+  ['s2','CRITICAL','2.1g','Proper Internal Cooking Temperatures','Fresh Shell Eggs cooked below 155°F for 15 seconds'],
+  ['s2','CRITICAL','2.1g','Proper Internal Cooking Temperatures','Beef/Pork (whole cuts), Fish and Seafood cooked below 145°F'],
+  ['s2','CRITICAL','2.1g','Proper Internal Cooking Temperatures','Ground Beef/Pork/Fish cooked below 155°F (CAN)'],
+  ['s2','CRITICAL','2.1g','Proper Internal Cooking Temperatures','Poultry and Rolled/Stuffed Meats cooked below 165°F (CAN)'],
+  ['s2','MAJOR','2.2a','Refrigeration Units Within Required Temperature','FoH Refrigerator air temp above 41°F (40°F CAN)'],
+  ['s2','MAJOR','2.2a','Refrigeration Units Within Required Temperature','BoH Refrigerator air temp above 41°F (40°F CAN)'],
+  ['s2','MAJOR','2.2a','Refrigeration Units Within Required Temperature','Refrigerated display case air temp above 41°F (40°F CAN)'],
+  ['s2','MAJOR','2.2a','Refrigeration Units Within Required Temperature','Other refrigeration air temp above 41°F (40°F CAN)'],
+  ['s2','MAJOR','2.2b','Product Thermometer Present and Working Properly','Product thermometer not present'],
+  ['s2','MAJOR','2.2b','Product Thermometer Present and Working Properly','Product thermometer not functioning or calibrated properly'],
+  ['s2','MAJOR','2.2c','Stores Using TPHC — Written Procedures Available','Unable to produce any written procedures for time used as a control'],
+  ['s2','MAJOR','2.2d','Temperature Logs Completed','Closing shift temps missing for refrigerators/freezers'],
+  ['s2','MAJOR','2.2d','Temperature Logs Completed','Opening shift temps missing for refrigerators/freezers'],
+  ['s2','MAJOR','2.2d','Temperature Logs Completed','Mid-day temps missing for refrigerated display case'],
+  ['s2','MAJOR','2.2d','Temperature Logs Completed','Received TCS food temperatures missing'],
+  ['s2','MAJOR','2.2d','Temperature Logs Completed','Steps taken to correct issue not noted when required'],
+  ['s2','MAJOR','2.2d','Temperature Logs Completed','Temperature logs have complete day(s)/week(s) missing'],
+  ['s2','MINOR','2.3a','Frozen Product Held Solidly Frozen','Frozen product is unfrozen or partially thawed'],
+  ['s2','MINOR','2.3b','Internal Thermometer Present and Working Properly','FoH Internal thermometer not present / located in rear of unit / broken'],
+  ['s2','MINOR','2.3b','Internal Thermometer Present and Working Properly','BoH Internal thermometer not present in fridge/freezer / broken'],
+  ['s2','MINOR','2.3b','Internal Thermometer Present and Working Properly','Display case internal thermometer not present / located in rear / broken'],
+  ['s2','MINOR','2.3b','Internal Thermometer Present and Working Properly','Other refrigeration internal thermometer not present / broken'],
+  ['s2','MINOR','2.3c','Gaskets in Good Repair','FoH refrigerator/freezer gasket not present or in poor repair'],
+  ['s2','MINOR','2.3c','Gaskets in Good Repair','BoH refrigerator/freezer gasket not present or in poor repair'],
+  ['s2','MINOR','2.3c','Gaskets in Good Repair','Other refrigeration gasket not present or in poor repair'],
+  ['s2','MINOR','2.3d','Refrigeration Ventilation Maintained','Vents on top of BoH refrigerator/freezer blocked'],
+  ['s2','MINOR','2.3d','Refrigeration Ventilation Maintained','Items stacked in RTD/E case blocking air flow'],
+  ['s2','MINOR','2.3d','Refrigeration Ventilation Maintained','External rear grill of display case has dust build-up or is blocked'],
+  ['s2','MINOR','2.3d','Refrigeration Ventilation Maintained','Reach-in refrigerator shelves lined with cardboard blocking air flow'],
+  // ── SECTION 3: PEST ──
+  ['s3','CRITICAL','3.1a','No Critical Pest Activity Observed','Live Rodent(s) observed'],
+  ['s3','CRITICAL','3.1a','No Critical Pest Activity Observed','Live Cockroach(es) observed'],
+  ['s3','CRITICAL','3.1a','No Critical Pest Activity Observed','Evidence of rodents observed'],
+  ['s3','CRITICAL','3.1a','No Critical Pest Activity Observed','Evidence of cockroaches observed'],
+  ['s3','CRITICAL','3.1a','No Critical Pest Activity Observed','Fruit flies observed in multiple areas and/or on food'],
+  ['s3','CRITICAL','3.1a','No Critical Pest Activity Observed','House flies observed in multiple areas and/or on food'],
+  ['s3','MAJOR','3.2a','No Major Pest Activity Observed','Fruit flies observed in one area and not observed on food'],
+  ['s3','MAJOR','3.2a','No Major Pest Activity Observed','House flies observed in one area and not observed on food'],
+  ['s3','MAJOR','3.2a','No Major Pest Activity Observed','Ants observed in multiple areas and/or on food'],
+  ['s3','MAJOR','3.2b','Pest Entry Prevented','Exterior doors are not rodent proof'],
+  ['s3','MAJOR','3.2b','Pest Entry Prevented','Holes observed in wall and/or ceiling in FoH'],
+  ['s3','MAJOR','3.2b','Pest Entry Prevented','Holes observed in wall and/or ceiling in BoH'],
+  ['s3','MAJOR','3.2b','Pest Entry Prevented','Walls have gaps from incoming plumbing and/or electrical'],
+  ['s3','MAJOR','3.2b','Pest Entry Prevented','Ceiling tiles missing or dislodged'],
+  ['s3','MAJOR','3.2b','Pest Entry Prevented','Ceiling damaged in FoH and/or BoH'],
+  ['s3','MAJOR','3.2c','Pest Control Devices Placed Properly','Pest control devices placed on or above food prep areas'],
+  ['s3','MAJOR','3.2c','Pest Control Devices Placed Properly','Insect attractant light placed above food prep areas'],
+  ['s3','MINOR','3.3a','No Minor Pest Activity Observed','Ants observed in one area / not observed on food'],
+  ['s3','MINOR','3.3a','No Minor Pest Activity Observed','Other minor pest activity observed'],
+  ['s3','MINOR','3.3b','Pest Harborage Prevented','Plumbing fixtures not properly sealed to wall or countertop'],
+  ['s3','MINOR','3.3b','Pest Harborage Prevented','Cabinetry/countertop not sealed to wall/splash guard juncture'],
+  ['s3','MINOR','3.3b','Pest Harborage Prevented','Cabinetry/countertop horizontal gaps/joints not sealed'],
+  ['s3','MINOR','3.3b','Pest Harborage Prevented','Wood rotted under stainless steel/countertop'],
+  ['s3','MINOR','3.3b','Pest Harborage Prevented','Cabinets have water damage causing disintegration and rot'],
+  ['s3','MINOR','3.3b','Pest Harborage Prevented','Countertop excessively worn/damaged/pitted'],
+  ['s3','MINOR','3.3b','Pest Harborage Prevented','Cabinetry/countertop has bare wood exposed'],
+  ['s3','MINOR','3.3b','Pest Harborage Prevented','Trash not disposed of as needed'],
+  ['s3','MINOR','3.3c','Floors, Walls, Ceilings Clean and Cleanable','Walls dirty in FoH or BoH'],
+  ['s3','MINOR','3.3c','Floors, Walls, Ceilings Clean and Cleanable','Walls dirty in restrooms'],
+  ['s3','MINOR','3.3c','Floors, Walls, Ceilings Clean and Cleanable','Wall tiles cracked/missing in FoH, BoH, or restrooms'],
+  ['s3','MINOR','3.3c','Floors, Walls, Ceilings Clean and Cleanable','Bare wood/drywall exposed in FoH and/or BoH'],
+  ['s3','MINOR','3.3c','Floors, Walls, Ceilings Clean and Cleanable','Minor damage to walls/ceiling in FoH, BoH, or restrooms'],
+  ['s3','MINOR','3.3c','Floors, Walls, Ceilings Clean and Cleanable','Ceiling/vents dirty in FoH, BoH, or restrooms'],
+  ['s3','MINOR','3.3c','Floors, Walls, Ceilings Clean and Cleanable','Grout lines dissolved/low'],
+  ['s3','MINOR','3.3c','Floors, Walls, Ceilings Clean and Cleanable','Restroom floor/baseboards/edges have dark encrusted build-up'],
+  ['s3','MINOR','3.3c','Floors, Walls, Ceilings Clean and Cleanable','Baseboards damaged/missing'],
+  ['s3','MINOR','3.3c','Floors, Walls, Ceilings Clean and Cleanable','FoH or BoH area floors/baseboards/drains not maintained clean'],
+  ['s3','MINOR','3.3d','Air Curtain On and Working Properly (if present)','Air curtain not switched on'],
+  ['s3','MINOR','3.3d','Air Curtain On and Working Properly (if present)','Air curtain not working properly'],
+  ['s3','MINOR','3.3e','Pest Reports on File','Most recent pest report more than 60 days old'],
+  ['s3','MINOR','3.3e','Pest Reports on File','No pest reports available'],
+  ['s3','MINOR','3.3f','Mop Area Maintained','Mop sink area dirty'],
+  ['s3','MINOR','3.3f','Mop Area Maintained','Mop stored in stagnant water'],
+  ['s3','MINOR','3.3f','Mop Area Maintained','Mop not stored to facilitate proper drying'],
+  ['s3','MINOR','3.3g','Plumbing Maintained','Dump/prep sink leaking in FoH or BoH'],
+  ['s3','MINOR','3.3g','Plumbing Maintained','Hand sink leaking in FoH, BoH, or restroom'],
+  ['s3','MINOR','3.3g','Plumbing Maintained','Dish machine/three comp sink leaking'],
+  ['s3','MINOR','3.3g','Plumbing Maintained','Restroom toilet/urinal leaking'],
+  ['s3','MINOR','3.3g','Plumbing Maintained','Other sink/equipment leaking'],
+  ['s3','MINOR','3.3g','Plumbing Maintained','Loose/damaged plumbing fixture'],
+  // ── SECTION 4: CONTAMINATION ──
+  ['s4','CRITICAL','4.1a','No Biohazard Event Present','Biohazard event present that cannot be contained within 25ft'],
+  ['s4','CRITICAL','4.1b','No Sewage Backup Present','Sewage observed backing up into facility'],
+  ['s4','CRITICAL','4.1c','No Water Service Interruption','Store is without drinking water (No Water / Boil Water Order)'],
+  ['s4','CRITICAL','4.1d','No Fire/Flood/Natural Disaster','Fire/Flood/Other Natural Disaster taking place'],
+  ['s4','CRITICAL','4.1e','Partner/Employee Restroom Available','Baristas have no access to a restroom facility'],
+  ['s4','CRITICAL','4.1f','Hot Water Available','Store does not have an adequate supply of hot water'],
+  ['s4','CRITICAL','4.1g','Proper Conditions/Procedures for Warewashing','Temperature of hot water sanitizing at HT dish machine does not meet requirement'],
+  ['s4','CRITICAL','4.1g','Proper Conditions/Procedures for Warewashing','Chlorine concentration at LT dish machine does not meet specification'],
+  ['s4','CRITICAL','4.1g','Proper Conditions/Procedures for Warewashing','Concentration of chemical sanitizer at 3-compartment sink does not meet specification'],
+  ['s4','CRITICAL','4.1g','Proper Conditions/Procedures for Warewashing','Manual warewashing not followed in correct wash-rinse-sanitize-air dry order'],
+  ['s4','CRITICAL','4.1h','Proper Wiping Cloth Sanitizer Concentration','Sanitizing solution not available'],
+  ['s4','CRITICAL','4.1h','Proper Wiping Cloth Sanitizer Concentration','Quat sanitizer solution does not meet manufacturers specification'],
+  ['s4','CRITICAL','4.1h','Proper Wiping Cloth Sanitizer Concentration','Chlorine sanitizer solution does not meet manufacturers specification'],
+  ['s4','CRITICAL','4.1i','No Direct Contamination of Food','Chemical contamination of food/ice'],
+  ['s4','CRITICAL','4.1i','No Direct Contamination of Food','Physical contamination of food/ice'],
+  ['s4','CRITICAL','4.1i','No Direct Contamination of Food','Biological contamination of food/ice'],
+  ['s4','CRITICAL','4.1j','No Food From Unapproved Sources','Unapproved food item present intended for customer consumption'],
+  ['s4','MAJOR','4.2a','Equipment Drain Lines Placed Properly','Equipment drain lines placed in sewer pipe / below flood rim / no air gap'],
+  ['s4','MAJOR','4.2b','Food Items Stored Protected','Food items not stored covered/protected'],
+  ['s4','MAJOR','4.2b','Food Items Stored Protected','Food items stored in the restroom'],
+  ['s4','MAJOR','4.2b','Food Items Stored Protected','Food items stored on the floor'],
+  ['s4','MAJOR','4.2c','Food Contact Items Stored Protected','Food contact items stored unclean'],
+  ['s4','MAJOR','4.2c','Food Contact Items Stored Protected','Food contact items chipped/cracked/rusted or damaged'],
+  ['s4','MAJOR','4.2c','Food Contact Items Stored Protected','Food contact items stored in the restroom'],
+  ['s4','MAJOR','4.2c','Food Contact Items Stored Protected','Food contact items stored on the floor'],
+  ['s4','MAJOR','4.2c','Food Contact Items Stored Protected','Food contact items stored under drain lines/dripping condensate'],
+  ['s4','MAJOR','4.2c','Food Contact Items Stored Protected','Food contact items stored on a dirty surface'],
+  ['s4','MAJOR','4.2d','In-Use Food Contact Items Clean and Cleanable','In-use utensils not maintained clean or chipped/cracked/damaged'],
+  ['s4','MAJOR','4.2d','In-Use Food Contact Items Clean and Cleanable','Cutting board has visible build-up in grooves or is chipped/cracked'],
+  ['s4','MAJOR','4.2d','In-Use Food Contact Items Clean and Cleanable','In-use ice scoops not maintained clean or chipped/cracked'],
+  ['s4','MAJOR','4.2d','In-Use Food Contact Items Clean and Cleanable','In-use ice scoops not stored in a clean, designated container'],
+  ['s4','MAJOR','4.2d','In-Use Food Contact Items Clean and Cleanable','In-use steaming pitchers have encrusted build-up'],
+  ['s4','MAJOR','4.2d','In-Use Food Contact Items Clean and Cleanable','In-use food contact items not from an approved/food-grade source'],
+  ['s4','MAJOR','4.2e','In-Use Food Contact Items Sanitized Every 4 Hours','Required timer not present, running or used properly'],
+  ['s4','MAJOR','4.2e','In-Use Food Contact Items Sanitized Every 4 Hours','In-use food contact items not washed/rinsed/sanitized every 4 hours'],
+  ['s4','MAJOR','4.2f','Food Packages in Good Condition','Food containers/packages in poor condition or evidence of tampering'],
+  ['s4','MAJOR','4.2f','Food Packages in Good Condition','Damaged/recalled products not stored separately / not labeled do not use'],
+  ['s4','MAJOR','4.2g','Prepped/Ready-To-Eat Foods Properly Labeled','Foods/beverages taken out of original container are not name-labeled'],
+  ['s4','MAJOR','4.2g','Prepped/Ready-To-Eat Foods Properly Labeled','Foods/beverages repackaged on-site for retail missing required labeling'],
+  ['s4','MAJOR','4.2h','TCS Product Within Quality Use-By Date','TCS food found expired per manufacturers use-by date'],
+  ['s4','MAJOR','4.2h','TCS Product Within Quality Use-By Date','TCS food found expired per barista written date code or day dot sticker'],
+  ['s4','MAJOR','4.2i','Ice Stored Protected','FoH ice bin lid left open when not in use'],
+  ['s4','MAJOR','4.2i','Ice Stored Protected','BoH ice machine lid left open when not in use'],
+  ['s4','MAJOR','4.2i','Ice Stored Protected','BoH ice bucket not labeled Ice Only and/or used for another purpose'],
+  ['s4','MAJOR','4.2j','Ice Equipment Maintained Clean','BoH ice machine drop plate has mold/slime build-up'],
+  ['s4','MAJOR','4.2j','Ice Equipment Maintained Clean','BoH ice machine bin has mold/slime build-up'],
+  ['s4','MAJOR','4.2j','Ice Equipment Maintained Clean','FoH ice bin has mold/slime build-up'],
+  ['s4','MAJOR','4.2k','Ice Equipment in Good Repair','Ice machine gasket damaged'],
+  ['s4','MAJOR','4.2k','Ice Equipment in Good Repair','Interior of ice machine chipped, cracked or damaged'],
+  ['s4','MAJOR','4.2k','Ice Equipment in Good Repair','FoH ice bin lid cracked/split or damaged'],
+  ['s4','MAJOR','4.2l','Chemicals Properly Labeled and Stored','Sanitizer container not labeled'],
+  ['s4','MAJOR','4.2l','Chemicals Properly Labeled and Stored','Chemical in unlabeled spray bottle/container'],
+  ['s4','MAJOR','4.2l','Chemicals Properly Labeled and Stored','Chemical label not readable'],
+  ['s4','MAJOR','4.2l','Chemicals Properly Labeled and Stored','Chemicals not covered/sealed (excluding sanitizer buckets)'],
+  ['s4','MAJOR','4.2l','Chemicals Properly Labeled and Stored','Chemicals stored next to or above food/food contact/single use items'],
+  ['s4','MAJOR','4.2l','Chemicals Properly Labeled and Stored','Chemicals on or above food preparation counters/sinks'],
+  ['s4','MAJOR','4.2l','Chemicals Properly Labeled and Stored','Chemicals on/above clean drain board/sanitize basin of 3-comp sink'],
+  ['s4','MAJOR','4.2l','Chemicals Properly Labeled and Stored','Chemicals stored on top of the dishwasher'],
+  ['s4','MAJOR','4.2l','Chemicals Properly Labeled and Stored','Chemical stored in a food container or single-use food container'],
+  ['s4','MAJOR','4.2m','Dishwashing/Three Compartment Sink Used Properly','Warewashing sink used for storage of food or single-use items'],
+  ['s4','MAJOR','4.2m','Dishwashing/Three Compartment Sink Used Properly','Dirty dish storage has potential to contaminate clean dishes'],
+  ['s4','MAJOR','4.2m','Dishwashing/Three Compartment Sink Used Properly','Mechanical warewashing with no detergent or liquid detergent below half inch'],
+  ['s4','MAJOR','4.2m','Dishwashing/Three Compartment Sink Used Properly','Detergent not available/used for manual warewashing when required'],
+  ['s4','MAJOR','4.2n','Sanitizer Test Strips Available','Quat sanitizer test strips not available / water-damaged / expired'],
+  ['s4','MAJOR','4.2n','Sanitizer Test Strips Available','Chlorine sanitizer test strips not available / water-damaged / expired'],
+  ['s4','MAJOR','4.2o','Proper Wiping Cloth Storage','In-use wiping cloths not submerged in solution'],
+  ['s4','MINOR','4.3a','Equipment/Utensils Air-Dried Before Stacking','Items found stacked while wet'],
+  ['s4','MINOR','4.3b','Approved Scouring Pads in Use','Soft sponge/eraser pad in dishwashing or food prep areas'],
+  ['s4','MINOR','4.3b','Approved Scouring Pads in Use','Steel wool pads in dishwashing or food prep areas'],
+  ['s4','MINOR','4.3c','Non-TCS Foods Not Expired','Non-TCS food found without expiration date'],
+  ['s4','MINOR','4.3c','Non-TCS Foods Not Expired','Non-TCS food found expired per use-by date'],
+  ['s4','MINOR','4.3d','Refrigeration Units Clean and Cleanable','BoH Refrigerator/Freezer gasket dirty / shelves dirty / fan guards dirty'],
+  ['s4','MINOR','4.3d','Refrigeration Units Clean and Cleanable','FoH Refrigerator/Freezer gasket dirty / shelves dirty / fan guards dirty'],
+  ['s4','MINOR','4.3d','Refrigeration Units Clean and Cleanable','Refrigerator/Freezer shelving not secure or rusted more than 1 inch'],
+  ['s4','MINOR','4.3d','Refrigeration Units Clean and Cleanable','Pastry/refrigerated display case dirty'],
+  ['s4','MINOR','4.3d','Refrigeration Units Clean and Cleanable','Ice build-up observed inside freezer'],
+  ['s4','MINOR','4.3e','Sinks and Dish Area Maintained Clean','FoH handsink / prep-sink / dump sink dirty'],
+  ['s4','MINOR','4.3e','Sinks and Dish Area Maintained Clean','BoH handsink / prep-sink / dump sink dirty'],
+  ['s4','MINOR','4.3e','Sinks and Dish Area Maintained Clean','Restroom handsink dirty'],
+  ['s4','MINOR','4.3e','Sinks and Dish Area Maintained Clean','Dish sink dirty / dish sink faucet/sprayer dirty'],
+  ['s4','MINOR','4.3e','Sinks and Dish Area Maintained Clean','Dishwasher dirty'],
+  ['s4','MINOR','4.3f','Cabinetry / Counter Tops Maintained Clean','Countertops dirty'],
+  ['s4','MINOR','4.3f','Cabinetry / Counter Tops Maintained Clean','Cabinets dirty in FoH or BoH'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','Oven dirty or in poor repair'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','Ventilation hood dirty'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','BoH Metro Shelving/Storage Units dirty'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','Nitro systems dirty'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','Espresso machine dirty'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','Brewed coffee machine/Clover dirty'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','Blender pitcher rinser (BPR) dirty'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','Blender housing/shroud dirty or in poor repair'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','Pastry cart/thawing rack dirty'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','FMD/Sureshot/Other milk dispenser dirty'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','Ice machine exterior dirty'],
+  ['s4','MINOR','4.3g','Other Equipment Clean and Cleanable','Bakery/Roastery equipment dirty or damaged'],
+  ['s4','MINOR','4.3h','Waste and Recycling Station Maintained Clean','Interior of waste and recycling station dirty'],
+  ['s4','MINOR','4.3h','Waste and Recycling Station Maintained Clean','Exterior of waste and recycling station dirty'],
+  ['s4','MINOR','4.3h','Waste and Recycling Station Maintained Clean','Encrusted build-up under napkin dispenser/trash ring'],
+  ['s4','MINOR','4.3i','Lighting Maintained and Properly Shielded','Lighting dirty / lights out/missing / not properly shielded in FoH'],
+  ['s4','MINOR','4.3i','Lighting Maintained and Properly Shielded','Lighting dirty / lights out/missing / not properly shielded in BoH'],
+  ['s4','MINOR','4.3i','Lighting Maintained and Properly Shielded','Lights out/missing or not shielded in Refrigerator/Freezer unit'],
+  ['s4','MINOR','4.3i','Lighting Maintained and Properly Shielded','Lighting dirty / lights out/missing in Restroom'],
+  ['s4','MINOR','4.3j','Restrooms Clean and Cleanable','Hand rails dirty or in poor repair'],
+  ['s4','MINOR','4.3j','Restrooms Clean and Cleanable','Toilet(s) dirty'],
+  ['s4','MINOR','4.3j','Restrooms Clean and Cleanable','No tissue available / tissue not loaded into dispenser'],
+  ['s4','MINOR','4.3j','Restrooms Clean and Cleanable','Baby changing table/unit dirty'],
+  ['s4','MINOR','4.3j','Restrooms Clean and Cleanable','Etched graffiti damage to restroom fixture'],
+  ['s4','MINOR','4.3j','Restrooms Clean and Cleanable','Doors dirty'],
+  ['s4','MINOR','4.3j','Restrooms Clean and Cleanable','Coat hooks not present or in poor repair'],
+  ['s4','MINOR','4.3k','Produce Washed as Required (if present)','Produce not washed prior to use'],
+  ['s4','MINOR','4.3k','Produce Washed as Required (if present)','Produce washed in an unapproved sink'],
+  ['s4','MINOR','4.3k','Produce Washed as Required (if present)','Produce washed in standing water'],
+];
+
+const QUICK_ITEMS = [
+  // CRITICAL
+  { id:'1.1a', risk:'CRITICAL', label:'Employees not working while ill / proper bandaging', hint:'' },
+  { id:'1.1b', risk:'CRITICAL', label:'No bare hand contact with food; proper glove use', hint:'' },
+  { id:'1.1c', risk:'CRITICAL', label:'Proper handwashing taking place at appropriate times', hint:'' },
+  { id:'1.1d', risk:'CRITICAL', label:'Proper handwashing procedures followed', hint:'' },
+  { id:'2.1a', risk:'CRITICAL', label:'Adequate refrigeration for TCS food', hint:'' },
+  { id:'2.1b', risk:'CRITICAL', label:'Cold food held at proper temperature', hint:'Check temp of milk, a food from the case, and a food from the oven fridge' },
+  { id:'2.1c', risk:'CRITICAL', label:'Coffeehouse using TPHC following proper procedures', hint:'' },
+  { id:'3.1a', risk:'CRITICAL', label:'No critical rodent or cockroach activity observed', hint:'' },
+  { id:'3.1b', risk:'CRITICAL', label:'No critical fruit/small flies or house/large fly activity observed', hint:'Check pastry case' },
+  { id:'4.1a', risk:'CRITICAL', label:'No biohazard event present', hint:'' },
+  { id:'4.1b', risk:'CRITICAL', label:'No sewage backup present', hint:'' },
+  { id:'4.1c', risk:'CRITICAL', label:'No water service interruption', hint:'' },
+  { id:'4.1d', risk:'CRITICAL', label:'No fire, flood, or natural disaster', hint:'' },
+  { id:'4.1e', risk:'CRITICAL', label:'Partner/Employee restroom available', hint:'' },
+  { id:'4.1f', risk:'CRITICAL', label:'Hot water available', hint:'' },
+  { id:'4.1g', risk:'CRITICAL', label:'Proper conditions/procedures for warewashing', hint:'' },
+  { id:'4.1i', risk:'CRITICAL', label:'Direct contamination of food not observed', hint:'' },
+  { id:'4.1j', risk:'CRITICAL', label:'No food from unapproved sources', hint:'' },
+  { id:'4.1l', risk:'CRITICAL', label:'Chemicals properly labeled, stored, and used', hint:'Check sanitizer pH — not stored above/near food or clean dishes' },
+  // MAJOR
+  { id:'1.2a', risk:'MAJOR', label:'Hand sinks accessible, stocked, and used properly', hint:'' },
+  { id:'1.2b', risk:'MAJOR', label:'Fingernails / hair / jewelry to standard', hint:'' },
+  { id:'1.2c', risk:'MAJOR', label:'Food safety knowledge questions answered correctly', hint:'' },
+  { id:'1.2d', risk:'MAJOR', label:'Barista food/beverage stored properly', hint:'' },
+  { id:'1.2e', risk:'MAJOR', label:'No eating, drinking, or smoking in prep areas', hint:'' },
+  { id:'1.2f', risk:'MAJOR', label:'Food safety training/certification present and valid', hint:'' },
+  { id:'2.2b', risk:'MAJOR', label:'Product thermometer present and working properly', hint:'Check all fridges/freezers for thermometers located in front' },
+  { id:'2.2c', risk:'MAJOR', label:'Coffeehouses using TPHC have proper written procedures available', hint:'' },
+  { id:'2.2d', risk:'MAJOR', label:'Temperature logs completed', hint:'' },
+  { id:'2.2f', risk:'MAJOR', label:'Proper thawing methods used', hint:'No thawing at room temp or below/above oven' },
+  { id:'3.2b', risk:'MAJOR', label:'Pest entry prevented', hint:'Doors sealed, no gaps' },
+  { id:'3.2c', risk:'MAJOR', label:'Pest control devices placed correctly', hint:'' },
+  { id:'4.2a', risk:'MAJOR', label:'Equipment drain lines correctly positioned', hint:'' },
+  { id:'4.2b', risk:'MAJOR', label:'Food stored ≥6 inches off floor', hint:'' },
+  { id:'4.2c', risk:'MAJOR', label:'Food contact items stored protected & clean', hint:'Check clean dishes in BOH/other storage areas — not stored unclean, rusty, or on floor' },
+  { id:'4.2d', risk:'MAJOR', label:'In-use food contact items clean & cleanable', hint:'Check oven tongs, cutting boards, ice scoops, steaming pitchers' },
+  { id:'4.2e', risk:'MAJOR', label:'Food contact items washed/rinsed/sanitized every 4 hrs', hint:'Timers are running' },
+  { id:'4.2f', risk:'MAJOR', label:'Food packaging in good condition or segregated if damaged', hint:'' },
+  { id:'4.2g', risk:'MAJOR', label:'Prepped/Ready-To-Eat or refrigerated foods properly labeled', hint:'Date dots with no abbreviations' },
+  { id:'4.2h', risk:'MAJOR', label:'TCS food within quality use-by date', hint:'No refrigerated food expired' },
+  { id:'4.2i', risk:'MAJOR', label:'Ice stored protected; bucket labeled', hint:'' },
+  { id:'4.2j', risk:'MAJOR', label:'Ice equipment clean (FoH & BoH)', hint:'' },
+  { id:'4.2k', risk:'MAJOR', label:'Ice equipment in good repair', hint:'Ice bucket has no cracks' },
+  { id:'4.2m', risk:'MAJOR', label:'Dish machine / 3-comp sink set properly', hint:'Wash, rinse, sanitize labels are placed' },
+  { id:'4.2n', risk:'MAJOR', label:'Sanitizer test strips available & unexpired', hint:'' },
+  { id:'4.2o', risk:'MAJOR', label:'Wiping cloths stored properly in sanitizer', hint:'Check pH in the sanitizer bucket' },
+];
+
+const DOK_QUESTIONS = [
+  {
+    q: 'What symptoms would EXCLUDE a food handler from coming to work?',
+    correct: 'Vomiting, diarrhea, jaundice, sore throat with fever, or infected lesion on hand',
+    wrong: ['Mild headache or fatigue', 'Seasonal allergies or a runny nose from cold weather']
+  },
+  {
+    q: 'What is the correct order for manual warewashing?',
+    correct: 'Wash → Rinse → Sanitize → Air Dry',
+    wrong: ['Rinse → Wash → Sanitize → Air Dry', 'Wash → Sanitize → Rinse → Air Dry']
+  },
+  {
+    q: 'What is the maximum time TCS food can be held in the temperature danger zone?',
+    correct: '4 hours total',
+    wrong: ['8 hours if monitored', '2 hours only']
+  },
+  {
+    q: 'What is the required minimum internal temperature to reheat TCS food?',
+    correct: '165°F (74°C)',
+    wrong: ['145°F (63°C)', '140°F (60°C)']
+  },
+  {
+    q: 'What is the cold holding temperature requirement for TCS foods?',
+    correct: '41°F (5°C) or below',
+    wrong: ['45°F (7°C) or below', '50°F (10°C) or below']
+  },
+  {
+    q: 'How long must you scrub your hands when washing?',
+    correct: '10–15 seconds with soap and warm water',
+    wrong: ['5 seconds is sufficient if using antibacterial soap', 'Just rinse thoroughly — no minimum time required']
+  },
+  {
+    q: 'Where should chemicals be stored in relation to food?',
+    correct: 'Separately from and never above food, food contact surfaces, or single-use items',
+    wrong: ['On the same shelf as dry goods as long as they are sealed', 'Above food is fine if containers are tightly closed']
+  },
+  {
+    q: 'What is the proper way to thaw frozen TCS food?',
+    correct: 'Under refrigeration, under cold running water below 70°F, or as part of cooking',
+    wrong: ['On the countertop at room temperature', 'In warm water to speed up the process']
+  },
+  {
+    q: 'What does TCS stand for and what is an example at Starbucks?',
+    correct: 'Time/Temperature Control for Safety — examples include milk, egg bites, and protein boxes',
+    wrong: ['Total Customer Service — refers to drink quality standards', 'Temperature Controlled Storage — the walk-in refrigerator requirement']
+  },
+  {
+    q: 'When must a food handler wash their hands?',
+    correct: 'After using the restroom, handling raw food, touching face/hair, handling trash, or before putting on gloves',
+    wrong: ['Only at the start of their shift and after using the restroom', 'Every 2 hours regardless of activities performed']
+  },
+  {
+    q: 'What temperature must hot held food be maintained at?',
+    correct: '140°F (60°C) or above',
+    wrong: ['130°F (54°C) or above', '120°F (49°C) or above']
+  },
+  {
+    q: 'What action must be taken when a barista reports they have been diagnosed with a reportable illness?',
+    correct: 'Exclude them from work and notify the local health department',
+    wrong: ['Allow them to work if they are wearing gloves', 'Restrict them to non-food-contact duties only']
+  },
+  {
+    q: 'What is the two-step cooling requirement for TCS food?',
+    correct: 'From 135°F to 70°F within 2 hours, then to 41°F within 4 more hours',
+    wrong: ['From 135°F to 41°F within 4 hours total', 'From any temperature to 41°F within 6 hours']
+  },
+  {
+    q: 'What are the Big 9 food allergens?',
+    correct: 'Milk, eggs, fish, shellfish, tree nuts, peanuts, wheat, soybeans, and sesame',
+    wrong: ['Milk, eggs, gluten, nuts, soy, corn, sugar, citrus, and caffeine', 'Peanuts, tree nuts, wheat, dairy, shellfish, corn, soy, eggs, and chocolate']
+  },
+  {
+    q: 'How often must in-use food contact items be washed, rinsed, and sanitized?',
+    correct: 'At least every 4 hours',
+    wrong: ['At the end of each shift only', 'Once per day during the deep clean']
+  },
+];
+
+const QUICK_REFERENCE = [
+  { title: 'Cold Holding (TCS)', value: '≤ 41°F (40°F CAN)', detail: 'Milk carafes, FoH/BoH fridges, RTD/E & display case' },
+  { title: 'Hot Holding', value: '≥ 140°F (60°C)', detail: 'Maintain continuous hot holding temperature' },
+  { title: 'Reheating (TCS)', value: '≥ 165°F (74°C)', detail: 'Rapidly reheat; out of danger zone within 2 hours' },
+  { title: 'Two-Step Cooling', value: '135°F → 70°F (2h) → 41°F (4h)', detail: '6 hours total; ambient prep cooled to ≤41°F in 4h' },
+  { title: 'TPHC Time Limit', value: 'Max 4 Hours', detail: 'Must have written procedures & time-removed tracking' },
+  { title: 'Thawing Methods', value: 'Fridge / < 70°F Running Water / Cooking', detail: 'Never thaw at room temp or near warming oven' },
+  { title: 'Manual Warewashing', value: 'Wash → Rinse → Sanitize → Air Dry', detail: 'In-use food contact items sanitized every 4 hours' },
+  { title: 'Handwashing Scrub', value: '10–15 Seconds', detail: 'Soap & warm water in dedicated hand sink only' },
+  { title: 'Big 9 Allergens', value: 'Milk, Eggs, Fish, Shellfish, Tree Nuts, Peanuts, Wheat, Soy, Sesame', detail: 'Verify allergen poster, case signage & menu disclosures' },
+];
+
+
+const POINTS = { CRITICAL: 5, MAJOR: 3, MINOR: 1 };
+const STORAGE_KEYS = {
+  results: 'sb_audit_results_v2',
+  info: 'sb_audit_info_v2',
+  quick: 'sb_quick_results_v2',
+  mode: 'sb_audit_mode_v2',
+  shift: 'sb_quick_shift_v2',
+  history: 'sb_audit_history_v2',
+  // Legacy keys from v1 for seamless migration if present
+  legacyResults: 'sb_audit_results',
+  legacyInfo: 'sb_audit_info',
+  legacyQuick: 'sb_quick_results',
+  legacyMode: 'sb_audit_mode',
+  legacyHistory: 'sb_audit_history',
+};
+
+// ── STATE ────────────────────────────────────────────────────────────────────
+let results = {};
+let storeInfo = {};
+let quickResults = {};
+let auditMode = 'quick';
+let quickShift = '';
+let auditHistory = [];
+let currentSectionId = null;
+let summaryViewMode = 'quick';
+let historyFilter = 'all';
+let quickFilter = 'all';
+let quickSearch = '';
+let itemFilter = 'all';
+let itemSearch = '';
+
+// DoK Quiz state
+let dokTarget = null; // 'QUICK' or stdId
+let dokSelected = [];
+let dokCurrent = 0;
+let dokAnswered = [false, false];
+let dokPassed = [false, false];
+
+// Confirm modal callback
+let confirmCallback = null;
+
+// PWA Install prompt
+let deferredInstallPrompt = null;
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeId(id) {
+  return String(id).replace(/[^a-zA-Z0-9_-]/g, '_');
+}
+
+function getStdKey(stdId) {
+  return `std_${stdId}`;
+}
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function encodeSharePayload(obj) {
+  const json = JSON.stringify(obj);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodeSharePayload(hashStr) {
+  const raw = hashStr.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = raw + '==='.slice((raw.length + 3) % 4);
+  const bin = atob(padded);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function getStandards(secId = null) {
+  const map = new Map();
+  ITEMS.forEach((it) => {
+    if (secId && it[0] !== secId) return;
+    const key = it[2];
+    if (!map.has(key)) {
+      map.set(key, { id: key, sec: it[0], risk: it[1], std: it[3], findings: [] });
+    }
+    map.get(key).findings.push(it[4]);
+  });
+  return Array.from(map.values());
+}
+
+function getAllStandards() {
+  return getStandards(null);
+}
+
+function calcQuickScore(qRes = quickResults) {
+  const critFails = QUICK_ITEMS.filter((i) => i.risk === 'CRITICAL' && qRes[i.id]?.result === 'FAIL');
+  const majFails = QUICK_ITEMS.filter((i) => i.risk === 'MAJOR' && qRes[i.id]?.result === 'FAIL');
+  const answered = QUICK_ITEMS.filter((i) => qRes[i.id]?.result).length;
+  const passing = QUICK_ITEMS.filter((i) => qRes[i.id]?.result === 'PASS').length;
+  const naCount = QUICK_ITEMS.filter((i) => qRes[i.id]?.result === 'NA' || qRes[i.id]?.result === 'NO').length;
+  const deductions = critFails.length * 5 + majFails.length * 3;
+  const score = Math.max(0, 100 - deductions);
+  return { critFails, majFails, minFails: [], answered, total: QUICK_ITEMS.length, passing, naCount, deductions, score };
+}
+
+function calcFullScore(fRes = results) {
+  const standards = getAllStandards();
+  const failedStds = standards.filter((s) => fRes[getStdKey(s.id)]?.result === 'FAIL');
+  const critFails = failedStds.filter((s) => s.risk === 'CRITICAL');
+  const majFails = failedStds.filter((s) => s.risk === 'MAJOR');
+  const minFails = failedStds.filter((s) => s.risk === 'MINOR');
+  const answered = standards.filter((s) => fRes[getStdKey(s.id)]?.result).length;
+  const passing = standards.filter((s) => fRes[getStdKey(s.id)]?.result === 'PASS').length;
+  const deductions = failedStds.reduce((sum, s) => sum + (POINTS[s.risk] || 0), 0);
+  const score = Math.max(0, 100 - deductions);
+  return { failedStds, critFails, majFails, minFails, answered, total: standards.length, passing, deductions, score };
+}
+
+function getScoreMeta(score, critCount = 0) {
+  if (critCount > 0) {
+    return { label: 'CRITICAL FINDINGS', cls: 'status-fail', color: '#C62828' };
+  }
+  if (score >= 90) return { label: 'PASS', cls: 'status-pass', color: '#00754A' };
+  if (score >= 75) return { label: 'NEEDS IMPROVEMENT', cls: 'status-warn', color: '#9A7200' };
+  if (score >= 60) return { label: 'AT RISK', cls: 'status-risk', color: '#C86400' };
+  return { label: 'FAIL', cls: 'status-fail', color: '#C62828' };
+}
+
+// ── PERSISTENCE ──────────────────────────────────────────────────────────────
+function saveState() {
+  localStorage.setItem(STORAGE_KEYS.results, JSON.stringify(results));
+  localStorage.setItem(STORAGE_KEYS.info, JSON.stringify(storeInfo));
+  localStorage.setItem(STORAGE_KEYS.quick, JSON.stringify(quickResults));
+  localStorage.setItem(STORAGE_KEYS.mode, auditMode);
+  localStorage.setItem(STORAGE_KEYS.shift, quickShift);
+}
+
+function loadState() {
+  try {
+    results = JSON.parse(localStorage.getItem(STORAGE_KEYS.results) || localStorage.getItem(STORAGE_KEYS.legacyResults) || '{}');
+    storeInfo = JSON.parse(localStorage.getItem(STORAGE_KEYS.info) || localStorage.getItem(STORAGE_KEYS.legacyInfo) || '{}');
+    quickResults = JSON.parse(localStorage.getItem(STORAGE_KEYS.quick) || localStorage.getItem(STORAGE_KEYS.legacyQuick) || '{}');
+    auditMode = localStorage.getItem(STORAGE_KEYS.mode) || localStorage.getItem(STORAGE_KEYS.legacyMode) || 'quick';
+    quickShift = localStorage.getItem(STORAGE_KEYS.shift) || '';
+    auditHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || localStorage.getItem(STORAGE_KEYS.legacyHistory) || '[]');
+    summaryViewMode = auditMode;
+  } catch {
+    results = {};
+    storeInfo = {};
+    quickResults = {};
+    auditMode = 'quick';
+    quickShift = '';
+    auditHistory = [];
+  }
+}
+
+function saveHistoryStorage() {
+  localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(auditHistory));
+}
+
+// ── STATIC ICON HYDRATION ────────────────────────────────────────────────────
+function hydrateStaticIcons() {
+  const map = {
+    'brand-emblem': ICONS.sirenShield,
+    'btn-ref': ICONS.book,
+    'btn-share-app': ICONS.share,
+    'install-banner-icon': ICONS.sirenShield,
+    'btn-dismiss-install': ICONS.x,
+    'info-card-icon': ICONS.clipboard,
+    'mode-quick-icon': ICONS.bolt,
+    'mode-full-icon': ICONS.clipboard,
+    'mode-quick-check': ICONS.check,
+    'mode-full-check': ICONS.check,
+    'start-arrow-icon': ICONS.chevronRight,
+    'reset-btn-icon': ICONS.refresh,
+    'nav-icon-info': ICONS.info,
+    'nav-icon-audit': ICONS.audit,
+    'nav-icon-summary': ICONS.results,
+    'nav-icon-history': ICONS.history,
+    'confirm-modal-icon': ICONS.refresh,
+    'dok-header-icon': ICONS.quiz,
+    'dok-close-btn': ICONS.x,
+    'ref-header-icon': ICONS.book,
+    'ref-close-btn': ICONS.x,
+    'share-app-icon': ICONS.share,
+    'share-app-close': ICONS.x,
+  };
+  Object.entries(map).forEach(([id, svg]) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = svg;
+  });
+}
+
+// ── STORE INFO BINDINGS ──────────────────────────────────────────────────────
+const INFO_FIELDS = [
+  ['f-store', 'store'],
+  ['f-district', 'district'],
+  ['f-region', 'region'],
+  ['f-manager', 'manager'],
+  ['f-assessor', 'assessor'],
+  ['f-role', 'role'],
+  ['f-date', 'date'],
+  ['f-start', 'start'],
+  ['f-end', 'end'],
+];
+
+function syncStoreInfoToInputs() {
+  INFO_FIELDS.forEach(([domId, key]) => {
+    const el = document.getElementById(domId);
+    if (el) el.value = storeInfo[key] || '';
+  });
+  updateHeaderSub();
+}
+
+function updateHeaderSub() {
+  const el = document.getElementById('header-sub');
+  if (!el) return;
+  el.textContent = storeInfo.store ? `Store #${storeInfo.store}${storeInfo.date ? ' · ' + storeInfo.date : ''}` : 'Store Self-Assessment';
+}
+
+function bindInfoInputs() {
+  INFO_FIELDS.forEach(([domId, key]) => {
+    const el = document.getElementById(domId);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      storeInfo[key] = el.value;
+      saveState();
+      if (key === 'store' || key === 'date') updateHeaderSub();
+    });
+  });
+
+  document.getElementById('btn-fill-today')?.addEventListener('click', () => {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const val = `${yyyy}-${mm}-${dd}`;
+    document.getElementById('f-date').value = val;
+    storeInfo.date = val;
+    saveState();
+    updateHeaderSub();
+  });
+
+  const fillNowTime = (domId, key) => {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const min = String(now.getMinutes()).padStart(2, '0');
+    const val = `${hh}:${min}`;
+    document.getElementById(domId).value = val;
+    storeInfo[key] = val;
+    saveState();
+  };
+
+  document.getElementById('btn-fill-start')?.addEventListener('click', () => fillNowTime('f-start', 'start'));
+  document.getElementById('btn-fill-end')?.addEventListener('click', () => fillNowTime('f-end', 'end'));
+
+  document.getElementById('mode-quick-card')?.addEventListener('click', () => selectMode('quick'));
+  document.getElementById('mode-full-card')?.addEventListener('click', () => selectMode('full'));
+
+  document.getElementById('btn-start-audit')?.addEventListener('click', () => {
+    saveState();
+    summaryViewMode = auditMode;
+    showScreen(auditMode === 'quick' ? 'quick' : 'sections');
+  });
+
+  document.getElementById('btn-reset-open')?.addEventListener('click', () => {
+    openConfirmModal({
+      title: 'Reset Active Audit?',
+      message: 'This clears all active audit responses, notes, and store details. Your saved Audit History will remain intact.',
+      okLabel: 'Reset Active Audit',
+      onConfirm: confirmReset,
+    });
+  });
+}
+
+function selectMode(mode) {
+  auditMode = mode;
+  summaryViewMode = mode;
+  document.getElementById('mode-quick-card')?.classList.toggle('selected', mode === 'quick');
+  document.getElementById('mode-full-card')?.classList.toggle('selected', mode === 'full');
+  saveState();
+}
+
+// ── NAVIGATION ───────────────────────────────────────────────────────────────
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+  document.querySelectorAll('.bottom-nav > button').forEach((b) => b.classList.remove('active'));
+  document.getElementById('bottom-nav')?.classList.toggle('hidden', name === 'shared');
+
+  const target = document.getElementById(`screen-${name}`);
+  if (target) target.classList.add('active');
+
+  if (name === 'info') document.getElementById('nav-info')?.classList.add('active');
+  else if (name === 'quick' || name === 'sections' || name === 'items') document.getElementById('nav-audit')?.classList.add('active');
+  else if (name === 'summary') document.getElementById('nav-summary')?.classList.add('active');
+  else if (name === 'history') document.getElementById('nav-history')?.classList.add('active');
+
+  if (name === 'quick') renderQuickAudit();
+  if (name === 'sections') renderSections();
+  if (name === 'summary') renderSummary();
+  if (name === 'history') renderHistory();
+
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function bindBottomNav() {
+  document.getElementById('nav-info')?.addEventListener('click', () => showScreen('info'));
+  document.getElementById('nav-audit')?.addEventListener('click', () => {
+    showScreen(auditMode === 'quick' ? 'quick' : 'sections');
+  });
+  document.getElementById('nav-summary')?.addEventListener('click', () => {
+    summaryViewMode = auditMode;
+    showScreen('summary');
+  });
+  document.getElementById('nav-history')?.addEventListener('click', () => showScreen('history'));
+}
+
+// ── QUICK SELF-AUDIT ─────────────────────────────────────────────────────────
+function renderQuickAudit() {
+  const container = document.getElementById('quick-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const stats = calcQuickScore();
+  const meta = getScoreMeta(stats.score, stats.critFails.length);
+  const pct = stats.total ? Math.round((stats.answered / stats.total) * 100) : 0;
+
+  // Sticky Summary & Search Bar
+  const topBar = document.createElement('div');
+  topBar.className = 'sub-sticky-bar';
+  topBar.innerHTML = `
+    <div class="sub-top-row">
+      <div class="sub-title-wrap">
+        <button type="button" class="back-circle-btn" id="quick-back-btn" aria-label="Back to Store Info">${ICONS.chevronLeft}</button>
+        <div>
+          <h2>Quick Self-Audit</h2>
+          <p id="quick-sub-meta">${stats.answered}/${stats.total} checked${storeInfo.store ? ' · Store #' + esc(storeInfo.store) : ''}</p>
+        </div>
+      </div>
+      <div class="live-score-pill ${meta.cls === 'status-fail' ? 'danger' : meta.cls === 'status-warn' || meta.cls === 'status-risk' ? 'warn' : ''}" id="quick-live-score">${stats.score} / 100</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="quick-progress-fill" style="width:${pct}%"></div></div>
+    <div class="search-filter-wrap">
+      <div class="search-input-box">
+        ${ICONS.search}
+        <input type="search" id="quick-search-input" placeholder="Search standards (e.g. milk, ice, sanitizer, 41°F)..." value="${esc(quickSearch)}">
+      </div>
+      <div class="filter-chips" id="quick-filter-chips"></div>
+    </div>
+  `;
+  container.appendChild(topBar);
+  topBar.querySelector('#quick-back-btn').addEventListener('click', () => showScreen('info'));
+
+  const searchInput = topBar.querySelector('#quick-search-input');
+  searchInput.addEventListener('input', (e) => {
+    quickSearch = e.target.value;
+    renderQuickListBody(listWrap);
+  });
+
+  const filterChips = topBar.querySelector('#quick-filter-chips');
+  [
+    ['all', `All (${QUICK_ITEMS.length})`],
+    ['unanswered', 'Remaining'],
+    ['fail', 'Failed'],
+    ['CRITICAL', 'Critical (−5)'],
+    ['MAJOR', 'Major (−3)'],
+  ].forEach(([val, label]) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = `filter-chip ${quickFilter === val ? 'active' : ''}`;
+    chip.textContent = label;
+    chip.addEventListener('click', () => {
+      quickFilter = val;
+      filterChips.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderQuickListBody(listWrap);
+    });
+    filterChips.appendChild(chip);
+  });
+
+  // Shift Card
+  const shiftCard = document.createElement('div');
+  shiftCard.className = 'shift-card';
+  shiftCard.innerHTML = `<div class="section-eyebrow" style="margin:0;">Select Shift</div><div class="shift-row"></div>`;
+  const shiftRow = shiftCard.querySelector('.shift-row');
+  ['Open', 'Mid', 'Close'].forEach((s) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `shift-btn ${quickShift === s ? 'selected' : ''}`;
+    btn.textContent = s;
+    btn.addEventListener('click', () => {
+      quickShift = s;
+      saveState();
+      shiftRow.querySelectorAll('.shift-btn').forEach((b) => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+    shiftRow.appendChild(btn);
+  });
+  container.appendChild(shiftCard);
+
+  const listWrap = document.createElement('div');
+  container.appendChild(listWrap);
+  renderQuickListBody(listWrap);
+
+  // Close the Gap Plan
+  const gapCard = document.createElement('div');
+  gapCard.className = 'card';
+  gapCard.innerHTML = `
+    <div class="card-header-dark">
+      <span class="card-header-icon">${ICONS.note}</span>
+      <span>Close the Gap Plan</span>
+    </div>
+    <textarea class="gap-textarea" id="close-gap-input" placeholder="Document immediate corrective actions, root causes, and follow-up owners...">${esc(storeInfo.closeGap || '')}</textarea>
+  `;
+  gapCard.querySelector('#close-gap-input').addEventListener('input', (e) => {
+    storeInfo.closeGap = e.target.value;
+    saveState();
+  });
+  container.appendChild(gapCard);
+
+  // Sign-off Card
+  const signCard = document.createElement('div');
+  signCard.className = 'card';
+  signCard.innerHTML = `
+    <div class="card-header-dark">
+      <span class="card-header-icon">${ICONS.checkCircle}</span>
+      <span>Manager Sign-Off</span>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="sign-name">Manager Sign-Off Name</label>
+        <input id="sign-name" type="text" placeholder="Full name" value="${esc(storeInfo.signName || '')}">
+      </div>
+      <div class="field">
+        <label for="sign-date">Sign-Off Date</label>
+        <input id="sign-date" type="date" value="${esc(storeInfo.signDate || '')}">
+      </div>
+    </div>
+  `;
+  signCard.querySelector('#sign-name').addEventListener('input', (e) => {
+    storeInfo.signName = e.target.value;
+    saveState();
+  });
+  signCard.querySelector('#sign-date').addEventListener('input', (e) => {
+    storeInfo.signDate = e.target.value;
+    saveState();
+  });
+  container.appendChild(signCard);
+
+  // Quick Audit Actions
+  const actions = document.createElement('div');
+  actions.className = 'action-stack';
+  actions.innerHTML = `
+    <button type="button" class="btn-primary" id="q-view-results">
+      <span class="btn-icon">${ICONS.results}</span>
+      <span>View Score &amp; Share Report</span>
+    </button>
+    <button type="button" class="btn-secondary" id="q-save-history">
+      <span class="btn-icon">${ICONS.save}</span>
+      <span>Save Audit to History</span>
+    </button>
+  `;
+  actions.querySelector('#q-view-results').addEventListener('click', () => {
+    summaryViewMode = 'quick';
+    showScreen('summary');
+  });
+  actions.querySelector('#q-save-history').addEventListener('click', () => saveAuditToHistory('quick'));
+  container.appendChild(actions);
+}
+
+function updateQuickLiveHeader() {
+  const stats = calcQuickScore();
+  const meta = getScoreMeta(stats.score, stats.critFails.length);
+  const pct = stats.total ? Math.round((stats.answered / stats.total) * 100) : 0;
+  const sub = document.getElementById('quick-sub-meta');
+  const pill = document.getElementById('quick-live-score');
+  const fill = document.getElementById('quick-progress-fill');
+  if (sub) sub.textContent = `${stats.answered}/${stats.total} checked${storeInfo.store ? ' · Store #' + storeInfo.store : ''}`;
+  if (fill) fill.style.width = `${pct}%`;
+  if (pill) {
+    pill.textContent = `${stats.score} / 100`;
+    pill.className = `live-score-pill ${meta.cls === 'status-fail' ? 'danger' : meta.cls === 'status-warn' || meta.cls === 'status-risk' ? 'warn' : ''}`;
+  }
+}
+
+function renderQuickListBody(container) {
+  container.innerHTML = '';
+  const q = quickSearch.trim().toLowerCase();
+
+  const matches = QUICK_ITEMS.filter((item) => {
+    const res = quickResults[item.id]?.result;
+    if (quickFilter === 'unanswered' && res) return false;
+    if (quickFilter === 'fail' && res !== 'FAIL') return false;
+    if ((quickFilter === 'CRITICAL' || quickFilter === 'MAJOR') && item.risk !== quickFilter) return false;
+    if (q) {
+      const hay = `${item.id} ${item.label} ${item.hint || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (matches.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state" style="margin-bottom:14px;">
+        <div class="empty-state-icon">${ICONS.search}</div>
+        <p>No Quick Audit items match your current filter.</p>
+      </div>`;
+    return;
+  }
+
+  ['CRITICAL', 'MAJOR'].forEach((risk) => {
+    const groupItems = matches.filter((i) => i.risk === risk);
+    if (!groupItems.length) return;
+    const grp = document.createElement('div');
+    grp.className = 'risk-group';
+    const isCrit = risk === 'CRITICAL';
+    grp.innerHTML = `
+      <div class="risk-header ${risk.toLowerCase()}">
+        <span class="risk-header-left">${isCrit ? ICONS.critical : ICONS.major}<span>${risk} VIOLATIONS (${groupItems.length})</span></span>
+        <span>${isCrit ? '−5 pts each' : '−3 pts each'}</span>
+      </div>`;
+    groupItems.forEach((item) => grp.appendChild(buildQuickItemCard(item)));
+    container.appendChild(grp);
+  });
+}
+
+function buildQuickItemCard(item) {
+  const saved = quickResults[item.id] || {};
+  const card = document.createElement('div');
+  const sid = safeId(item.id);
+  card.className = `audit-card ${item.risk.toLowerCase()} ${saved.result === 'FAIL' ? 'is-fail' : saved.result === 'PASS' ? 'is-pass' : ''}`;
+  card.id = `qi-${sid}`;
+
+  if (item.id === '1.2c') {
+    const passed = saved.result === 'PASS';
+    const failed = saved.result === 'FAIL';
+    card.innerHTML = `
+      <div class="item-meta-row">
+        <span class="item-id-badge">${esc(item.id)}</span>
+        <span class="item-risk-pill ${item.risk.toLowerCase()}">${item.risk}</span>
+      </div>
+      <div class="item-title">${esc(item.label)}</div>
+      <div>
+        <button type="button" class="dok-trigger-btn" id="dok-trigger-quick">${ICONS.quiz}<span>Start DoK Quiz</span></button>
+      </div>
+      <div>
+        <span class="dok-status-pill ${passed ? 'pass' : failed ? 'fail' : 'pending'}">
+          ${passed ? ICONS.checkCircle : failed ? ICONS.xCircle : ICONS.quiz}
+          <span>${passed ? 'Passed DoK Quiz (2/2)' : failed ? 'Failed DoK Quiz' : 'Tap quiz to assess · result saves automatically'}</span>
+        </span>
+      </div>
+      <textarea class="notes-field ${saved.notes ? 'visible' : ''}" id="qn-${sid}" placeholder="Add notes or coaching follow-up...">${esc(saved.notes || '')}</textarea>
+    `;
+    card.querySelector('#dok-trigger-quick').addEventListener('click', () => openDoK('QUICK'));
+    card.querySelector(`#qn-${sid}`).addEventListener('input', (e) => {
+      quickResults[item.id] = { ...quickResults[item.id], notes: e.target.value };
+      saveState();
+    });
+    return card;
+  }
+
+  const showNotes = saved.result === 'FAIL' || Boolean(saved.notes);
+  card.innerHTML = `
+    <div class="item-meta-row">
+      <span class="item-id-badge">${esc(item.id)}</span>
+      <span class="item-risk-pill ${item.risk.toLowerCase()}">${item.risk}</span>
+    </div>
+    <div class="item-title">${esc(item.label)}</div>
+    ${item.hint ? `<div class="item-hint">${ICONS.pin}<span>${esc(item.hint)}</span></div>` : ''}
+    <div class="result-row" id="qbtns-${sid}"></div>
+    <textarea class="notes-field ${showNotes ? 'visible' : ''}" id="qn-${sid}" placeholder="Add notes / corrective action...">${esc(saved.notes || '')}</textarea>
+  `;
+
+  const btnRow = card.querySelector(`#qbtns-${sid}`);
+  [
+    { label: 'Pass', val: 'PASS', cls: 'selected-pass', icon: ICONS.check },
+    { label: 'Fail', val: 'FAIL', cls: 'selected-fail', icon: ICONS.x },
+    { label: 'N/A', val: 'NA', cls: 'selected-na', icon: '' },
+  ].forEach((b) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `result-btn ${saved.result === b.val ? b.cls : ''}`;
+    btn.innerHTML = `${b.icon}<span>${b.label}</span>`;
+    btn.addEventListener('click', () => {
+      const current = quickResults[item.id]?.result;
+      const nextVal = current === b.val ? '' : b.val;
+      if (nextVal) {
+        quickResults[item.id] = { ...quickResults[item.id], result: nextVal };
+      } else {
+        const copy = { ...(quickResults[item.id] || {}) };
+        delete copy.result;
+        if (Object.keys(copy).length === 0) delete quickResults[item.id];
+        else quickResults[item.id] = copy;
+      }
+      saveState();
+      btnRow.querySelectorAll('.result-btn').forEach((el) => el.classList.remove('selected-pass', 'selected-fail', 'selected-na'));
+      if (nextVal === b.val) btn.classList.add(b.cls);
+      card.classList.toggle('is-fail', nextVal === 'FAIL');
+      card.classList.toggle('is-pass', nextVal === 'PASS');
+      const notesEl = card.querySelector(`#qn-${sid}`);
+      if (nextVal === 'FAIL') notesEl.classList.add('visible');
+      updateQuickLiveHeader();
+    });
+    btnRow.appendChild(btn);
+  });
+
+  const noteBtn = document.createElement('button');
+  noteBtn.type = 'button';
+  noteBtn.className = 'note-toggle-btn';
+  noteBtn.innerHTML = `${ICONS.note}<span>Note</span>`;
+  noteBtn.addEventListener('click', () => {
+    const notesEl = card.querySelector(`#qn-${sid}`);
+    notesEl.classList.toggle('visible');
+    if (notesEl.classList.contains('visible')) notesEl.focus();
+  });
+  btnRow.appendChild(noteBtn);
+
+  card.querySelector(`#qn-${sid}`).addEventListener('input', (e) => {
+    quickResults[item.id] = { ...quickResults[item.id], notes: e.target.value };
+    saveState();
+  });
+
+  return card;
+}
+
+// ── FULL ASSESSMENT SECTIONS ─────────────────────────────────────────────────
+function renderSections() {
+  const container = document.getElementById('sections-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const stats = calcFullScore();
+  const meta = getScoreMeta(stats.score, stats.critFails.length);
+  const pct = stats.total ? Math.round((stats.answered / stats.total) * 100) : 0;
+
+  const topBar = document.createElement('div');
+  topBar.className = 'sub-sticky-bar';
+  topBar.innerHTML = `
+    <div class="sub-top-row">
+      <div class="sub-title-wrap">
+        <button type="button" class="back-circle-btn" id="sec-back-btn" aria-label="Back to Store Info">${ICONS.chevronLeft}</button>
+        <div>
+          <h2>Full Assessment</h2>
+          <p>${stats.answered}/${stats.total} standards assessed${storeInfo.store ? ' · Store #' + esc(storeInfo.store) : ''}</p>
+        </div>
+      </div>
+      <div class="live-score-pill ${meta.cls === 'status-fail' ? 'danger' : meta.cls === 'status-warn' || meta.cls === 'status-risk' ? 'warn' : ''}">${stats.score} / 100</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+  `;
+  topBar.querySelector('#sec-back-btn').addEventListener('click', () => showScreen('info'));
+  container.appendChild(topBar);
+
+  const label = document.createElement('div');
+  label.className = 'section-eyebrow';
+  label.textContent = 'Tap a section to inspect standards';
+  container.appendChild(label);
+
+  SECTIONS.forEach((sec) => {
+    const standards = getStandards(sec.id);
+    const total = standards.length;
+    const done = standards.filter((s) => results[getStdKey(s.id)]?.result).length;
+    const fails = standards.filter((s) => results[getStdKey(s.id)]?.result === 'FAIL').length;
+    const secPct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'section-card';
+    btn.innerHTML = `
+      <div class="section-icon-box">${ICONS[sec.icon] || ICONS.clipboard}</div>
+      <div class="section-info">
+        <h3>${esc(sec.name)}</h3>
+        <p>${esc(sec.subtitle)} · ${total} standards</p>
+        <div class="section-progress-row">
+          <div class="progress-track"><div class="progress-fill" style="width:${secPct}%"></div></div>
+          <span class="section-count-txt">${done}/${total}</span>
+          ${fails > 0 ? `<span class="fail-pill">${fails} failed</span>` : ''}
+        </div>
+      </div>
+      <span class="chevron-icon">${ICONS.chevronRight}</span>
+    `;
+    btn.addEventListener('click', () => openSection(sec.id));
+    container.appendChild(btn);
+  });
+
+  // Legend & Quick Actions
+  const legend = document.createElement('div');
+  legend.className = 'card';
+  legend.style.padding = '13px 15px';
+  legend.innerHTML = `
+    <div class="section-eyebrow" style="margin:0 0 8px;">Scoring Weights</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="item-risk-pill critical">CRITICAL · −5 pts</span>
+      <span class="item-risk-pill major">MAJOR · −3 pts</span>
+      <span class="item-risk-pill minor">MINOR · −1 pt</span>
+    </div>
+  `;
+  container.appendChild(legend);
+
+  const actions = document.createElement('div');
+  actions.className = 'action-stack';
+  actions.innerHTML = `
+    <button type="button" class="btn-primary" id="full-view-results">
+      <span class="btn-icon">${ICONS.results}</span>
+      <span>View Results &amp; Share Report</span>
+    </button>
+    <button type="button" class="btn-secondary" id="full-save-history">
+      <span class="btn-icon">${ICONS.save}</span>
+      <span>Save Audit to History</span>
+    </button>
+  `;
+  actions.querySelector('#full-view-results').addEventListener('click', () => {
+    summaryViewMode = 'full';
+    showScreen('summary');
+  });
+  actions.querySelector('#full-save-history').addEventListener('click', () => saveAuditToHistory('full'));
+  container.appendChild(actions);
+}
+
+// ── FULL ASSESSMENT ITEMS SCREEN ─────────────────────────────────────────────
+function openSection(secId) {
+  currentSectionId = secId;
+  itemFilter = 'all';
+  itemSearch = '';
+  renderSectionItems();
+  showScreen('items');
+}
+
+function renderSectionItems() {
+  const container = document.getElementById('items-container');
+  const sec = SECTIONS.find((s) => s.id === currentSectionId);
+  if (!container || !sec) return;
+  container.innerHTML = '';
+
+  const standards = getStandards(sec.id);
+  const done = standards.filter((s) => results[getStdKey(s.id)]?.result).length;
+  const pct = standards.length ? Math.round((done / standards.length) * 100) : 0;
+  const fullStats = calcFullScore();
+  const meta = getScoreMeta(fullStats.score, fullStats.critFails.length);
+
+  const topBar = document.createElement('div');
+  topBar.className = 'sub-sticky-bar';
+  topBar.innerHTML = `
+    <div class="sub-top-row">
+      <div class="sub-title-wrap">
+        <button type="button" class="back-circle-btn" id="items-back-btn" aria-label="Back to Sections">${ICONS.chevronLeft}</button>
+        <div>
+          <h2>${esc(sec.name)}</h2>
+          <p id="sec-progress-txt">${done}/${standards.length} standards assessed</p>
+        </div>
+      </div>
+      <div class="live-score-pill ${meta.cls === 'status-fail' ? 'danger' : meta.cls === 'status-warn' || meta.cls === 'status-risk' ? 'warn' : ''}" id="items-live-score">${fullStats.score} / 100</div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="items-progress-fill" style="width:${pct}%"></div></div>
+    <div class="search-filter-wrap">
+      <div class="search-input-box">
+        ${ICONS.search}
+        <input type="search" id="items-search-input" placeholder="Search ${esc(sec.name.toLowerCase())} standards or findings..." value="${esc(itemSearch)}">
+      </div>
+      <div class="filter-chips" id="items-filter-chips"></div>
+    </div>
+  `;
+  container.appendChild(topBar);
+  topBar.querySelector('#items-back-btn').addEventListener('click', () => showScreen('sections'));
+  topBar.querySelector('#items-search-input').addEventListener('input', (e) => {
+    itemSearch = e.target.value;
+    renderSectionItemsList(listWrap, standards);
+  });
+
+  const chipsWrap = topBar.querySelector('#items-filter-chips');
+  [
+    ['all', `All (${standards.length})`],
+    ['unanswered', 'Remaining'],
+    ['fail', 'Failed'],
+    ['CRITICAL', 'Critical'],
+    ['MAJOR', 'Major'],
+    ['MINOR', 'Minor'],
+  ].forEach(([val, label]) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = `filter-chip ${itemFilter === val ? 'active' : ''}`;
+    chip.textContent = label;
+    chip.addEventListener('click', () => {
+      itemFilter = val;
+      chipsWrap.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderSectionItemsList(listWrap, standards);
+    });
+    chipsWrap.appendChild(chip);
+  });
+
+  const listWrap = document.createElement('div');
+  container.appendChild(listWrap);
+  renderSectionItemsList(listWrap, standards);
+
+  // Bottom Next Section / Results Navigation
+  const idx = SECTIONS.findIndex((s) => s.id === sec.id);
+  const nextSec = idx < SECTIONS.length - 1 ? SECTIONS[idx + 1] : null;
+  const navWrap = document.createElement('div');
+  navWrap.style.cssText = 'display:flex;gap:10px;margin-top:8px;';
+  navWrap.innerHTML = `
+    <button type="button" class="btn-secondary" style="width:auto;padding:13px 18px;" id="sec-menu-btn">Sections</button>
+    <button type="button" class="btn-primary" style="flex:1;" id="sec-next-btn">
+      <span>${nextSec ? `Next: ${esc(nextSec.name)}` : 'View Results'}</span>
+      <span class="btn-icon">${ICONS.chevronRight}</span>
+    </button>
+  `;
+  navWrap.querySelector('#sec-menu-btn').addEventListener('click', () => showScreen('sections'));
+  navWrap.querySelector('#sec-next-btn').addEventListener('click', () => {
+    if (nextSec) openSection(nextSec.id);
+    else {
+      summaryViewMode = 'full';
+      showScreen('summary');
+    }
+  });
+  container.appendChild(navWrap);
+}
+
+function updateItemsLiveHeader() {
+  const standards = getStandards(currentSectionId);
+  const done = standards.filter((s) => results[getStdKey(s.id)]?.result).length;
+  const pct = standards.length ? Math.round((done / standards.length) * 100) : 0;
+  const fullStats = calcFullScore();
+  const meta = getScoreMeta(fullStats.score, fullStats.critFails.length);
+  const txt = document.getElementById('sec-progress-txt');
+  const fill = document.getElementById('items-progress-fill');
+  const pill = document.getElementById('items-live-score');
+  if (txt) txt.textContent = `${done}/${standards.length} standards assessed`;
+  if (fill) fill.style.width = `${pct}%`;
+  if (pill) {
+    pill.textContent = `${fullStats.score} / 100`;
+    pill.className = `live-score-pill ${meta.cls === 'status-fail' ? 'danger' : meta.cls === 'status-warn' || meta.cls === 'status-risk' ? 'warn' : ''}`;
+  }
+}
+
+function renderSectionItemsList(container, standards) {
+  container.innerHTML = '';
+  const q = itemSearch.trim().toLowerCase();
+
+  const matches = standards.filter((std) => {
+    const res = results[getStdKey(std.id)]?.result;
+    if (itemFilter === 'unanswered' && res) return false;
+    if (itemFilter === 'fail' && res !== 'FAIL') return false;
+    if (['CRITICAL', 'MAJOR', 'MINOR'].includes(itemFilter) && std.risk !== itemFilter) return false;
+    if (q) {
+      const hay = `${std.id} ${std.std} ${std.findings.join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (matches.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state" style="margin-bottom:14px;">
+        <div class="empty-state-icon">${ICONS.search}</div>
+        <p>No standards match your filter.</p>
+      </div>`;
+    return;
+  }
+
+  ['CRITICAL', 'MAJOR', 'MINOR'].forEach((risk) => {
+    const items = matches.filter((s) => s.risk === risk);
+    if (!items.length) return;
+    const grp = document.createElement('div');
+    grp.className = 'risk-group';
+    const icon = risk === 'CRITICAL' ? ICONS.critical : risk === 'MAJOR' ? ICONS.major : ICONS.minor;
+    const ptsTxt = risk === 'CRITICAL' ? '−5 pts each' : risk === 'MAJOR' ? '−3 pts each' : '−1 pt each';
+    grp.innerHTML = `
+      <div class="risk-header ${risk.toLowerCase()}">
+        <span class="risk-header-left">${icon}<span>${risk} (${items.length})</span></span>
+        <span>${ptsTxt}</span>
+      </div>`;
+    items.forEach((std) => grp.appendChild(buildStandardCard(std)));
+    container.appendChild(grp);
+  });
+}
+
+function buildStandardCard(std) {
+  const sid = safeId(std.id);
+  const key = getStdKey(std.id);
+  const saved = results[key] || {};
+  const card = document.createElement('div');
+  card.className = `audit-card ${std.risk.toLowerCase()} ${saved.result === 'FAIL' ? 'is-fail' : saved.result === 'PASS' ? 'is-pass' : ''}`;
+  card.id = `card-${sid}`;
+
+  if (std.id === '1.2c') {
+    const passed = saved.result === 'PASS';
+    const failed = saved.result === 'FAIL';
+    card.innerHTML = `
+      <div class="item-meta-row">
+        <span class="item-id-badge">${esc(std.id)}</span>
+        <span class="item-risk-pill ${std.risk.toLowerCase()}">${std.risk}</span>
+      </div>
+      <div class="item-title">${esc(std.std)}</div>
+      <div>
+        <button type="button" class="dok-trigger-btn" id="dok-trigger-${sid}">${ICONS.quiz}<span>Start DoK Quiz</span></button>
+      </div>
+      <div>
+        <span class="dok-status-pill ${passed ? 'pass' : failed ? 'fail' : 'pending'}">
+          ${passed ? ICONS.checkCircle : failed ? ICONS.xCircle : ICONS.quiz}
+          <span>${passed ? 'Passed DoK Quiz (2/2)' : failed ? 'Failed DoK Quiz' : 'Tap quiz to assess · result saves automatically'}</span>
+        </span>
+      </div>
+      <textarea class="notes-field ${saved.notes ? 'visible' : ''}" id="notes-${sid}" placeholder="Add notes...">${esc(saved.notes || '')}</textarea>
+    `;
+    card.querySelector(`#dok-trigger-${sid}`).addEventListener('click', () => openDoK(std.id));
+    card.querySelector(`#notes-${sid}`).addEventListener('input', (e) => {
+      results[key] = { ...results[key], notes: e.target.value };
+      saveState();
+    });
+    return card;
+  }
+
+  const checkedFindings = saved.checkedFindings || [];
+  const expanded = saved.result === 'FAIL' || checkedFindings.length > 0;
+  const showNotes = saved.result === 'FAIL' || Boolean(saved.notes);
+
+  card.innerHTML = `
+    <div class="item-meta-row">
+      <span class="item-id-badge">${esc(std.id)}</span>
+      <span class="item-risk-pill ${std.risk.toLowerCase()}">${std.risk}</span>
+    </div>
+    <div class="item-title">${esc(std.std)}</div>
+    <button type="button" class="findings-toggle ${expanded ? 'open' : ''}" id="ftog-${sid}">
+      <span class="findings-toggle-left" id="ftog-label-${sid}">
+        <span>${std.findings.length} specific finding${std.findings.length !== 1 ? 's' : ''}${checkedFindings.length ? ` · <strong style="color:var(--crit);">${checkedFindings.length} noted</strong>` : ''}</span>
+      </span>
+      ${ICONS.chevronDown}
+    </button>
+    <div class="findings-list ${expanded ? '' : 'hidden'}" id="findings-${sid}"></div>
+    <div class="result-row" id="btns-${sid}"></div>
+    <textarea class="notes-field ${showNotes ? 'visible' : ''}" id="notes-${sid}" placeholder="Add notes / corrective action...">${esc(saved.notes || '')}</textarea>
+  `;
+
+  const findingsBox = card.querySelector(`#findings-${sid}`);
+  const toggleBtn = card.querySelector(`#ftog-${sid}`);
+  const renderFindingsList = () => {
+    findingsBox.innerHTML = '';
+    const currentChecked = results[key]?.checkedFindings || [];
+    std.findings.forEach((f, fi) => {
+      const isChecked = currentChecked.includes(fi);
+      const row = document.createElement('div');
+      row.className = `finding-check ${isChecked ? 'checked' : ''}`;
+      row.innerHTML = `<span class="finding-box">${ICONS.check}</span><span>${esc(f)}</span>`;
+      row.addEventListener('click', () => {
+        const cur = results[key] || {};
+        const next = [...(cur.checkedFindings || [])];
+        const idx = next.indexOf(fi);
+        if (idx >= 0) next.splice(idx, 1);
+        else next.push(fi);
+        results[key] = { ...cur, checkedFindings: next };
+        saveState();
+        row.classList.toggle('checked', next.includes(fi));
+        const lbl = card.querySelector(`#ftog-label-${sid}`);
+        if (lbl) {
+          lbl.innerHTML = `<span>${std.findings.length} specific finding${std.findings.length !== 1 ? 's' : ''}${next.length ? ` · <strong style="color:var(--crit);">${next.length} noted</strong>` : ''}</span>`;
+        }
+      });
+      findingsBox.appendChild(row);
+    });
+  };
+
+  if (expanded) renderFindingsList();
+
+  toggleBtn.addEventListener('click', () => {
+    const isHidden = findingsBox.classList.contains('hidden');
+    findingsBox.classList.toggle('hidden', !isHidden);
+    toggleBtn.classList.toggle('open', isHidden);
+    if (isHidden && findingsBox.children.length === 0) renderFindingsList();
+  });
+
+  const btnRow = card.querySelector(`#btns-${sid}`);
+  [
+    { label: 'Pass', val: 'PASS', cls: 'selected-pass', icon: ICONS.check },
+    { label: 'Fail', val: 'FAIL', cls: 'selected-fail', icon: ICONS.x },
+    { label: 'N/A', val: 'NA', cls: 'selected-na', icon: '' },
+    { label: 'N/O', val: 'NO', cls: 'selected-no', icon: '' },
+  ].forEach((b) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `result-btn ${saved.result === b.val ? b.cls : ''}`;
+    btn.innerHTML = `${b.icon}<span>${b.label}</span>`;
+    btn.addEventListener('click', () => {
+      const current = results[key]?.result;
+      const nextVal = current === b.val ? '' : b.val;
+      if (nextVal) {
+        results[key] = { ...results[key], result: nextVal };
+      } else {
+        const copy = { ...(results[key] || {}) };
+        delete copy.result;
+        if (Object.keys(copy).length === 0) delete results[key];
+        else results[key] = copy;
+      }
+      saveState();
+
+      btnRow.querySelectorAll('.result-btn').forEach((el) => el.classList.remove('selected-pass', 'selected-fail', 'selected-na', 'selected-no'));
+      if (nextVal === b.val) btn.classList.add(b.cls);
+
+      card.classList.toggle('is-fail', nextVal === 'FAIL');
+      card.classList.toggle('is-pass', nextVal === 'PASS');
+
+      if (nextVal === 'FAIL') {
+        card.querySelector(`#notes-${sid}`).classList.add('visible');
+        findingsBox.classList.remove('hidden');
+        toggleBtn.classList.add('open');
+        if (findingsBox.children.length === 0) renderFindingsList();
+      }
+      updateItemsLiveHeader();
+    });
+    btnRow.appendChild(btn);
+  });
+
+  const noteBtn = document.createElement('button');
+  noteBtn.type = 'button';
+  noteBtn.className = 'note-toggle-btn';
+  noteBtn.innerHTML = `${ICONS.note}<span>Note</span>`;
+  noteBtn.addEventListener('click', () => {
+    const notesEl = card.querySelector(`#notes-${sid}`);
+    notesEl.classList.toggle('visible');
+    if (notesEl.classList.contains('visible')) notesEl.focus();
+  });
+  btnRow.appendChild(noteBtn);
+
+  card.querySelector(`#notes-${sid}`).addEventListener('input', (e) => {
+    results[key] = { ...results[key], notes: e.target.value };
+    saveState();
+  });
+
+  return card;
+}
+
+// ── SUMMARY / RESULTS & SHARING ──────────────────────────────────────────────
+function buildReportSnapshot(mode = summaryViewMode, info = storeInfo, shift = quickShift, qRes = quickResults, fRes = results) {
+  if (mode === 'quick') {
+    const stats = calcQuickScore(qRes);
+    const failedItems = [...stats.critFails, ...stats.majFails].map((i) => ({
+      id: i.id,
+      risk: i.risk,
+      title: i.label,
+      hint: i.hint || '',
+      notes: qRes[i.id]?.notes || '',
+      findings: [],
+      pts: POINTS[i.risk],
+    }));
+    return {
+      v: 1,
+      mode: 'quick',
+      info: {
+        store: info.store || '',
+        district: info.district || '',
+        region: info.region || '',
+        manager: info.manager || '',
+        assessor: info.assessor || '',
+        role: info.role || '',
+        date: info.date || '',
+        start: info.start || '',
+        end: info.end || '',
+        shift: shift || '',
+        closeGap: info.closeGap || '',
+        signName: info.signName || '',
+        signDate: info.signDate || '',
+      },
+      score: stats.score,
+      deductions: stats.deductions,
+      answered: stats.answered,
+      total: stats.total,
+      passing: stats.passing,
+      critCount: stats.critFails.length,
+      majCount: stats.majFails.length,
+      minCount: 0,
+      failed: failedItems,
+      quickStatuses: QUICK_ITEMS.map((i) => [i.id, qRes[i.id]?.result || '', qRes[i.id]?.notes || '']),
+    };
+  }
+
+  const stats = calcFullScore(fRes);
+  const failedItems = stats.failedStds.map((s) => {
+    const saved = fRes[getStdKey(s.id)] || {};
+    const secName = SECTIONS.find((sec) => sec.id === s.sec)?.name || '';
+    const checked = (saved.checkedFindings || []).map((fi) => s.findings[fi]).filter(Boolean);
+    return {
+      id: s.id,
+      risk: s.risk,
+      title: s.std,
+      section: secName,
+      notes: saved.notes || '',
+      findings: checked,
+      pts: POINTS[s.risk],
+    };
+  });
+  return {
+    v: 1,
+    mode: 'full',
+    info: {
+      store: info.store || '',
+      district: info.district || '',
+      region: info.region || '',
+      manager: info.manager || '',
+      assessor: info.assessor || '',
+      role: info.role || '',
+      date: info.date || '',
+      start: info.start || '',
+      end: info.end || '',
+      shift: '',
+      closeGap: info.closeGap || '',
+      signName: info.signName || '',
+      signDate: info.signDate || '',
+    },
+    score: stats.score,
+    deductions: stats.deductions,
+    answered: stats.answered,
+    total: stats.total,
+    passing: stats.passing,
+    critCount: stats.critFails.length,
+    majCount: stats.majFails.length,
+    minCount: stats.minFails.length,
+    failed: failedItems,
+  };
+}
+
+function renderScoreGaugeSvg(score) {
+  const r = 36;
+  const c = 2 * Math.PI * r;
+  const dash = (Math.max(0, Math.min(100, score)) / 100) * c;
+  return `
+    <div class="score-gauge">
+      <svg viewBox="0 0 88 88" aria-hidden="true">
+        <circle cx="44" cy="44" r="${r}" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="8"/>
+        <circle cx="44" cy="44" r="${r}" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"
+          stroke-dasharray="${dash.toFixed(1)} ${c.toFixed(1)}"/>
+      </svg>
+      <div class="score-gauge-num">
+        <strong>${score}</strong>
+        <span>/ 100</span>
+      </div>
+    </div>`;
+}
+
+function renderSummary() {
+  const container = document.getElementById('summary-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  // Mode switcher between Quick & Full
+  const modeBar = document.createElement('div');
+  modeBar.className = 'mode-switch-bar';
+  modeBar.innerHTML = `
+    <button type="button" class="mode-switch-btn ${summaryViewMode === 'quick' ? 'active' : ''}" data-m="quick">Quick Self-Audit</button>
+    <button type="button" class="mode-switch-btn ${summaryViewMode === 'full' ? 'active' : ''}" data-m="full">Full Assessment</button>
+  `;
+  modeBar.querySelectorAll('button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      summaryViewMode = btn.dataset.m;
+      renderSummary();
+    });
+  });
+  container.appendChild(modeBar);
+
+  const snap = buildReportSnapshot(summaryViewMode);
+  renderReportContent(container, snap, { isSharedView: false });
+}
+
+function renderReportContent(container, snap, { isSharedView = false } = {}) {
+  const meta = getScoreMeta(snap.score, snap.critCount);
+  const modeLabel = snap.mode === 'quick' ? 'Quick Self-Audit' : 'Full Assessment';
+
+  // Hero Score Card
+  const hero = document.createElement('div');
+  hero.className = `score-hero ${meta.cls}`;
+  hero.innerHTML = `
+    ${renderScoreGaugeSvg(snap.score)}
+    <div class="score-hero-info">
+      <span class="score-status-pill">${esc(meta.label)}</span>
+      <h2>${modeLabel}</h2>
+      <p>${snap.answered} of ${snap.total} assessed · −${snap.deductions} pts deducted</p>
+      ${snap.info.store || snap.info.date ? `<p style="margin-top:4px;opacity:0.92;">${snap.info.store ? 'Store #' + esc(snap.info.store) : ''}${snap.info.shift ? ' · ' + esc(snap.info.shift) + ' Shift' : ''}${snap.info.date ? ' · ' + esc(snap.info.date) : ''}</p>` : ''}
+    </div>
+  `;
+  container.appendChild(hero);
+
+  // Breakdown Card
+  const breakdown = document.createElement('div');
+  breakdown.className = 'card';
+  breakdown.innerHTML = `
+    <div class="card-header-dark">
+      <span class="card-header-icon">${ICONS.results}</span>
+      <span>Score Breakdown</span>
+    </div>
+    <div class="summary-row">
+      <div><div class="summary-row-title">Starting Score</div></div>
+      <span class="summary-badge" style="background:var(--pass-bg);color:var(--sb-house);">100 pts</span>
+    </div>
+    <div class="summary-row">
+      <div><div class="summary-row-title">Critical Violations</div><div class="summary-row-meta">${snap.critCount} × 5 pts each</div></div>
+      <span class="summary-badge" style="background:var(--crit-bg);color:var(--crit);">−${snap.critCount * 5} pts</span>
+    </div>
+    <div class="summary-row">
+      <div><div class="summary-row-title">Major Violations</div><div class="summary-row-meta">${snap.majCount} × 3 pts each</div></div>
+      <span class="summary-badge" style="background:var(--maj-bg);color:var(--maj);">−${snap.majCount * 3} pts</span>
+    </div>
+    ${snap.mode === 'full' ? `
+    <div class="summary-row">
+      <div><div class="summary-row-title">Minor Violations</div><div class="summary-row-meta">${snap.minCount} × 1 pt each</div></div>
+      <span class="summary-badge" style="background:var(--min-bg);color:var(--min);">−${snap.minCount} pts</span>
+    </div>` : ''}
+    <div class="summary-row" style="background:var(--sb-surface);">
+      <div><div class="summary-row-title" style="font-weight:800;">Final Score</div></div>
+      <span class="summary-badge" style="background:${meta.color};color:#fff;font-size:13.5px;">${snap.score} / 100</span>
+    </div>
+  `;
+  container.appendChild(breakdown);
+
+  // Export & Share Grid
+  const expGrid = document.createElement('div');
+  expGrid.className = 'export-grid';
+  expGrid.innerHTML = `
+    <button type="button" class="export-action-btn primary" id="rep-print-pdf">${ICONS.printer}<span>Print / Save PDF</span></button>
+    <button type="button" class="export-action-btn accent" id="rep-share-link">${ICONS.link}<span>Share Report Link</span></button>
+    <button type="button" class="export-action-btn" id="rep-copy-text">${ICONS.copy}<span>Copy Summary</span></button>
+    <button type="button" class="export-action-btn" id="rep-email">${ICONS.mail}<span>Email Report</span></button>
+  `;
+  expGrid.querySelector('#rep-print-pdf').addEventListener('click', () => openPrintableReport(snap));
+  expGrid.querySelector('#rep-share-link').addEventListener('click', () => shareReportLink(snap));
+  expGrid.querySelector('#rep-copy-text').addEventListener('click', () => copyTextSummary(snap));
+  expGrid.querySelector('#rep-email').addEventListener('click', () => emailReport(snap));
+  container.appendChild(expGrid);
+
+  if (!isSharedView) {
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'btn-secondary';
+    saveBtn.style.marginBottom = '14px';
+    saveBtn.innerHTML = `<span class="btn-icon">${ICONS.save}</span><span>Save ${modeLabel} to History</span>`;
+    saveBtn.addEventListener('click', () => saveAuditToHistory(snap.mode));
+    container.appendChild(saveBtn);
+  }
+
+  // Findings List
+  if (snap.failed.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.style.marginBottom = '14px';
+    empty.innerHTML = `
+      <div class="empty-state-icon">${ICONS.checkCircle}</div>
+      <h3 style="color:var(--sb-house);font-size:16px;margin-bottom:4px;">No Findings Recorded</h3>
+      <p>All assessed standards are currently in compliance.</p>
+    `;
+    container.appendChild(empty);
+  } else {
+    ['CRITICAL', 'MAJOR', 'MINOR'].forEach((risk) => {
+      const rows = snap.failed.filter((f) => f.risk === risk);
+      if (!rows.length) return;
+      const card = document.createElement('div');
+      card.className = 'card';
+      const hdrIcon = risk === 'CRITICAL' ? ICONS.critical : risk === 'MAJOR' ? ICONS.major : ICONS.minor;
+      card.innerHTML = `
+        <div class="risk-header ${risk.toLowerCase()}" style="border-radius:0;">
+          <span class="risk-header-left">${hdrIcon}<span>${risk} — ${rows.length} Failed</span></span>
+          <span>−${rows.length * POINTS[risk]} pts</span>
+        </div>`;
+      rows.forEach((f) => {
+        const row = document.createElement('div');
+        row.className = 'summary-row';
+        const findingsHtml = (f.findings || []).map((txt) => `<div style="font-size:11.5px;color:var(--crit);margin-top:3px;">• ${esc(txt)}</div>`).join('');
+        row.innerHTML = `
+          <div>
+            <div class="summary-row-title">${esc(f.id)} — ${esc(f.title)}</div>
+            ${f.section ? `<div class="summary-row-meta">${esc(f.section)}</div>` : ''}
+            ${findingsHtml}
+            ${f.notes ? `<div class="summary-row-meta" style="color:var(--sb-house);font-style:italic;margin-top:4px;">Note: ${esc(f.notes)}</div>` : ''}
+          </div>
+          <span class="summary-badge" style="background:var(--crit-bg);color:var(--crit);">−${f.pts} pts</span>
+        `;
+        card.appendChild(row);
+      });
+      container.appendChild(card);
+    });
+  }
+
+  // Close the Gap & Sign-off Card (Summary / Shared view)
+  if (snap.info.closeGap || snap.info.signName || snap.info.signDate) {
+    const gapCard = document.createElement('div');
+    gapCard.className = 'card';
+    gapCard.innerHTML = `
+      <div class="card-header-dark">
+        <span class="card-header-icon">${ICONS.note}</span>
+        <span>Close the Gap &amp; Sign-Off</span>
+      </div>
+      <div class="summary-row">
+        <div>
+          <div class="summary-row-title">Close the Gap Plan</div>
+          <div class="summary-row-meta" style="white-space:pre-wrap;color:var(--sb-ink);margin-top:4px;">${snap.info.closeGap ? esc(snap.info.closeGap) : 'No corrective actions noted.'}</div>
+        </div>
+      </div>
+      <div class="summary-row">
+        <div><div class="summary-row-title">Manager Sign-Off</div><div class="summary-row-meta">${esc(snap.info.signName || '—')}</div></div>
+        <span class="summary-badge" style="background:var(--sb-surface);color:var(--sb-muted);">${esc(snap.info.signDate || '—')}</span>
+      </div>
+    `;
+    container.appendChild(gapCard);
+  }
+}
+
+function buildTextSummary(snap) {
+  const meta = getScoreMeta(snap.score, snap.critCount);
+  const modeName = snap.mode === 'quick' ? 'Quick Self-Audit' : 'Full Assessment';
+  const lines = [
+    `STARBUCKS FOOD SAFETY — ${modeName.toUpperCase()}`,
+    `Store: #${snap.info.store || '—'}${snap.info.shift ? ' (' + snap.info.shift + ' Shift)' : ''}`,
+    `Date: ${snap.info.date || '—'} | Assessor: ${snap.info.assessor || '—'}${snap.info.role ? ' (' + snap.info.role + ')' : ''}`,
+    `Store Manager: ${snap.info.manager || '—'} | District: ${snap.info.district || '—'} | Region: ${snap.info.region || '—'}`,
+    `Score: ${snap.score}/100 (${meta.label}) | −${snap.deductions} pts deducted`,
+    `Breakdown: Critical ${snap.critCount} (−${snap.critCount * 5}) · Major ${snap.majCount} (−${snap.majCount * 3})${snap.mode === 'full' ? ` · Minor ${snap.minCount} (−${snap.minCount})` : ''}`,
+  ];
+  if (snap.failed.length) {
+    lines.push('', 'FINDINGS:');
+    snap.failed.forEach((f) => {
+      lines.push(`• [${f.risk}] ${f.id} ${f.title} (−${f.pts} pts)`);
+      (f.findings || []).forEach((sub) => lines.push(`   - ${sub}`));
+      if (f.notes) lines.push(`   Note: ${f.notes}`);
+    });
+  } else {
+    lines.push('', 'No findings recorded — store in compliance.');
+  }
+  if (snap.info.closeGap) {
+    lines.push('', `CLOSE THE GAP PLAN:\n${snap.info.closeGap}`);
+  }
+  if (snap.info.signName || snap.info.signDate) {
+    lines.push('', `Manager Sign-Off: ${snap.info.signName || '—'} (${snap.info.signDate || '—'})`);
+  }
+  return lines.join('\n');
+}
+
+function getReportShareUrl(snap) {
+  // Compact payload without redundant full status array if too long
+  const compact = { ...snap };
+  delete compact.quickStatuses;
+  const encoded = encodeSharePayload(compact);
+  const base = window.location.href.split('#')[0];
+  return `${base}#r=${encoded}`;
+}
+
+async function shareReportLink(snap) {
+  const url = getReportShareUrl(snap);
+  const title = `Starbucks Food Safety Audit — Store #${snap.info.store || '?'}`;
+  const text = `Score: ${snap.score}/100 (${getScoreMeta(snap.score, snap.critCount).label})`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text, url });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  await copyText(url, 'Shareable report link copied!');
+}
+
+async function copyTextSummary(snap) {
+  await copyText(buildTextSummary(snap), 'Audit summary copied to clipboard!');
+}
+
+function emailReport(snap) {
+  const subject = `Starbucks Food Safety Audit — Store #${snap.info.store || '?'} — Score ${snap.score}/100`;
+  const body = `${buildTextSummary(snap)}\n\nInteractive Report Link:\n${getReportShareUrl(snap)}`;
+  window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+async function copyText(text, successMsg) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    showToast(successMsg);
+  } catch {
+    showToast('Unable to copy automatically');
+  }
+}
+
+function openPrintableReport(snap) {
+  const meta = getScoreMeta(snap.score, snap.critCount);
+  const modeTitle = snap.mode === 'quick' ? 'Quick Self-Audit — Critical & Major Violations' : 'Full Food Safety Assessment — All Sections';
+
+  const findingsTable = snap.failed.length
+    ? `<table>
+        <thead><tr><th style="width:68px;">ID</th><th style="width:92px;">Severity</th><th>Standard &amp; Findings</th><th style="width:76px;text-align:right;">Points</th></tr></thead>
+        <tbody>
+          ${snap.failed.map((f) => {
+            const sub = (f.findings || []).map((x) => `<div class="sub-finding">• ${esc(x)}</div>`).join('');
+            const note = f.notes ? `<div class="sub-note">Note: ${esc(f.notes)}</div>` : '';
+            const sec = f.section ? `<div class="sub-sec">${esc(f.section)}</div>` : '';
+            return `<tr>
+              <td class="mono">${esc(f.id)}</td>
+              <td><span class="pill ${f.risk.toLowerCase()}">${esc(f.risk)}</span></td>
+              <td><strong>${esc(f.title)}</strong>${sec}${sub}${note}</td>
+              <td class="pts">−${f.pts}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>`
+    : `<div class="pass-box"><strong>No Findings Recorded</strong><p>All assessed food safety standards are in compliance.</p></div>`;
+
+  const quickChecklistHtml = snap.mode === 'quick' && Array.isArray(snap.quickStatuses)
+    ? `<div class="section-hdr">Complete Quick Self-Audit Checklist</div>
+       <table>
+         <thead><tr><th style="width:68px;">ID</th><th>Standard</th><th style="width:88px;text-align:center;">Result</th></tr></thead>
+         <tbody>
+           ${QUICK_ITEMS.map((item, idx) => {
+             const entry = snap.quickStatuses[idx] || [];
+             const res = entry[1] || '';
+             const note = entry[2] || '';
+             const badge = res === 'PASS' ? '<span class="res pass">PASS</span>'
+               : res === 'FAIL' ? '<span class="res fail">FAIL</span>'
+               : res === 'NA' ? '<span class="res na">N/A</span>'
+               : '<span class="res pending">—</span>';
+             return `<tr class="${res === 'FAIL' ? 'row-fail' : ''}">
+               <td class="mono">${esc(item.id)}</td>
+               <td>${esc(item.label)}${item.hint ? `<div class="sub-sec">${esc(item.hint)}</div>` : ''}${note ? `<div class="sub-note">Note: ${esc(note)}</div>` : ''}</td>
+               <td style="text-align:center;">${badge}</td>
+             </tr>`;
+           }).join('')}
+         </tbody>
+       </table>`
+    : '';
+
+  const reportHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Starbucks Food Safety Report — Store #${esc(snap.info.store || '—')}</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #1E2421; background: #fff; line-height: 1.45; }
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print { display: none !important; }
+    @page { margin: 14mm 12mm; }
+  }
+  .toolbar { background: #F2F0EB; border-bottom: 1px solid #E2DFD7; padding: 12px 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .toolbar button { background: #006241; color: #fff; border: none; border-radius: 999px; padding: 10px 22px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .toolbar button.sec { background: #fff; color: #1E3932; border: 1.5px solid #006241; }
+  .page { max-width: 820px; margin: 0 auto; padding: 22px; }
+  .banner { background: #1E3932; color: #fff; padding: 18px 22px; border-radius: 12px 12px 0 0; display: flex; align-items: center; justify-content: space-between; }
+  .banner-left { display: flex; align-items: center; gap: 12px; }
+  .banner svg { width: 38px; height: 38px; }
+  .banner h1 { font-size: 18px; font-weight: 800; }
+  .banner p { font-size: 12px; color: #D4E9E2; }
+  .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #E2DFD7; border-top: none; border-radius: 0 0 10px 10px; overflow: hidden; margin-bottom: 16px; }
+  .cell { padding: 9px 12px; border-right: 1px solid #E2DFD7; border-bottom: 1px solid #E2DFD7; }
+  .cell:nth-child(3n) { border-right: none; }
+  .cell label { display: block; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #5C6661; }
+  .cell span { font-size: 13px; font-weight: 600; }
+  .score-box { background: ${meta.color}; color: #fff; border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+  .score-num { font-size: 46px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .score-box h2 { font-size: 18px; font-weight: 800; }
+  .score-box p { font-size: 12.5px; opacity: 0.9; }
+  .bd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .bd { border: 1px solid #E2DFD7; border-radius: 10px; padding: 10px 12px; text-align: center; background: #FAF9F6; }
+  .bd strong { font-size: 22px; display: block; }
+  .bd span { font-size: 11px; font-weight: 700; color: #5C6661; }
+  .section-hdr { background: #1E3932; color: #fff; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; padding: 8px 12px; border-radius: 8px 8px 0 0; margin-top: 14px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 14px; border: 1px solid #E2DFD7; }
+  th { background: #F2F0EB; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #5C6661; padding: 8px 10px; text-align: left; border-bottom: 1px solid #E2DFD7; }
+  td { padding: 8px 10px; font-size: 12px; border-bottom: 1px solid #EEECE6; vertical-align: top; }
+  tr.row-fail { background: #FFF7F6; }
+  .mono { font-weight: 700; color: #006241; white-space: nowrap; }
+  .pts { font-weight: 800; color: #C62828; text-align: right; white-space: nowrap; }
+  .pill { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+  .pill.critical { background: #FDECEA; color: #C62828; }
+  .pill.major { background: #FEF3E6; color: #C86400; }
+  .pill.minor { background: #FDF8E4; color: #9A7200; }
+  .res { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+  .res.pass { background: #D4E9E2; color: #1E3932; }
+  .res.fail { background: #FDECEA; color: #C62828; }
+  .res.na { background: #EFECE6; color: #5C6661; }
+  .res.pending { color: #999; }
+  .sub-sec { font-size: 11px; color: #5C6661; margin-top: 2px; }
+  .sub-finding { font-size: 11px; color: #C62828; margin-top: 2px; }
+  .sub-note { font-size: 11px; color: #1E3932; font-style: italic; margin-top: 3px; }
+  .pass-box { border: 1.5px solid #00754A; background: #ECF5F1; color: #1E3932; border-radius: 10px; padding: 16px; text-align: center; margin-bottom: 14px; }
+  .gap-card { border: 1px solid #E2DFD7; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; background: #FAF9F6; }
+  .gap-card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: #1E3932; margin-bottom: 6px; }
+  .sign-row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; border: 1px solid #E2DFD7; border-radius: 10px; padding: 12px 14px; }
+  .sign-row label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: #5C6661; }
+  .sign-row span { font-size: 13px; font-weight: 600; }
+  .footer { text-align: center; font-size: 10.5px; color: #7C8480; margin-top: 18px; padding-top: 10px; border-top: 1px solid #E2DFD7; }
+</style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button onclick="window.print()">Print / Save as PDF</button>
+    <button class="sec" onclick="window.close()">Close</button>
+  </div>
+  <div class="page">
+    <div class="banner">
+      <div class="banner-left">
+        ${ICONS.sirenShield}
+        <div><h1>Starbucks Food Safety</h1><p>${esc(modeTitle)}</p></div>
+      </div>
+      <div style="text-align:right;font-size:11px;color:#D4E9E2;">Store #${esc(snap.info.store || '—')}<br>${esc(snap.info.date || '')}</div>
+    </div>
+    <div class="info-grid">
+      <div class="cell"><label>Store Number</label><span>${esc(snap.info.store || '—')}</span></div>
+      <div class="cell"><label>District</label><span>${esc(snap.info.district || '—')}</span></div>
+      <div class="cell"><label>Region</label><span>${esc(snap.info.region || '—')}</span></div>
+      <div class="cell"><label>Store Manager</label><span>${esc(snap.info.manager || '—')}</span></div>
+      <div class="cell"><label>Assessor</label><span>${esc(snap.info.assessor || '—')}</span></div>
+      <div class="cell"><label>Role</label><span>${esc(snap.info.role || '—')}</span></div>
+      <div class="cell"><label>Date</label><span>${esc(snap.info.date || '—')}</span></div>
+      <div class="cell"><label>Time / Shift</label><span>${esc(snap.info.shift || [snap.info.start, snap.info.end].filter(Boolean).join(' – ') || '—')}</span></div>
+      <div class="cell"><label>Assessed</label><span>${snap.answered} / ${snap.total}</span></div>
+    </div>
+
+    <div class="score-box">
+      <div class="score-num">${snap.score}</div>
+      <div>
+        <h2>${esc(meta.label)}</h2>
+        <p>Final Score: ${snap.score} / 100 · −${snap.deductions} points deducted</p>
+      </div>
+    </div>
+
+    <div class="bd-grid">
+      <div class="bd"><strong style="color:#C62828;">${snap.critCount}</strong><span>Critical (−${snap.critCount * 5} pts)</span></div>
+      <div class="bd"><strong style="color:#C86400;">${snap.majCount}</strong><span>Major (−${snap.majCount * 3} pts)</span></div>
+      <div class="bd"><strong style="color:#00754A;">${snap.mode === 'full' ? snap.minCount : snap.passing}</strong><span>${snap.mode === 'full' ? `Minor (−${snap.minCount} pts)` : 'Passing Items'}</span></div>
+    </div>
+
+    <div class="section-hdr">Failed Standards Summary</div>
+    ${findingsTable}
+    ${quickChecklistHtml}
+
+    <div class="gap-card">
+      <h3>Close the Gap Plan</h3>
+      <p style="font-size:12.5px;white-space:pre-wrap;">${snap.info.closeGap ? esc(snap.info.closeGap) : 'No corrective actions noted.'}</p>
+    </div>
+    <div class="sign-row">
+      <div><label>Manager Sign-Off</label><span>${esc(snap.info.signName || '—')}</span></div>
+      <div><label>Sign-Off Date</label><span>${esc(snap.info.signDate || '—')}</span></div>
+    </div>
+    <div class="footer">Starbucks Food Safety Self-Assessment · Store Operations Tool</div>
+  </div>
+</body>
+</html>`;
+
+  const w = window.open('', '_blank');
+  if (w) {
+    w.document.write(reportHtml);
+    w.document.close();
+  } else {
+    // Fallback download if popups are blocked
+    const blob = new Blob([reportHtml], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `starbucks-audit-store-${snap.info.store || 'report'}.html`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Report downloaded (popup blocked)');
+  }
+}
+
+// ── SHARED REPORT SCREEN ─────────────────────────────────────────────────────
+function checkSharedHash() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#r=')) return false;
+  try {
+    const snap = decodeSharePayload(hash.slice(3));
+    if (!snap || typeof snap.score !== 'number') return false;
+    const container = document.getElementById('shared-container');
+    container.innerHTML = '';
+
+    const banner = document.createElement('div');
+    banner.className = 'shared-banner';
+    banner.innerHTML = `
+      <div>
+        <strong>Shared Audit Report</strong>
+        <p>Read-only snapshot opened from a shared link.</p>
+      </div>
+      <button type="button" class="btn-pill-mint" id="shared-open-workspace">New Audit</button>
+    `;
+    banner.querySelector('#shared-open-workspace').addEventListener('click', () => {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      showScreen('info');
+    });
+    container.appendChild(banner);
+
+    renderReportContent(container, snap, { isSharedView: true });
+    showScreen('shared');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// ── AUDIT HISTORY ────────────────────────────────────────────────────────────
+function saveAuditToHistory(mode = auditMode) {
+  const snap = buildReportSnapshot(mode);
+  const entry = {
+    id: Date.now(),
+    savedAt: new Date().toISOString(),
+    mode,
+    store: storeInfo.store || '',
+    manager: storeInfo.manager || '',
+    assessor: storeInfo.assessor || '',
+    date: storeInfo.date || '',
+    shift: mode === 'quick' ? quickShift : '',
+    score: snap.score,
+    critCount: snap.critCount,
+    majCount: snap.majCount,
+    minCount: snap.minCount,
+    results: mode === 'quick' ? JSON.parse(JSON.stringify(quickResults)) : JSON.parse(JSON.stringify(results)),
+    storeInfo: JSON.parse(JSON.stringify(storeInfo)),
+  };
+  auditHistory.unshift(entry);
+  if (auditHistory.length > 100) auditHistory = auditHistory.slice(0, 100);
+  saveHistoryStorage();
+  showToast('Audit saved to History');
+  if (document.getElementById('screen-history')?.classList.contains('active')) {
+    renderHistory();
+  }
+}
+
+function renderHistory() {
+  const container = document.getElementById('history-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const filtered = historyFilter === 'all' ? auditHistory : auditHistory.filter((e) => e.mode === historyFilter);
+
+  if (auditHistory.length > 0) {
+    const avg = Math.round(auditHistory.reduce((sum, e) => sum + e.score, 0) / auditHistory.length);
+    const best = Math.max(...auditHistory.map((e) => e.score));
+    const stats = document.createElement('div');
+    stats.className = 'stats-grid';
+    stats.innerHTML = `
+      <div class="stat-tile"><div class="num">${auditHistory.length}</div><div class="lbl">Saved Audits</div></div>
+      <div class="stat-tile"><div class="num" style="color:${getScoreMeta(avg, 0).color};">${avg}</div><div class="lbl">Avg Score</div></div>
+      <div class="stat-tile"><div class="num" style="color:#00754A;">${best}</div><div class="lbl">Best Score</div></div>
+    `;
+    container.appendChild(stats);
+  }
+
+  const hasActive = Object.keys(quickResults).length > 0 || Object.keys(results).length > 0;
+  if (hasActive) {
+    const banner = document.createElement('div');
+    banner.className = 'save-banner';
+    banner.innerHTML = `
+      <div class="save-banner-text">Active ${auditMode === 'quick' ? 'Quick Audit' : 'Full Assessment'} in progress.</div>
+      <button type="button" class="btn-pill-mint" id="hist-save-active">Save Now</button>
+    `;
+    banner.querySelector('#hist-save-active').addEventListener('click', () => saveAuditToHistory(auditMode));
+    container.appendChild(banner);
+  }
+
+  // Filter chips
+  const chips = document.createElement('div');
+  chips.className = 'filter-chips';
+  chips.style.marginBottom = '12px';
+  [
+    ['all', `All (${auditHistory.length})`],
+    ['quick', 'Quick Audit'],
+    ['full', 'Full Assessment'],
+  ].forEach(([val, lbl]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `filter-chip ${historyFilter === val ? 'active' : ''}`;
+    btn.textContent = lbl;
+    btn.addEventListener('click', () => {
+      historyFilter = val;
+      renderHistory();
+    });
+    chips.appendChild(btn);
+  });
+  container.appendChild(chips);
+
+  if (filtered.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.style.marginBottom = '14px';
+    empty.innerHTML = `
+      <div class="empty-state-icon">${ICONS.history}</div>
+      <p>${auditHistory.length === 0 ? 'No saved audits yet. Complete an audit and tap Save to History.' : 'No audits match this filter.'}</p>
+    `;
+    container.appendChild(empty);
+  } else {
+    filtered.forEach((entry) => {
+      const meta = getScoreMeta(entry.score, entry.critCount);
+      const dateStr = entry.date || (entry.savedAt ? new Date(entry.savedAt).toLocaleDateString() : '—');
+      const card = document.createElement('div');
+      card.className = 'history-card';
+      card.innerHTML = `
+        <div class="history-card-top">
+          <div class="history-badge" style="background:${meta.color};">${entry.score}</div>
+          <div class="history-info">
+            <h4>Store #${esc(entry.store || '?')} · ${esc(dateStr)}${entry.shift ? ' · ' + esc(entry.shift) : ''}</h4>
+            <p>${esc(entry.assessor || '—')} · ${entry.mode === 'quick' ? 'Quick Self-Audit' : 'Full Assessment'}</p>
+            <div class="history-tags">
+              <span class="history-tag" style="background:var(--crit-bg);color:var(--crit);">${entry.critCount} Critical</span>
+              <span class="history-tag" style="background:var(--maj-bg);color:var(--maj);">${entry.majCount} Major</span>
+              ${entry.mode === 'full' ? `<span class="history-tag" style="background:var(--min-bg);color:var(--min);">${entry.minCount} Minor</span>` : ''}
+              <span class="history-tag" style="background:${meta.color}1F;color:${meta.color};">${meta.label}</span>
+            </div>
+          </div>
+        </div>
+        <div class="history-actions">
+          <button type="button" class="history-btn" data-act="load">${ICONS.note}<span>Open</span></button>
+          <button type="button" class="history-btn" data-act="pdf">${ICONS.printer}<span>PDF</span></button>
+          <button type="button" class="history-btn" data-act="share">${ICONS.link}<span>Link</span></button>
+          <button type="button" class="history-btn" data-act="delete">${ICONS.trash}<span>Delete</span></button>
+        </div>
+      `;
+
+      const snap = entry.mode === 'quick'
+        ? buildReportSnapshot('quick', entry.storeInfo || {}, entry.shift || '', entry.results || {}, {})
+        : buildReportSnapshot('full', entry.storeInfo || {}, '', {}, entry.results || {});
+
+      card.querySelector('[data-act="load"]').addEventListener('click', () => {
+        storeInfo = JSON.parse(JSON.stringify(entry.storeInfo || {}));
+        auditMode = entry.mode;
+        summaryViewMode = entry.mode;
+        if (entry.mode === 'quick') {
+          quickResults = JSON.parse(JSON.stringify(entry.results || {}));
+          quickShift = entry.shift || '';
+        } else {
+          results = JSON.parse(JSON.stringify(entry.results || {}));
+        }
+        saveState();
+        syncStoreInfoToInputs();
+        selectMode(auditMode);
+        showToast('Loaded audit into workspace');
+        showScreen(auditMode === 'quick' ? 'quick' : 'sections');
+      });
+      card.querySelector('[data-act="pdf"]').addEventListener('click', () => openPrintableReport(snap));
+      card.querySelector('[data-act="share"]').addEventListener('click', () => shareReportLink(snap));
+      card.querySelector('[data-act="delete"]').addEventListener('click', () => {
+        openConfirmModal({
+          title: 'Delete Saved Audit?',
+          message: `Remove Store #${entry.store || '?'} (${dateStr}) from history? This cannot be undone.`,
+          okLabel: 'Delete',
+          onConfirm: () => {
+            auditHistory = auditHistory.filter((e) => e.id !== entry.id);
+            saveHistoryStorage();
+            renderHistory();
+            showToast('Saved audit deleted');
+          },
+        });
+      });
+
+      container.appendChild(card);
+    });
+  }
+
+  // History JSON Backup / Restore
+  const backupCard = document.createElement('div');
+  backupCard.className = 'card';
+  backupCard.style.padding = '14px';
+  backupCard.innerHTML = `
+    <div class="section-eyebrow" style="margin:0 0 8px;">Backup &amp; Transfer History</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button type="button" class="export-action-btn" id="btn-export-json">${ICONS.download}<span>Export Backup</span></button>
+      <button type="button" class="export-action-btn" id="btn-import-json">${ICONS.upload}<span>Import Backup</span></button>
+    </div>
+    <input type="file" id="import-json-input" accept="application/json" class="hidden">
+  `;
+  backupCard.querySelector('#btn-export-json').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(auditHistory, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sb-food-safety-history-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('History backup downloaded');
+  });
+  const fileIn = backupCard.querySelector('#import-json-input');
+  backupCard.querySelector('#btn-import-json').addEventListener('click', () => fileIn.click());
+  fileIn.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (!Array.isArray(parsed)) throw new Error('Invalid');
+        const existingIds = new Set(auditHistory.map((x) => x.id));
+        const merged = [...auditHistory, ...parsed.filter((x) => x && x.id && !existingIds.has(x.id))];
+        merged.sort((a, b) => (b.id || 0) - (a.id || 0));
+        auditHistory = merged.slice(0, 100);
+        saveHistoryStorage();
+        renderHistory();
+        showToast('History imported & merged');
+      } catch {
+        showToast('Invalid backup JSON file');
+      }
+    };
+    reader.readAsText(file);
+  });
+  container.appendChild(backupCard);
+}
+
+// ── DOK QUIZ ─────────────────────────────────────────────────────────────────
+function openDoK(target) {
+  dokTarget = target;
+  dokCurrent = 0;
+  dokAnswered = [false, false];
+  dokPassed = [false, false];
+  dokSelected = shuffle(DOK_QUESTIONS).slice(0, 2);
+  document.getElementById('dok-overlay')?.classList.add('show');
+  renderDokQuestion();
+}
+
+function closeDok() {
+  document.getElementById('dok-overlay')?.classList.remove('show');
+}
+
+function renderDokQuestion() {
+  const q = dokSelected[dokCurrent];
+  const choices = shuffle([q.correct, ...q.wrong]);
+  document.getElementById('dok-progress').innerHTML = [0, 1]
+    .map((i) => `<div class="dok-pip ${i < dokCurrent ? 'done' : i === dokCurrent ? 'active' : ''}"></div>`)
+    .join('');
+
+  const body = document.getElementById('dok-body');
+  body.innerHTML = `
+    <div class="dok-question">
+      <div class="dok-q-num">Question ${dokCurrent + 1} of 2</div>
+      <div class="dok-q-text">${esc(q.q)}</div>
+    </div>
+    <div class="dok-choices">
+      ${choices.map((c, i) => `<button type="button" class="dok-choice" data-idx="${i}">${esc(c)}</button>`).join('')}
+    </div>
+    <div class="dok-feedback" id="dok-feedback"></div>
+    <button type="button" class="btn-primary dok-next-btn" id="dok-next-btn">
+      <span>${dokCurrent < 1 ? 'Next Question' : 'See Results'}</span>
+      <span class="btn-icon">${ICONS.chevronRight}</span>
+    </button>
+  `;
+
+  body.querySelectorAll('.dok-choice').forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      if (dokAnswered[dokCurrent]) return;
+      dokAnswered[dokCurrent] = true;
+      const isCorrect = choices[i] === q.correct;
+      dokPassed[dokCurrent] = isCorrect;
+
+      body.querySelectorAll('.dok-choice').forEach((b, bi) => {
+        b.disabled = true;
+        if (bi === i) b.classList.add(isCorrect ? 'correct' : 'wrong');
+        if (!isCorrect && choices[bi] === q.correct) b.classList.add('reveal-correct');
+      });
+
+      const fb = document.getElementById('dok-feedback');
+      fb.className = `dok-feedback show ${isCorrect ? 'pass' : 'fail'}`;
+      fb.textContent = isCorrect
+        ? 'Correct — demonstrates strong food safety knowledge.'
+        : `Incorrect. Correct answer: "${q.correct}"`;
+
+      document.getElementById('dok-next-btn').classList.add('show');
+    });
+  });
+
+  document.getElementById('dok-next-btn').addEventListener('click', () => {
+    if (dokCurrent < 1) {
+      dokCurrent = 1;
+      renderDokQuestion();
+    } else {
+      finishDoK();
+    }
+  });
+}
+
+function finishDoK() {
+  const passedCount = dokPassed.filter(Boolean).length;
+  const allPassed = passedCount === 2;
+
+  if (dokTarget === 'QUICK') {
+    quickResults['1.2c'] = {
+      ...quickResults['1.2c'],
+      result: allPassed ? 'PASS' : 'FAIL',
+      notes: `DoK Quiz: ${passedCount}/2 correct`,
+    };
+  } else {
+    const key = getStdKey(dokTarget);
+    results[key] = {
+      ...results[key],
+      result: allPassed ? 'PASS' : 'FAIL',
+      notes: `DoK Quiz: ${passedCount}/2 correct`,
+    };
+  }
+  saveState();
+
+  document.getElementById('dok-progress').innerHTML = [0, 1].map(() => '<div class="dok-pip done"></div>').join('');
+  const body = document.getElementById('dok-body');
+  body.innerHTML = `
+    <div class="dok-result">
+      <div class="dok-result-badge ${allPassed ? 'pass' : 'fail'}">${allPassed ? ICONS.checkCircle : ICONS.xCircle}</div>
+      <h3>${allPassed ? 'Passed!' : 'Needs Coaching'}</h3>
+      <p>${passedCount} of 2 questions answered correctly.<br>${allPassed ? 'Partner demonstrates food safety knowledge.' : 'Review food safety standards with partner.'}</p>
+      <button type="button" class="btn-primary" id="dok-finish-btn">Done — Back to Audit</button>
+    </div>
+  `;
+
+  document.getElementById('dok-finish-btn').addEventListener('click', () => {
+    closeDok();
+    if (dokTarget === 'QUICK') {
+      const item = QUICK_ITEMS.find((i) => i.id === '1.2c');
+      const oldCard = document.getElementById('qi-1_2c');
+      if (item && oldCard) oldCard.replaceWith(buildQuickItemCard(item));
+      updateQuickLiveHeader();
+    } else {
+      const std = getAllStandards().find((s) => s.id === dokTarget);
+      const oldCard = document.getElementById(`card-${safeId(dokTarget)}`);
+      if (std && oldCard) oldCard.replaceWith(buildStandardCard(std));
+      updateItemsLiveHeader();
+    }
+  });
+}
+
+// ── QUICK REFERENCE & SHARE APP SHEETS ───────────────────────────────────────
+function renderQuickReferenceSheet() {
+  const list = document.getElementById('ref-list');
+  if (!list) return;
+  list.innerHTML = QUICK_REFERENCE.map((r) => `
+    <div class="ref-item">
+      <div class="ref-item-top">
+        <strong>${esc(r.title)}</strong>
+        <span class="ref-val">${esc(r.value)}</span>
+      </div>
+      <p>${esc(r.detail)}</p>
+    </div>
+  `).join('');
+}
+
+function openShareAppSheet() {
+  const body = document.getElementById('share-app-body');
+  const appUrl = window.location.href.split('#')[0];
+  const isFile = window.location.protocol === 'file:';
+  body.innerHTML = `
+    <div class="share-tip-box">
+      <strong>Share App With Store Partners</strong>
+      ${isFile
+        ? 'You are opening a local file. Host this folder on Netlify Drop (app.netlify.com/drop) or GitHub Pages for free to get a shareable URL that anyone can open &amp; install.'
+        : `Anyone with this link can run audits for free on iPhone, Android, or desktop:<br><code style="word-break:break-all;color:var(--sb-green);font-weight:700;">${esc(appUrl)}</code>`}
+    </div>
+    <button type="button" class="btn-primary" id="share-app-native">
+      <span class="btn-icon">${ICONS.share}</span>
+      <span>Share App Link</span>
+    </button>
+    <button type="button" class="btn-secondary" id="share-app-copy">
+      <span class="btn-icon">${ICONS.copy}</span>
+      <span>Copy App URL</span>
+    </button>
+    ${deferredInstallPrompt ? `<button type="button" class="btn-secondary" id="share-app-install">${ICONS.download}<span>Install App to Home Screen</span></button>` : ''}
+    <div class="share-tip-box">
+      <strong>Install on iPhone / iPad (Safari)</strong>
+      Tap the <strong>Share</strong> icon in Safari, then choose <strong>Add to Home Screen</strong>.
+    </div>
+    <div class="share-tip-box">
+      <strong>Install on Android (Chrome)</strong>
+      Tap the browser menu (<strong>⋮</strong>) and choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+    </div>
+  `;
+
+  body.querySelector('#share-app-native').addEventListener('click', async () => {
+    if (navigator.share && !isFile) {
+      try {
+        await navigator.share({
+          title: 'Starbucks Food Safety Self-Audit',
+          text: 'Free store food safety self-audit & DoK quiz tool',
+          url: appUrl,
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    copyText(appUrl, 'App URL copied!');
+  });
+  body.querySelector('#share-app-copy').addEventListener('click', () => copyText(appUrl, 'App URL copied!'));
+  body.querySelector('#share-app-install')?.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById('share-app-overlay').classList.remove('show');
+  });
+
+  document.getElementById('share-app-overlay').classList.add('show');
+}
+
+// ── CONFIRM MODAL & RESET ────────────────────────────────────────────────────
+function openConfirmModal({ title, message, okLabel, onConfirm }) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-message').textContent = message;
+  document.getElementById('confirm-ok').textContent = okLabel || 'Confirm';
+  confirmCallback = onConfirm;
+  document.getElementById('confirm-modal').classList.add('show');
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirm-modal').classList.remove('show');
+  confirmCallback = null;
+}
+
+function confirmReset() {
+  results = {};
+  storeInfo = {};
+  quickResults = {};
+  quickShift = '';
+  saveState();
+  syncStoreInfoToInputs();
+  selectMode(auditMode);
+  showScreen('info');
+  showToast('Active audit cleared');
+}
+
+// ── PWA INSTALL & SERVICE WORKER ─────────────────────────────────────────────
+function setupPwa() {
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const banner = document.getElementById('install-banner');
+    if (banner && !localStorage.getItem('sb_install_dismissed')) {
+      banner.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('btn-install-pwa')?.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    document.getElementById('install-banner')?.classList.add('hidden');
+  });
+
+  document.getElementById('btn-dismiss-install')?.addEventListener('click', () => {
+    localStorage.setItem('sb_install_dismissed', '1');
+    document.getElementById('install-banner')?.classList.add('hidden');
+  });
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+function init() {
+  loadState();
+  hydrateStaticIcons();
+  renderQuickReferenceSheet();
+  bindInfoInputs();
+  bindBottomNav();
+  syncStoreInfoToInputs();
+  selectMode(auditMode);
+
+  // Header & Sheet bindings
+  document.getElementById('btn-ref')?.addEventListener('click', () => document.getElementById('ref-overlay').classList.add('show'));
+  document.getElementById('ref-close-btn')?.addEventListener('click', () => document.getElementById('ref-overlay').classList.remove('show'));
+  document.getElementById('ref-overlay')?.addEventListener('click', (e) => {
+    if (e.target.id === 'ref-overlay') e.target.classList.remove('show');
+  });
+
+  document.getElementById('btn-share-app')?.addEventListener('click', openShareAppSheet);
+  document.getElementById('share-app-close')?.addEventListener('click', () => document.getElementById('share-app-overlay').classList.remove('show'));
+  document.getElementById('share-app-overlay')?.addEventListener('click', (e) => {
+    if (e.target.id === 'share-app-overlay') e.target.classList.remove('show');
+  });
+
+  document.getElementById('dok-close-btn')?.addEventListener('click', closeDok);
+  document.getElementById('dok-overlay')?.addEventListener('click', (e) => {
+    if (e.target.id === 'dok-overlay') closeDok();
+  });
+
+  document.getElementById('confirm-cancel')?.addEventListener('click', closeConfirmModal);
+  document.getElementById('confirm-ok')?.addEventListener('click', () => {
+    const cb = confirmCallback;
+    closeConfirmModal();
+    if (cb) cb();
+  });
+  document.getElementById('confirm-modal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'confirm-modal') closeConfirmModal();
+  });
+
+  window.addEventListener('hashchange', checkSharedHash);
+
+  setupPwa();
+
+  window.__sbApp = {
+    goHome: () => {
+      if (window.location.hash.startsWith('#r=')) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      showScreen('info');
+    },
+  };
+
+  if (!checkSharedHash()) {
+    showScreen('info');
+  }
+}
+
+init();
+
+})();
+</script>
+</body>
+</html>
