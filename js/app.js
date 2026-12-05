@@ -241,8 +241,6 @@ function hydrateStaticIcons() {
 // ── STORE INFO BINDINGS ──────────────────────────────────────────────────────
 const INFO_FIELDS = [
   ['f-store', 'store'],
-  ['f-district', 'district'],
-  ['f-region', 'region'],
   ['f-manager', 'manager'],
   ['f-assessor', 'assessor'],
   ['f-role', 'role'],
@@ -1104,8 +1102,6 @@ function buildReportSnapshot(mode = summaryViewMode, info = storeInfo, shift = q
       mode: 'quick',
       info: {
         store: info.store || '',
-        district: info.district || '',
-        region: info.region || '',
         manager: info.manager || '',
         assessor: info.assessor || '',
         role: info.role || '',
@@ -1150,8 +1146,6 @@ function buildReportSnapshot(mode = summaryViewMode, info = storeInfo, shift = q
     mode: 'full',
     info: {
       store: info.store || '',
-      district: info.district || '',
-      region: info.region || '',
       manager: info.manager || '',
       assessor: info.assessor || '',
       role: info.role || '',
@@ -1374,7 +1368,7 @@ function buildTextSummary(snap) {
     `STARBUCKS FOOD SAFETY — ${modeName.toUpperCase()}`,
     `Store: #${snap.info.store || '—'}${snap.info.shift ? ' (' + snap.info.shift + ' Shift)' : ''}`,
     `Date: ${snap.info.date || '—'} | Assessor: ${snap.info.assessor || '—'}${snap.info.role ? ' (' + snap.info.role + ')' : ''}`,
-    `Store Manager: ${snap.info.manager || '—'} | District: ${snap.info.district || '—'} | Region: ${snap.info.region || '—'}`,
+    `Store Manager: ${snap.info.manager || '—'}`,
     `Score: ${snap.score}/100 (${meta.label}) | −${snap.deductions} pts deducted`,
     `Breakdown: Critical ${snap.critCount} (−${snap.critCount * 5}) · Major ${snap.majCount} (−${snap.majCount * 3})${snap.mode === 'full' ? ` · Minor ${snap.minCount} (−${snap.minCount})` : ''}`,
   ];
@@ -1575,11 +1569,8 @@ function openPrintableReport(snap) {
     </div>
     <div class="info-grid">
       <div class="cell"><label>Store Number</label><span>${esc(snap.info.store || '—')}</span></div>
-      <div class="cell"><label>District</label><span>${esc(snap.info.district || '—')}</span></div>
-      <div class="cell"><label>Region</label><span>${esc(snap.info.region || '—')}</span></div>
       <div class="cell"><label>Store Manager</label><span>${esc(snap.info.manager || '—')}</span></div>
-      <div class="cell"><label>Assessor</label><span>${esc(snap.info.assessor || '—')}</span></div>
-      <div class="cell"><label>Role</label><span>${esc(snap.info.role || '—')}</span></div>
+      <div class="cell"><label>Assessor</label><span>${esc([snap.info.assessor, snap.info.role].filter(Boolean).join(' · ') || '—')}</span></div>
       <div class="cell"><label>Date</label><span>${esc(snap.info.date || '—')}</span></div>
       <div class="cell"><label>Time / Shift</label><span>${esc(snap.info.shift || [snap.info.start, snap.info.end].filter(Boolean).join(' – ') || '—')}</span></div>
       <div class="cell"><label>Assessed</label><span>${snap.answered} / ${snap.total}</span></div>
